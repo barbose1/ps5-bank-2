@@ -54,7 +54,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let user=null, profile=null, profiles=[], tasks=[], isParent=false;
 const $=id=>document.getElementById(id);
-const money=c=>Number(c||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const money=c=>(Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function msg(t,bad=false){const e=$('message');e.textContent=t;e.style.display='block';e.style.borderColor=bad?'#a34b5a':'#486184';window.scrollTo({top:0,behavior:'smooth'});}
 function mins(s){s=Math.max(0,Math.floor(Number(s||0)));return `${Math.floor(s/60)} min ${s%60} s`;}
 async function load(){
