@@ -5,26 +5,69 @@
 <meta name="theme-color" content="#070b16"><title>PS5 BANK 3.0 — Cyber Premium</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#070b16;--panel:#101a2c;--line:#263b5b;--muted:#91a4c2;--text:#f3f7ff;--cyan:#61f0dc;--blue:#78a5ff;--gold:#ffd477;--red:#ff788d}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#183653 0,transparent 42%),radial-gradient(ellipse at 95% 8%,#242653 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1080px;margin:auto;padding:20px 14px 50px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#06131b;font-weight:1000;font-size:21px;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 25px #61f0dc44}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.card{background:linear-gradient(145deg,#111e33f5,#0b1424f7);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 0 26px #61f0dc12,0 14px 38px #0004}.hero{background:linear-gradient(120deg,#16384b,#121d38 65%,#1b1b42);position:relative;overflow:hidden}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px}h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:7px 0}h2{font-size:17px;margin:0 0 13px}p{color:var(--muted);line-height:1.5;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.stat,.member{padding:16px;border:1px solid #2a405f;border-radius:16px;background:linear-gradient(145deg,#0e1b2e,#091322)}.stat span,.member small{display:block;color:var(--muted);font-size:11px}.stat strong,.member strong{display:block;font-size:clamp(21px,4vw,28px);margin-top:7px;overflow-wrap:anywhere}.stat em{display:block;color:var(--cyan);font-size:11px;font-style:normal;margin-top:5px}
-button{border:0;border-radius:12px;padding:12px 16px;font:700 14px system-ui;cursor:pointer;background:linear-gradient(105deg,var(--cyan),#91baff);color:#06131b;margin:4px 5px 4px 0}button.secondary{background:#1b2c47;color:var(--text);border:1px solid #3b5276}button.danger{background:#4b2738;color:#ffdee5;border:1px solid #814258}button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #344b6d;border-radius:12px;background:#081323;color:var(--text);font:inherit}label{font-size:12px;color:#bdcce1;font-weight:700}.pill{border:1px solid #3a5579;border-radius:99px;padding:5px 10px;font-size:10px;color:#c9d9f1;letter-spacing:.7px}.cyan{color:var(--cyan)}.hidden{display:none!important}.login{max-width:450px;margin:8vh auto}.login .logo{margin:0 auto 18px;width:58px;height:58px}.login h1,.login>p{text-align:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{padding:14px 0;border-top:1px solid #293d5b}.item:first-child{border-top:0}.small{font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}#message{display:none;position:sticky;top:8px;z-index:5;padding:12px;border-radius:12px;background:#1b2d48;border:1px solid #486184;margin-bottom:12px}.footer{text-align:center;color:#617592;font-size:10px;letter-spacing:1px;padding:18px}
-@media(max-width:560px){.wrap{padding:14px 10px 35px}.card{padding:15px}.formgrid{grid-template-columns:1fr}}
+
+:root{color-scheme:dark;--bg:#030817;--panel:#08172b;--line:#164b83;--muted:#9db6d5;--text:#f4f8ff;--cyan:#28e7ff;--blue:#277cff;--green:#00f5a0;--gold:#ffd34e;--red:#ff5577}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#123f86 0,transparent 42%),radial-gradient(ellipse at 0% 35%,#062d51 0,transparent 40%),radial-gradient(ellipse at 100% 70%,#15104c 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:18px 14px 100px}
+.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{margin-bottom:18px;position:sticky;top:0;z-index:10;padding:10px 0;background:#030817eF;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#001322;font-weight:1000;font-size:23px;background:linear-gradient(135deg,#28e7ff,#317dff);box-shadow:0 0 28px #1caeff88}.brand b{letter-spacing:2px;font-size:18px}.brand small{display:block;color:#9bb9dd;font-size:10px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#0a1d36f5,#071327f7);border:1px solid #164b83;border-radius:23px;padding:20px;margin:16px 0;box-shadow:0 0 25px #087dff20,0 15px 38px #0008;position:relative;overflow:hidden}
+.hero{background:linear-gradient(115deg,#092f52,#0a1b3c 60%,#16184a);border-color:#1c83d9;box-shadow:0 0 35px #007bff38}
+.hero:after{content:"🎮";position:absolute;right:5%;bottom:-22px;font-size:110px;opacity:.12;filter:drop-shadow(0 0 18px #168dff);pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2.5px}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.08;margin:8px 0}h2{font-size:19px;margin:0 0 14px;letter-spacing:.2px}
+p{color:var(--muted);line-height:1.5;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:13px}
+.stat,.member{padding:17px;border:1px solid #1a4a7a;border-radius:19px;background:linear-gradient(145deg,#0b1c32,#061225);box-shadow:inset 0 1px #ffffff0b}
+.stat span,.member small{display:block;color:#9db6d5;font-size:11px;letter-spacing:.5px}
+.stat strong,.member strong{display:block;font-size:clamp(22px,4vw,30px);margin-top:8px;overflow-wrap:anywhere}
+.stat em{display:block;color:var(--cyan);font-size:11px;font-style:normal;margin-top:6px}
+button{border:1px solid #5cecff66;border-radius:14px;padding:13px 17px;font:800 14px system-ui;cursor:pointer;background:linear-gradient(105deg,#00d9ee,#398bff);color:#001322;margin:4px 5px 4px 0;box-shadow:0 0 18px #078dff45}
+button.secondary{background:#102746;color:var(--text);border:1px solid #2c5b8b;box-shadow:none}
+button.danger{background:linear-gradient(105deg,#842c50,#4b203b);color:#ffe5ed;border:1px solid #c14c79;box-shadow:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #28517e;border-radius:13px;background:#061326;color:var(--text);font:inherit}
+label{font-size:12px;color:#c7d8ec;font-weight:700}
+.pill{border:1px solid #2d75b2;border-radius:99px;padding:6px 11px;font-size:10px;color:#d7edff;letter-spacing:.8px;background:#0b2440}
+.cyan{color:var(--cyan)}.hidden{display:none!important}
+.login{max-width:460px;margin:8vh auto}.login .logo{margin:0 auto 18px;width:62px;height:62px}.login h1,.login>p{text-align:center}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{padding:15px;margin:10px 0;border:1px solid #174c80;border-radius:18px;background:linear-gradient(110deg,#0d2340,#08172a)}
+.item:first-child{border-top:1px solid #174c80}
+.item .row b{font-size:16px}
+.item p{margin:7px 0}
+.task-icon{width:58px;height:58px;flex:0 0 58px;border-radius:15px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#164d77,#101b42);border:1px solid #2985c4;box-shadow:0 0 16px #087dff33}
+.task-head{display:flex;gap:13px;align-items:center}
+.small{font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#message{display:none;position:sticky;top:76px;z-index:11;padding:13px 15px;border-radius:14px;background:#122b4a;border:1px solid #3478b6;margin-bottom:12px;box-shadow:0 8px 24px #0008}
+.footer{text-align:center;color:#6685a9;font-size:10px;letter-spacing:1px;padding:22px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-title h2{margin:0}
+.family-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#030817ed;border-top:1px solid #174b80;backdrop-filter:blur(18px)}
+.family-nav a{color:#9eb8d6;text-decoration:none;font-size:10px;text-align:center;flex:1;max-width:120px;padding:5px 2px}
+.family-nav a span{display:block;font-size:19px;margin-bottom:2px}
+.family-nav a:active,.family-nav a:hover{color:var(--cyan)}
+.rank-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #173b63}
+.rank-row:last-child{border:0}.rank-num{font-weight:900;color:var(--gold);font-size:18px;width:26px}
+.rank-name{flex:1}.rank-value{font-weight:900;color:var(--green)}
+@media(max-width:560px){.wrap{padding:12px 10px 100px}.card{padding:15px;border-radius:19px}.formgrid{grid-template-columns:1fr}.top{margin-bottom:12px}.hero:after{font-size:82px;right:2%}.family-nav a{font-size:9px}.stat{padding:15px}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">₿</div><div><b>PS5 BANK</b><small>CYBER PREMIUM · FAMILY SYSTEM</small></div></div><button id="logout" class="secondary hidden">Sair</button></header>
 <div id="message" role="status" aria-live="polite"></div>
 <section id="login" class="card login"><div class="logo">₿</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com"><label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button id="loginBtn" style="width:100%">Entrar na minha conta</button><p class="small">Use a conta cadastrada no Supabase Authentication. Não compartilhe sua senha.</p></section>
 <main id="app" class="hidden">
-<section class="card hero"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA DIGITAL FICTÍCIA</span></div></section>
-<section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
-<section class="card"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p></section>
-<section class="card"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"><option value="">Disponível para todos</option></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
+<section class="card hero" id="inicio"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA DIGITAL FICTÍCIA</span></div></section>
+<section class="grid" id="resumo"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
+<section class="card" id="ps5"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p></section>
+<section class="card" id="tarefas"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"><option value="">Disponível para todos</option></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
 <section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
-<section class="card"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
-</main><div class="footer">PS5 BANK 3.0 · CYBER PREMIUM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
+<section class="card" id="familia"><div class="row"><h2>🏆 RANKING DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList"></div></section>
+<nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#tarefas"><span>☑</span>Tarefas</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#familia"><span>🏆</span>Ranking</a></nav></main><div class="footer">PS5 BANK 3.0 · CYBER PREMIUM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
 <script>
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
@@ -55,7 +98,7 @@ async function load(){
   const formatSeconds=sec=>{sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60),r=sec%60;return r?`${m} min ${r} s`:`${m} min`;};
   $('dailyCap').textContent=formatSeconds(remaining);$('dayLimit').textContent=`${formatSeconds(remaining)} restantes de ${cap} min`;
   $('dailyCap').parentElement.querySelector('em').textContent=`${formatSeconds(used)} utilizados · compartilhado entre todos`; 
-  $('familyList').innerHTML=balances.map(x=>`<div class="member"><small>${esc(x.display_name)} · ${x.role==='parent'?'Responsável':'Integrante'}</small><strong>${money(x.balance_cents)}</strong><small>${minsFromCents(x.balance_cents)} em tempo de jogo</small></div>`).join('');
+  const ranked=[...balances].sort((a,b)=>Number(b.balance_cents||0)-Number(a.balance_cents||0));$('familyList').innerHTML=ranked.map((x,i)=>`<div class="rank-row"><span class="rank-num">${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'º'}</span><div class="rank-name"><b>${esc(x.display_name)}</b><small>${x.role==='parent'?'Responsável':'Integrante'} · ${minsFromCents(x.balance_cents)}</small></div><span class="rank-value">${money(x.balance_cents)}</span></div>`).join('');
   await loadTasks();
  }finally{loading=false;}
 }
@@ -66,7 +109,8 @@ async function loadTasks(){
  $('taskList').innerHTML=visible.length?visible.map(t=>{
   const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||(t.status==='available'?'Aberta para todos':'Integrante'),status={available:'Disponível para todos',pending:'Reservada',submitted:'Aguardando aprovação',approved:'Aprovada',rejected:'Rejeitada'}[t.status]||t.status;
   const claim=t.status==='available'&&!isParent,submit=t.status==='pending'&&t.assigned_to===user.id,minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
-  return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div><p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(t.rejection_reason)}</p>`:''}${claim?`<button onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<button class="secondary" onclick="submitTask('${t.id}')">Enviar para aprovação</button>`:''}</div>`;
+  const titleLower=String(t.title||'').toLowerCase();const taskIcon=/lou[cç]a|cozinha/.test(titleLower)?'🍽️':/sala|sof[aá]/.test(titleLower)?'🛋️':/quarto|cama/.test(titleLower)?'🛏️':/roupa|lavanderia/.test(titleLower)?'🧺':/banho|banheiro/.test(titleLower)?'🧼':/lixo/.test(titleLower)?'🗑️':'✨';
+  return `<div class="item"><div class="task-head"><div class="task-icon">${taskIcon}</div><div style="flex:1;min-width:0"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p></div></div>${t.description?`<p>${esc(t.description)}</p>`:''}${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(t.rejection_reason)}</p>`:''}${claim?`<button onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<button class="secondary" onclick="submitTask('${t.id}')">Enviar para aprovação</button>`:''}</div>`;
  }).join(''):'<p>Nenhuma tarefa encontrada para esta conta.</p>';
  if(isParent){const pending=tasks.filter(t=>t.status==='submitted');$('approvalList').innerHTML=pending.length?pending.map(t=>{let who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Integrante';return `<div class="item"><b>${esc(t.title)}</b><p>${esc(who)} · ${money(t.reward_cents)}</p><button onclick="approveTask('${t.id}')">Aprovar e creditar</button><button class="danger" onclick="rejectTask('${t.id}')">Rejeitar</button></div>`;}).join(''):'<p>Nenhuma tarefa aguardando aprovação.</p>';}
 }
