@@ -47,11 +47,14 @@ async function load(){
   $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';
   $('createTask').classList.toggle('hidden',!isParent);$('approvalCard').classList.toggle('hidden',!isParent);
   $('taskMember').innerHTML=profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
-  const [br,sr]=await Promise.all([db.from('family_account_balances').select('id,display_name,role,balance_cents'),db.from('family_settings').select('*').eq('id',true).single()]);
-  if(br.error)throw br.error;if(sr.error)throw sr.error;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
+  const [br,ur]=await Promise.all([db.from('family_account_balances').select('id,display_name,role,balance_cents'),db.rpc('get_family_ps5_daily_usage')]);
+  if(br.error)throw br.error;if(ur.error)throw ur.error;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
   $('balance').textContent=money(cents);$('gameBalance').textContent=game;$('gameBalance2').textContent=game;
-  const cap=[0,6].includes(new Date().getDay())?sr.data.weekend_ps5_minutes:sr.data.weekday_ps5_minutes;
-  $('dailyCap').textContent=cap+' min';$('dayLimit').textContent=cap+' min';
+  const usage=Array.isArray(ur.data)?ur.data[0]:ur.data;if(!usage)throw new Error('Não foi possível consultar o limite familiar.');
+  const cap=Number(usage.daily_limit_minutes||0),remaining=Number(usage.remaining_seconds||0),used=Number(usage.consumed_seconds||0);
+  const formatSeconds=sec=>{sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60),r=sec%60;return r?`${m} min ${r} s`:`${m} min`;};
+  $('dailyCap').textContent=formatSeconds(remaining);$('dayLimit').textContent=`${formatSeconds(remaining)} restantes de ${cap} min`;
+  $('dailyCap').parentElement.querySelector('em').textContent=`${formatSeconds(used)} utilizados · compartilhado entre todos`; 
   $('familyList').innerHTML=balances.map(x=>`<div class="member"><small>${esc(x.display_name)} · ${x.role==='parent'?'Responsável':'Integrante'}</small><strong>${money(x.balance_cents)}</strong><small>${minsFromCents(x.balance_cents)} em tempo de jogo</small></div>`).join('');
   await loadTasks();
  }finally{loading=false;}
@@ -85,7 +88,7 @@ $('createTaskBtn').onclick=async()=>{
   $('taskTitle').value='';$('taskDesc').value='';$('taskReward').value='';msg('Tarefa cadastrada com sucesso!');await loadTasks();
  }catch(e){msg(e.message,true);}finally{busy(b,false,'＋ Cadastrar tarefa');}
 };
-$('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;msg('Sessão PS5 iniciada!');}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
+$('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;msg('Sessão PS5 iniciada!');await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
 $('stopSession').onclick=async()=>{let b=$('stopSession');busy(b,true);try{const {data,error}=await db.rpc('stop_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão encerrada. Tempo contabilizado pelo banco.';if(typeof data==='number')$('sessionInfo').textContent+=` Tempo cobrado: ${Math.floor(data/60)} min ${data%60} s.`;msg('Sessão encerrada e tempo contabilizado.');await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'■ Encerrar sessão');}};
 db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}});
 (async()=>{try{await load();}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true);}})();
