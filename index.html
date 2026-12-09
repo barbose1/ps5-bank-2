@@ -21,7 +21,7 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid
 <section class="card hero"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA DIGITAL FICTÍCIA</span></div></section>
 <section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
 <section class="card"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p></section>
-<section class="card"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
+<section class="card"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"><option value="">Disponível para todos</option></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
 <section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
 <section class="card"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
 </main><div class="footer">PS5 BANK 3.0 · CYBER PREMIUM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
@@ -46,7 +46,7 @@ async function load(){
   isParent=profile.role==='parent';$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
   $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';
   $('createTask').classList.toggle('hidden',!isParent);$('approvalCard').classList.toggle('hidden',!isParent);
-  $('taskMember').innerHTML=profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
+  $('taskMember').innerHTML='<option value="">Disponível para todos</option>'+profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
   const [br,ur]=await Promise.all([db.from('family_account_balances').select('id,display_name,role,balance_cents'),db.rpc('get_family_ps5_daily_usage')]);
   if(br.error)throw br.error;if(ur.error)throw ur.error;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
   $('balance').textContent=money(cents);$('gameBalance').textContent=game;$('gameBalance2').textContent=game;
@@ -62,14 +62,15 @@ async function load(){
 async function loadTasks(){
  const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason').order('created_at',{ascending:false}).limit(100);
  if(error)throw error;tasks=data||[];
- const visible=tasks.filter(t=>isParent||t.assigned_to===user.id);
+ const visible=tasks.filter(t=>isParent||t.assigned_to===user.id||t.status==='available');
  $('taskList').innerHTML=visible.length?visible.map(t=>{
-  const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Integrante',status={pending:'Disponível',submitted:'Aguardando aprovação',approved:'Aprovada',rejected:'Rejeitada'}[t.status]||t.status;
-  const submit=t.status==='pending'&&t.assigned_to===user.id,minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
-  return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div><p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(t.rejection_reason)}</p>`:''}${submit?`<button class="secondary" onclick="submitTask('${t.id}')">Enviar para aprovação</button>`:''}</div>`;
+  const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||(t.status==='available'?'Aberta para todos':'Integrante'),status={available:'Disponível para todos',pending:'Reservada',submitted:'Aguardando aprovação',approved:'Aprovada',rejected:'Rejeitada'}[t.status]||t.status;
+  const claim=t.status==='available'&&!isParent,submit=t.status==='pending'&&t.assigned_to===user.id,minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
+  return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div><p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(t.rejection_reason)}</p>`:''}${claim?`<button onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<button class="secondary" onclick="submitTask('${t.id}')">Enviar para aprovação</button>`:''}</div>`;
  }).join(''):'<p>Nenhuma tarefa encontrada para esta conta.</p>';
  if(isParent){const pending=tasks.filter(t=>t.status==='submitted');$('approvalList').innerHTML=pending.length?pending.map(t=>{let who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Integrante';return `<div class="item"><b>${esc(t.title)}</b><p>${esc(who)} · ${money(t.reward_cents)}</p><button onclick="approveTask('${t.id}')">Aprovar e creditar</button><button class="danger" onclick="rejectTask('${t.id}')">Rejeitar</button></div>`;}).join(''):'<p>Nenhuma tarefa aguardando aprovação.</p>';}
 }
+window.claimTask=async id=>{try{const {error}=await db.rpc('claim_task',{p_task_id:id});if(error)throw error;msg('Tarefa reservada para você!');await load();}catch(e){msg(e.message,true);}};
 window.submitTask=async id=>{try{let {error}=await db.rpc('submit_task',{p_task_id:id});if(error)throw error;msg('Tarefa enviada para aprovação!');await loadTasks();}catch(e){msg(e.message,true);}};
 window.approveTask=async id=>{try{let {error}=await db.rpc('approve_task',{p_task_id:id});if(error)throw error;msg('Tarefa aprovada e crédito lançado!');await load();}catch(e){msg(e.message,true);}};
 window.rejectTask=async id=>{try{let reason=prompt('Motivo da rejeição (opcional):')||null;let {error}=await db.rpc('reject_task',{p_task_id:id,p_reason:reason});if(error)throw error;msg('Tarefa rejeitada.');await loadTasks();}catch(e){msg(e.message,true);}};
@@ -80,12 +81,12 @@ $('createTaskBtn').onclick=async()=>{
  try{
   const {data:authData,error:authError}=await db.auth.getUser();if(authError)throw authError;
   const authenticatedUser=authData.user;if(!authenticatedUser)throw new Error('Sua sessão expirou. Entre novamente.');
-  const title=$('taskTitle').value.trim(),description=$('taskDesc').value.trim(),assigned_to=$('taskMember').value;
+  const title=$('taskTitle').value.trim(),description=$('taskDesc').value.trim(),assigned_to=$('taskMember').value||null;
   const raw=String($('taskReward').value).trim().replace(',','.'),reward=Number(raw),reward_cents=Math.round(reward*100);
   if(!title||!Number.isFinite(reward)||reward_cents<1)throw new Error('Informe o nome da tarefa e um valor válido.');
   if(!isParent)throw new Error('Somente responsáveis podem cadastrar tarefas.');
   const {error}=await db.from('tasks').insert({title,description,assigned_to,reward_cents,created_by:authenticatedUser.id});if(error)throw error;
-  $('taskTitle').value='';$('taskDesc').value='';$('taskReward').value='';msg('Tarefa cadastrada com sucesso!');await loadTasks();
+  $('taskTitle').value='';$('taskDesc').value='';$('taskReward').value='';$('taskMember').value='';msg(assigned_to?'Tarefa cadastrada com responsável!':'Tarefa publicada para toda a família!');await loadTasks();
  }catch(e){msg(e.message,true);}finally{busy(b,false,'＋ Cadastrar tarefa');}
 };
 $('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;msg('Sessão PS5 iniciada!');await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
