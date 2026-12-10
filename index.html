@@ -33,7 +33,7 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let user=null,profile=null,profiles=[],tasks=[],isParent=false,loading=false,selectedAvatar="preset:controller";
+let user=null,profile=null,profiles=[],tasks=[],isParent=false,loadVersion=0,selectedAvatar="preset:controller";
 const $=id=>document.getElementById(id);
 const money=c=>(Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -63,28 +63,30 @@ async function loadWeeklyCalendar(){
  $('archiveWeekBtn').textContent=week.status==='archived'?'Semana arquivada':'Arquivar semana concluída';
 }
 async function load(){
- if(loading)return;loading=true;
+ const version=++loadVersion;
  try{
-  const {data:au,error:ae}=await db.auth.getUser();if(ae)throw ae;user=au.user;
+  const {data:au,error:ae}=await db.auth.getUser();if(ae)throw ae;if(version!==loadVersion)return;user=au.user;
   if(!user){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');return;}
-  const {data:p,error:pe}=await db.from('profiles').select('id,display_name,role,avatar_path').order('display_name');if(pe)throw pe;profiles=p||[];
-  profile=profiles.find(x=>x.id===user.id);if(!profile)throw new Error('Perfil não encontrado em public.profiles para esta conta.');
+  const currentUserId=user.id;
+  const {data:p,error:pe}=await db.from('profiles').select('id,display_name,role,avatar_path').order('display_name');if(pe)throw pe;if(version!==loadVersion)return;profiles=p||[];
+  profile=profiles.find(x=>x.id===currentUserId);if(!profile)throw new Error('Perfil não encontrado em public.profiles para esta conta.');
   isParent=profile.role==='parent';$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
-  if(isParent){const start=weekStartLocal();const {data:existingWeek,error:existingWeekError}=await db.from('task_weeks').select('status').eq('week_start',start).maybeSingle();if(existingWeekError)throw existingWeekError;if(!existingWeek||existingWeek.status!=='archived'){const {error:weekGenError}=await db.rpc('generate_weekly_tasks');if(weekGenError)throw weekGenError;}}
+  if(isParent){const start=weekStartLocal();const {data:existingWeek,error:existingWeekError}=await db.from('task_weeks').select('status').eq('week_start',start).maybeSingle();if(existingWeekError)throw existingWeekError;if(version!==loadVersion)return;if(!existingWeek||existingWeek.status!=='archived'){const {error:weekGenError}=await db.rpc('generate_weekly_tasks');if(weekGenError)throw weekGenError;if(version!==loadVersion)return;}}
   $('childEmailCard').classList.toggle('hidden',!isParent);
   if(isParent){const children=profiles.filter(x=>x.role==='child');$('childEmailMember').innerHTML=children.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');}
-  $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';$('avatarOwnerName').textContent=profile.display_name;$('myAvatarPreview').innerHTML='';await renderAvatar(profile.avatar_path,$('myAvatarPreview'));selectedAvatar=profile.avatar_path||'preset:controller';document.querySelectorAll('[data-avatar]').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===selectedAvatar));
+  $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';$('avatarOwnerName').textContent=profile.display_name;$('myAvatarPreview').innerHTML='';await renderAvatar(profile.avatar_path,$('myAvatarPreview'));if(version!==loadVersion)return;selectedAvatar=profile.avatar_path||'preset:controller';document.querySelectorAll('[data-avatar]').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===selectedAvatar));
   $('createTask').classList.toggle('hidden',!isParent);$('approvalCard').classList.toggle('hidden',!isParent);
   $('taskMember').innerHTML=profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
   const [br,sr]=await Promise.all([db.from('family_account_balances').select('id,display_name,role,balance_cents'),db.from('family_settings').select('*').eq('id',true).single()]);
-  if(br.error)throw br.error;if(sr.error)throw sr.error;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
+  if(br.error)throw br.error;if(sr.error)throw sr.error;if(version!==loadVersion)return;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
   $('balance').textContent=money(cents);$('gameBalance').textContent=game;$('gameBalance2').textContent=game;
   const cap=[0,6].includes(new Date().getDay())?sr.data.weekend_ps5_minutes:sr.data.weekday_ps5_minutes;
   $('dailyCap').textContent=cap+' min';$('dayLimit').textContent=cap+' min';
   $('familyList').innerHTML=await Promise.all(balances.map(async x=>{const memberProfile=profiles.find(p=>p.id===x.id);let avatar='🎮';if(memberProfile?.avatar_path?.startsWith('preset:'))avatar=presetEmoji[memberProfile.avatar_path]||'🎮';else if(memberProfile?.avatar_path){try{const u=await signedMedia(memberProfile.avatar_path);avatar=`<img class="avatar-sm" src="${esc(u)}" alt="">`;}catch(e){avatar='🎮';}}return `<div class="member"><small>${avatar}${esc(x.display_name)} · ${x.role==='parent'?'Responsável':'Integrante'}</small><strong>${money(x.balance_cents)}</strong><small>${minsFromCents(x.balance_cents)} em tempo de jogo</small></div>`;})).then(a=>a.join(''));
-  await loadTasks();
-  await loadWeeklyCalendar();
- }finally{loading=false;}
+  if(version!==loadVersion)return;
+  await loadTasks();if(version!==loadVersion)return;
+  await loadWeeklyCalendar();if(version!==loadVersion)return;
+ }catch(e){if(version===loadVersion)throw e;}
 }
 async function loadTasks(){
  const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path').order('created_at',{ascending:false}).limit(100);
@@ -200,6 +202,6 @@ $('repeatWeekly').onchange=()=>{$('weeklyDayArea').classList.toggle('hidden',!$(
 $('archiveWeekBtn').onclick=async()=>{const b=$('archiveWeekBtn');if(!confirm('Arquivar a semana atual? Isso só será permitido se todas as tarefas estiverem aprovadas.'))return;busy(b,true);try{const {error}=await db.rpc('archive_completed_task_week',{p_week_start:weekStartLocal()});if(error)throw error;msg('Semana arquivada com sucesso. O histórico foi preservado.');await loadWeeklyCalendar();}catch(e){msg(e.message,true);}finally{busy(b,false,'Arquivar semana concluída');}};
 $('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;msg('Sessão PS5 iniciada!');}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
 $('stopSession').onclick=async()=>{let b=$('stopSession');busy(b,true);try{const {data,error}=await db.rpc('stop_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão encerrada. Tempo contabilizado pelo banco.';if(typeof data==='number')$('sessionInfo').textContent+=` Tempo cobrado: ${Math.floor(data/60)} min ${data%60} s.`;msg('Sessão encerrada e tempo contabilizado.');await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'■ Encerrar sessão');}};
-db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}});
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){loadVersion++;user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}else if(event==='SIGNED_IN'){setTimeout(()=>load().catch(e=>msg(e.message||'Não foi possível carregar a conta.',true)),0);}});
 (async()=>{try{await load();}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true);}})();
 </script></body></html>
