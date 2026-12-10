@@ -10,19 +10,20 @@
 .wrap{max-width:1080px;margin:auto;padding:20px 14px 50px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#06131b;font-weight:1000;font-size:21px;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 25px #61f0dc44}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
 .card{background:linear-gradient(145deg,#111e33f5,#0b1424f7);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 0 26px #61f0dc12,0 14px 38px #0004}.hero{background:linear-gradient(120deg,#16384b,#121d38 65%,#1b1b42);position:relative;overflow:hidden}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2px}h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:7px 0}h2{font-size:17px;margin:0 0 13px}p{color:var(--muted);line-height:1.5;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.stat,.member{padding:16px;border:1px solid #2a405f;border-radius:16px;background:linear-gradient(145deg,#0e1b2e,#091322)}.stat span,.member small{display:block;color:var(--muted);font-size:11px}.stat strong,.member strong{display:block;font-size:clamp(21px,4vw,28px);margin-top:7px;overflow-wrap:anywhere}.stat em{display:block;color:var(--cyan);font-size:11px;font-style:normal;margin-top:5px}
 button{border:0;border-radius:12px;padding:12px 16px;font:700 14px system-ui;cursor:pointer;background:linear-gradient(105deg,var(--cyan),#91baff);color:#06131b;margin:4px 5px 4px 0}button.secondary{background:#1b2c47;color:var(--text);border:1px solid #3b5276}button.danger{background:#4b2738;color:#ffdee5;border:1px solid #814258}button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #344b6d;border-radius:12px;background:#081323;color:var(--text);font:inherit}label{font-size:12px;color:#bdcce1;font-weight:700}.pill{border:1px solid #3a5579;border-radius:99px;padding:5px 10px;font-size:10px;color:#c9d9f1;letter-spacing:.7px}.cyan{color:var(--cyan)}.hidden{display:none!important}.login{max-width:450px;margin:8vh auto}.login .logo{margin:0 auto 18px;width:58px;height:58px}.login h1,.login>p{text-align:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{padding:14px 0;border-top:1px solid #293d5b}.item:first-child{border-top:0}.small{font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}#message{display:none;position:sticky;top:8px;z-index:5;padding:12px;border-radius:12px;background:#1b2d48;border:1px solid #486184;margin-bottom:12px}.footer{text-align:center;color:#617592;font-size:10px;letter-spacing:1px;padding:18px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #344b6d;border-radius:12px;background:#081323;color:var(--text);font:inherit}label{font-size:12px;color:#bdcce1;font-weight:700}.pill{border:1px solid #3a5579;border-radius:99px;padding:5px 10px;font-size:10px;color:#c9d9f1;letter-spacing:.7px}.cyan{color:var(--cyan)}.hidden{display:none!important}.login{max-width:450px;margin:8vh auto}.login .logo{margin:0 auto 18px;width:58px;height:58px}.login h1,.login>p{text-align:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{padding:14px 0;border-top:1px solid #293d5b}.item:first-child{border-top:0}.small{font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}#message{display:none;position:sticky;top:8px;z-index:5;padding:12px;border-radius:12px;background:#1b2d48;border:1px solid #486184;margin-bottom:12px}.footer{text-align:center;color:#617592;font-size:10px;letter-spacing:1px;padding:18px}.password-wrap{display:flex;align-items:center;gap:8px}.password-wrap input{flex:1;min-width:0}.eye-btn{flex:0 0 52px;height:46px;padding:8px;margin:7px 0 13px;font-size:18px}
 @media(max-width:560px){.wrap{padding:14px 10px 35px}.card{padding:15px}.formgrid{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">₿</div><div><b>PS5 BANK</b><small>CYBER PREMIUM · FAMILY SYSTEM</small></div></div><button id="logout" class="secondary hidden">Sair</button></header>
 <div id="message" role="status" aria-live="polite"></div>
-<section id="login" class="card login"><div class="logo">₿</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button id="loginBtn" style="width:100%">Entrar na minha conta</button><p class="small">Use a conta cadastrada no Supabase Authentication. Não compartilhe sua senha.</p></section>
+<section id="login" class="card login"><div class="logo">₿</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
 <section class="card hero"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA DIGITAL FICTÍCIA</span></div></section>
 <section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
 <section class="card"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p></section>
 <section class="card"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
 <section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
+<section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section>
 <section class="card"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
 </main><div class="footer">PS5 BANK 3.0 · CYBER PREMIUM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
 <script>
@@ -44,6 +45,8 @@ async function load(){
   const {data:p,error:pe}=await db.from('profiles').select('id,display_name,role').order('display_name');if(pe)throw pe;profiles=p||[];
   profile=profiles.find(x=>x.id===user.id);if(!profile)throw new Error('Perfil não encontrado em public.profiles para esta conta.');
   isParent=profile.role==='parent';$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
+  $('childEmailCard').classList.toggle('hidden',!isParent);
+  if(isParent){const children=profiles.filter(x=>x.role==='child');$('childEmailMember').innerHTML=children.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');}
   $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';
   $('createTask').classList.toggle('hidden',!isParent);$('approvalCard').classList.toggle('hidden',!isParent);
   $('taskMember').innerHTML=profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
@@ -83,11 +86,11 @@ $('loginBtn').onclick=async()=>{
   }else{
    const response=await fetch(`${SUPABASE_URL}/functions/v1/smart-action`,{
     method:'POST',
-    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`},
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY},
     body:JSON.stringify({username:identifier.toLowerCase(),password})
    });
    const result=await response.json();
-   if(!response.ok||!result.session)throw new Error(result.error||'Usuário ou senha inválidos.');
+   if(!response.ok||!result.session)throw new Error(result.error||'Não foi possível autenticar pelo nome de usuário.');
    const {data,error}=await db.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});
    if(error)throw error;
    user=data.user||result.user;
@@ -96,6 +99,46 @@ $('loginBtn').onclick=async()=>{
   msg('Login realizado com sucesso!');
  }catch(e){msg(e.message||'Não foi possível entrar.',true);}
  finally{busy(b,false,'Entrar na minha conta');}
+};
+$('togglePassword').onclick=()=>{
+ const field=$('password'),show=field.type==='password';
+ field.type=show?'text':'password';
+ $('togglePassword').textContent=show?'◎':'◉';
+ $('togglePassword').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
+ $('togglePassword').title=show?'Ocultar senha':'Mostrar senha';
+};
+$('recoverBtn').onclick=async()=>{
+ const email=$('identifier').value.trim();
+ if(!email||!email.includes('@')){msg('Digite o e-mail cadastrado no campo acima para receber o link de recuperação.',true);$('identifier').focus();return;}
+ const b=$('recoverBtn');busy(b,true);
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+  if(error)throw error;
+  msg('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação. Verifique também o spam.');
+ }catch(e){msg(e.message||'Não foi possível solicitar a recuperação.',true);}
+ finally{busy(b,false,'Recuperar senha');}
+};
+$('saveChildEmailBtn').onclick=async()=>{
+ const b=$('saveChildEmailBtn');busy(b,true);
+ try{
+  if(!isParent)throw new Error('Somente responsáveis podem alterar e-mails.');
+  const childUserId=$('childEmailMember').value,newEmail=$('childNewEmail').value.trim().toLowerCase();
+  if(!childUserId)throw new Error('Selecione uma criança.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail))throw new Error('Digite um e-mail válido.');
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente.');
+  const response=await fetch(`${SUPABASE_URL}/functions/v1/family-admin`,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${session.access_token}`},
+   body:JSON.stringify({action:'change_child_email',child_user_id:childUserId,new_email:newEmail})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.error||'Não foi possível atualizar o e-mail.');
+  $('childNewEmail').value='';
+  msg('E-mail atualizado. O ID da conta foi preservado; saldos, tarefas e histórico continuam vinculados à criança.');
+ }catch(e){msg(e.message||'Falha ao atualizar o e-mail.',true);}
+ finally{busy(b,false,'Salvar novo e-mail');}
 };
 $('logout').onclick=async()=>{let {error}=await db.auth.signOut();if(error){msg(error.message,true);return;}user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');msg('Você saiu da sua conta.');};
 $('createTaskBtn').onclick=async()=>{
