@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b16"><title>PS5 BANK 3.3 — Cyber Premium Evolution</title>
+<meta name="theme-color" content="#070b16"><title>PS5 BANK 4.1 — Catálogo Inteligente</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--bg:#080817;--panel:#11112a;--line:#34346b;--muted:#a6a6cb;--text:#f7f5ff;--cyan:#61eaff;--blue:#6f8cff;--violet:#a56bff;--pink:#e45cff;--gold:#ffd477;--red:#ff718e;--green:#62f2c2}
@@ -26,12 +26,12 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid
 <section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
 <section class="card" id="ps5"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p><div id="sessionTimer" class="timer-panel" aria-live="polite"><div class="timer-label" id="timerLabel">SESSÃO PS5 EM ANDAMENTO</div><div class="timer-value" id="timerValue">--:--</div><div class="timer-owner" id="timerOwner"></div></div></section>
 <section class="card" id="weeklyCalendarCard"><div class="row"><h2>📅 CALENDÁRIO SEMANAL</h2><span class="pill" id="weekLabel">SEMANA ATUAL</span></div><p class="small">Tarefas programadas de segunda a domingo. As semanas anteriores permanecem no histórico.</p><div id="weeklyCalendar"><p>Carregando calendário...</p></div><div id="archiveWeekArea" class="hidden"><button id="archiveWeekBtn" class="secondary">Arquivar semana concluída</button></div></section>
-<section class="card" id="tasksCard"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><label for="taskImageFile">Imagem da tarefa (opcional)</label><input id="taskImageFile" type="file" accept="image/*"><p class="upload-note">Envie uma foto real da casa ou deixe sem imagem para usar a ilustração padrão.</p><label style="display:flex;align-items:center;gap:9px;margin:5px 0 10px"><input id="repeatWeekly" type="checkbox" style="width:auto;margin:0"> Repetir esta tarefa toda semana</label><div id="weeklyDayArea" class="hidden"><label>Dia da semana</label><select id="weeklyDay"><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="7">Domingo</option></select><p class="small">A tarefa será criada novamente nesse dia nas próximas semanas, enquanto a programação estiver ativa.</p></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
+<section class="card" id="tasksCard"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label for="taskCatalogSelect">Escolher tarefa pronta do catálogo</label><select id="taskCatalogSelect"><option value="">＋ Criar tarefa personalizada</option></select><p class="upload-note">Escolha um modelo para preencher título, descrição e recompensa. Todos os campos continuam editáveis.</p><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><label for="taskImageFile">Imagem da tarefa (opcional)</label><input id="taskImageFile" type="file" accept="image/*"><p class="upload-note">Envie uma foto real da casa ou deixe sem imagem para usar a ilustração padrão.</p><label style="display:flex;align-items:center;gap:9px;margin:5px 0 10px"><input id="repeatWeekly" type="checkbox" style="width:auto;margin:0"> Repetir esta tarefa toda semana</label><div id="weeklyDayArea" class="hidden"><label>Dia da semana</label><select id="weeklyDay"><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="7">Domingo</option></select><p class="small">A tarefa será criada novamente nesse dia nas próximas semanas, enquanto a programação estiver ativa.</p></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div></section>
 <section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
 <section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section>
 <section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
 <nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#tasksCard"><span>✦</span>Tarefas</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#familyCard"><span>♛</span>Família</a></nav>
-</main><div class="footer">PS5 BANK 3.3 · CYBER PREMIUM EVOLUTION · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
+</main><div class="footer">PS5 BANK 4.1 · CYBER PREMIUM EVOLUTION · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
 <script>
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
@@ -41,6 +41,22 @@ const $=id=>document.getElementById(id);
 const money=c=>(Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function minsFromCents(c){let sec=Math.floor(Math.max(0,Number(c||0))*60/100),m=Math.floor(sec/60),r=sec%60;return r?`${m} min ${r} s`:`${m} min`;}
+let taskCatalog=[];
+async function loadTaskCatalog(){
+ if(!isParent)return;
+ const select=$('taskCatalogSelect');
+ const {data,error}=await db.from('household_task_catalog').select('id,category,title,description,reward_cents,suggested_frequency,image_path').eq('active',true).order('category').order('title');
+ if(error)throw new Error('Não foi possível carregar o catálogo de tarefas: '+error.message);
+ taskCatalog=data||[];
+ const groups={};taskCatalog.forEach(t=>(groups[t.category]??=[]).push(t));
+ select.innerHTML='<option value="">＋ Criar tarefa personalizada</option>'+Object.entries(groups).map(([category,items])=>`<optgroup label="${esc(category)}">${items.map(t=>`<option value="${esc(t.id)}">${esc(t.title)} · ${money(t.reward_cents)}</option>`).join('')}</optgroup>`).join('');
+}
+function applyCatalogTask(id){
+ const item=taskCatalog.find(t=>t.id===id);if(!item)return;
+ $('taskTitle').value=item.title||'';$('taskDesc').value=item.description||'';$('taskReward').value=(Number(item.reward_cents||0)/100).toFixed(2);
+ // O modelo fornece uma sugestão; a imagem da tarefa pode ser substituída no cadastro.
+ if(item.image_path){msg('Modelo carregado. A imagem de referência já está vinculada ao catálogo; você pode substituí-la ao cadastrar.');}
+}
 function msg(t,bad=false){let e=$('message');e.textContent=t;e.style.display='block';e.style.borderColor=bad?'#a34b5a':'#486184';window.scrollTo({top:0,behavior:'smooth'});}
 function busy(b,v,label){b.disabled=v;if(label)b.textContent=v?'Aguarde…':label;}
 function weekStartLocal(){const d=new Date();d.setHours(12,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10);}
@@ -85,6 +101,7 @@ async function load(){
   $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';$('avatarOwnerName').textContent=profile.display_name;$('myAvatarPreview').innerHTML='';await renderAvatar(profile.avatar_path,$('myAvatarPreview'));if(version!==loadVersion)return;selectedAvatar=profile.avatar_path||'preset:controller';document.querySelectorAll('[data-avatar]').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===selectedAvatar));
   $('createTask').classList.toggle('hidden',!isParent);$('approvalCard').classList.toggle('hidden',!isParent);
   $('taskMember').innerHTML='<option value="">Disponível para todos</option>'+profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
+  if(isParent)await loadTaskCatalog();
   const [br,sr]=await Promise.all([db.from('family_account_balances').select('id,display_name,role,balance_cents'),db.from('family_settings').select('*').eq('id',true).single()]);
   if(br.error)throw br.error;if(sr.error)throw sr.error;if(version!==loadVersion)return;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
   $('balance').textContent=money(cents);$('gameBalance').textContent=game;$('gameBalance2').textContent=game;
@@ -183,6 +200,7 @@ document.querySelectorAll('[data-avatar]').forEach(btn=>btn.onclick=()=>{selecte
 $('avatarFile').onchange=()=>{const file=$('avatarFile').files?.[0];if(!file)return;selectedAvatar='';document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.remove('selected'));const reader=new FileReader();reader.onload=()=>{$('myAvatarPreview').innerHTML=`<img src="${reader.result}" alt="Prévia da foto" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;};reader.readAsDataURL(file);};
 $('saveAvatarBtn').onclick=async()=>{const b=$('saveAvatarBtn');busy(b,true);try{let path=selectedAvatar;const file=$('avatarFile').files?.[0];if(file)path=await uploadMedia(file,'avatars');if(!path)throw new Error('Escolha um avatar ou uma foto.');const {error}=await db.rpc('set_my_avatar_path',{p_path:path});if(error)throw error;profile.avatar_path=path;profiles=profiles.map(p=>p.id===user.id?{...p,avatar_path:path}:p);$('avatarFile').value='';await renderAvatar(path,$('myAvatarPreview'));msg('Avatar atualizado com sucesso!');}catch(e){msg(e.message,true);}finally{busy(b,false,'Salvar meu avatar');}};
 $('logout').onclick=async()=>{let {error}=await db.auth.signOut();if(error){msg(error.message,true);return;}stopSessionDisplay();user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');msg('Você saiu da sua conta.');};
+$('taskCatalogSelect').onchange=()=>applyCatalogTask($('taskCatalogSelect').value);
 $('createTaskBtn').onclick=async()=>{
  let b=$('createTaskBtn');busy(b,true);
  try{
@@ -192,7 +210,9 @@ $('createTaskBtn').onclick=async()=>{
   const raw=String($('taskReward').value).trim().replace(',','.'),reward=Number(raw),reward_cents=Math.round(reward*100);
   if(!title||!Number.isFinite(reward)||reward_cents<1)throw new Error('Informe o nome da tarefa e um valor válido.');
   if(!isParent)throw new Error('Somente responsáveis podem cadastrar tarefas.');
-  const taskImagePath=await uploadMedia($('taskImageFile').files?.[0],'tasks');
+  const uploadedTaskImagePath=await uploadMedia($('taskImageFile').files?.[0],'tasks');
+  const selectedCatalogTask=taskCatalog.find(t=>t.id===$('taskCatalogSelect').value);
+  const taskImagePath=uploadedTaskImagePath||selectedCatalogTask?.image_path||null;
   if($('repeatWeekly').checked){
    const weekday=Number($('weeklyDay').value);
    const {error:templateError}=await db.from('weekly_task_templates').insert({title,description,assigned_to:assigned_to||null,reward_cents,weekday,active:true,created_by:authenticatedUser.id,image_path:taskImagePath});
@@ -204,7 +224,7 @@ $('createTaskBtn').onclick=async()=>{
    const {error}=await db.from('tasks').insert({title,description,assigned_to:assigned_to||null,reward_cents,created_by:authenticatedUser.id,image_path:taskImagePath});if(error)throw error;
    msg('Tarefa cadastrada com sucesso!');
   }
-  $('taskTitle').value='';$('taskDesc').value='';$('taskReward').value='';$('taskImageFile').value='';$('repeatWeekly').checked=false;$('weeklyDayArea').classList.add('hidden');await loadTasks();await loadWeeklyCalendar();
+  $('taskCatalogSelect').value='';$('taskTitle').value='';$('taskDesc').value='';$('taskReward').value='';$('taskImageFile').value='';$('repeatWeekly').checked=false;$('weeklyDayArea').classList.add('hidden');await loadTasks();await loadWeeklyCalendar();
  }catch(e){msg(e.message,true);}finally{busy(b,false,'＋ Cadastrar tarefa');}
 };
 $('repeatWeekly').onchange=()=>{$('weeklyDayArea').classList.toggle('hidden',!$('repeatWeekly').checked);};
