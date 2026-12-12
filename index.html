@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b16"><title>PS5 BANK 6.0 — Ultimate Family System</title>
+<meta name="theme-color" content="#07111f"><meta name="description" content="PS5 BANK — sistema familiar de tarefas, recompensas e tempo de jogo."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>PS5 BANK 7.0 — Future Family System</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--bg:#080817;--panel:#11112a;--line:#34346b;--muted:#a6a6cb;--text:#f7f5ff;--cyan:#61eaff;--blue:#6f8cff;--violet:#a56bff;--pink:#e45cff;--gold:#ffd477;--red:#ff718e;--green:#62f2c2}
@@ -41,9 +41,21 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid
 .v6-empty{padding:16px;border:1px dashed #514982;border-radius:14px;color:var(--muted);font-size:12px}
 @media(max-width:700px){.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v6-evidence img{height:115px}}
 
+
+
+/* FUTURE FAMILY SYSTEM 7.0 — visual layer only; business logic retained */
+:root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:#1d4057;--muted:#91aabd;--text:#eaf8ff;--cyan:#36e6ff;--blue:#328cff;--violet:#8b78ff;--pink:#e75dce;--gold:#ffc96b;--red:#ff6d83;--green:#55f0b5}
+html{scroll-padding-top:100px}body{background:radial-gradient(ellipse at 8% 0%,#06344a88 0,transparent 34%),radial-gradient(ellipse at 92% 12%,#172b6480 0,transparent 34%),radial-gradient(ellipse at 50% 100%,#073b3580 0,transparent 38%),#050b14;color:var(--text)}
+.wrap{max-width:1160px;padding:16px 16px 112px}.top{background:#050b14eF;border-bottom:1px solid #1c5268;padding:12px 4px;box-shadow:0 10px 30px #0005}.brand{gap:13px}.logo{border-radius:15px;background:linear-gradient(145deg,#40f0ff,#2785ff 65%,#55efc1);color:#04121c;box-shadow:0 0 26px #25dfff66;font-weight:1000}.brand b{letter-spacing:2.8px}.brand small{color:#71cfe2;letter-spacing:2px}.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.install-btn{background:linear-gradient(110deg,#13b9cf,#267dff);color:#03111b;border:1px solid #6ceeff;box-shadow:0 0 22px #16d9ff44}
+.card{background:linear-gradient(145deg,#102538ed,#0a1422f5 72%,#101d31f5);border:1px solid #20506a;border-radius:22px;box-shadow:inset 0 1px #b8f4ff0b,0 14px 38px #0007,0 0 22px #0b9fc018}.hero{background:linear-gradient(115deg,#0c4054,#12365b 54%,#182a51);border-color:#2d9db5;box-shadow:0 0 34px #0bbbd52b,0 18px 42px #0008}.hero:after{color:#65f2ff;opacity:.11}.eyebrow,.v6-kicker{color:var(--cyan)}.stat,.member,.v6-metric{background:linear-gradient(145deg,#102b3d,#0a1727 78%);border:1px solid #24516a;box-shadow:inset 0 1px #d7faff0c,0 9px 25px #0005}.stat strong,.member strong,.v6-metric strong{color:#f0fcff}.stat em,.v6-metric em{color:#57e9f5}
+button{background:linear-gradient(110deg,#147fbd,#416dff 68%,#7863ed);border:1px solid #55d9ff88;box-shadow:0 5px 18px #167ac044;color:#fff}button.secondary{background:linear-gradient(110deg,#142c40,#17233b);border:1px solid #315c72;color:#dff8ff}button.danger{background:linear-gradient(110deg,#87334d,#592849);border-color:#b94e75}input,select,textarea{background:#071321;border:1px solid #28516a;color:#eafaff}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36e6ff20}.pill{background:#0c2d40;border-color:#28647b;color:#b8f5ff}.login{background:linear-gradient(145deg,#102f45,#0a1527);border-color:#2a91a9;box-shadow:0 0 42px #12c7e52a,0 20px 60px #0009}.family-nav{background:#050d18f2;border-top:1px solid #1e536c;box-shadow:0 -10px 28px #0007}.family-nav a{color:#9ab9ca}.family-nav a:active,.family-nav a:hover{color:var(--cyan);background:#0c496055}.timer-panel{background:linear-gradient(120deg,#0b3449,#142c50);border-color:#31d9ee;box-shadow:0 0 30px #13cde533}.timer-panel.finished{background:linear-gradient(120deg,#49351b,#302044)}.v6-bar{background:linear-gradient(180deg,#48f0ff,#357fff 65%,#8c6bff);box-shadow:0 0 16px #2adfff55}.v6-progress{background:#173247}.v6-progress span{background:linear-gradient(90deg,#36e6ff,#328cff,#55f0b5)}.v6-notice{background:#0c2234;border-color:#24536b}.v6-empty{border-color:#28556a}.footer{color:#6f91a4}
+#message{background:#0d2a3c;border-color:#287d98;box-shadow:0 8px 24px #0008}.avatar{border-color:var(--cyan);background:#0c2538}.avatar-sm{border-color:#3986a2}.media-thumb,.v6-evidence img{border-color:#28647b}
+@media(max-width:700px){.wrap{padding:10px 10px 110px}.top{gap:8px}.brand b{font-size:16px}.brand small{font-size:9px}.head-actions{gap:4px}.head-actions button{padding:10px 11px;font-size:12px}.card{padding:16px;border-radius:19px}.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family-nav{gap:2px;padding-left:4px;padding-right:4px}.family-nav a{font-size:9px}.family-nav a span{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.card,.stat,.v6-metric{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}.card:hover{border-color:#347f9d}.stat:hover,.v6-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0006,0 0 20px #20c9e51a}}
+
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">₿</div><div><b>PS5 BANK</b><small>CYBER PREMIUM · FAMILY SYSTEM</small></div></div><button id="logout" class="secondary hidden">Sair</button></header>
+<header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 BANK</b><small>FUTURE FAMILY SYSTEM · 7.0</small></div></div><div class="head-actions"><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button><button id="logout" class="secondary hidden">Sair</button></div></header>
 <div id="message" role="status" aria-live="polite"></div>
 <section id="login" class="card login"><div class="logo">₿</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
@@ -87,8 +99,13 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid
 
 <section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
 <nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#dashboardV6"><span>▥</span>Painel</a><a href="#tasksCard"><span>✦</span>Tarefas</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#notificationsV6"><span>♧</span>Avisos</a><a href="#familyCard"><span>♛</span>Família</a></nav>
-</main><div class="footer">PS5 BANK 6.0 · ULTIMATE FAMILY SYSTEM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
+</main><div class="footer">PS5 BANK 7.0 · FUTURE FAMILY SYSTEM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
 <script>
+// PWA install support (requires HTTPS hosting).
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installApp');if(b)b.classList.remove('hidden');});
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installApp');if(b)b.classList.add('hidden');deferredInstallPrompt=null;});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA indisponível:',err)));});
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
