@@ -1,0 +1,24 @@
+PS5 BANK 8.0 — PACOTE CONSOLIDADO DE PREPARAÇÃO
+
+Este ZIP reúne em um único download os arquivos da aplicação e a migração aditiva do Supabase.
+
+ESTRUTURA
+- index.html: aplicação web (base funcional consolidada da preparação 7.1, identificada como 8.0).
+- manifest.webmanifest e sw.js: instalação PWA e cache atualizado.
+- icons/: ícones do aplicativo.
+- supabase/migrations/PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: migração aditiva do banco.
+
+COMPATIBILIDADE
+- Os nomes RPC generate_weekly_tasks_v71 e resubmit_task_v71 foram mantidos intencionalmente: a interface e a migração usam os mesmos nomes.
+- A migração mantém a função approve_task e o crédito/transação existentes.
+- Regras funcionais mantidas no pacote: conversão R$ 1,00 = 1 minuto; recorrência domingo a sábado; foto de evidência opcional; reenvio da mesma tarefa rejeitada.
+
+IMPORTANTE — ANTES DE PRODUÇÃO
+1. Faça backup do Supabase.
+2. Revise e execute a migração primeiro em ambiente de teste; ela altera políticas de leitura do Storage e privilégios de cliente.
+3. Teste login, tarefas, aprovação/crédito, rejeição/refazer, recorrência semanal, fotos, avatares e sessões PS5 com contas de responsável e integrante.
+4. Publique primeiro em branch/preview, nunca diretamente em main sem aprovação.
+5. Só faça merge/deploy após os testes.
+
+LIMITAÇÃO DE VALIDAÇÃO
+Este pacote foi montado a partir dos arquivos 7.1 já disponíveis e recebeu atualização de identificação/cache para 8.0. Não foi executado contra o Supabase real, nem testado integrado no Vercel. A numeração 8.0 identifica o pacote consolidado solicitado; não significa que os testes de produção foram concluídos.
