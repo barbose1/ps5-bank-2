@@ -161,8 +161,9 @@ function startSessionDisplay(){if(countdownHandle)clearInterval(countdownHandle)
 function stopSessionDisplay(){if(countdownHandle)clearInterval(countdownHandle);if(sessionPollHandle)clearInterval(sessionPollHandle);countdownHandle=null;sessionPollHandle=null;activeSession=null;paintSessionTimer();}
 
 async function uploadTaskEvidence(file,taskId){
- if(!file)throw new Error('Tire ou escolha uma foto da tarefa concluída.');
- if(!file.type.startsWith('image/'))throw new Error('A comprovação precisa ser uma imagem.');
+ // A foto é opcional: ausência de arquivo não deve bloquear a conclusão.
+ if(!file)return {uploaded:false,path:null};
+ if(!file.type||!file.type.startsWith('image/'))throw new Error('Escolha um arquivo de imagem válido.');
  if(file.size>5*1024*1024)throw new Error('A foto deve ter no máximo 5 MB.');
  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
  const path=`evidence/${user.id}/${taskId}/${crypto.randomUUID()}.${ext}`;
@@ -170,7 +171,7 @@ async function uploadTaskEvidence(file,taskId){
  if(uploadError)throw uploadError;
  const {error:rowError}=await db.from('task_evidence').insert({id:crypto.randomUUID(),task_id:taskId,submitted_by:user.id,storage_path:path});
  if(rowError)throw rowError;
- return path;
+ return {uploaded:true,path};
 }
 async function loadV6Dashboard(){
  if(!user)return;
@@ -235,12 +236,27 @@ async function loadTasks(){
  $('taskList').innerHTML=visible.length?(await Promise.all(visible.map(async t=>{
   const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Disponível para todos',status={available:'Disponível',pending:'Em andamento',submitted:'Aguardando aprovação',approved:'Aprovada',rejected:'Rejeitada'}[t.status]||t.status;
   const submit=t.status==='pending'&&t.assigned_to===user.id,claim=!isParent&&t.status==='available'&&!t.assigned_to,minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
-  const imageHtml=await renderTaskImage(t.image_path);return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(t.rejection_reason)}</p>`:''}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<label for="evidence-${t.id}">Foto de comprovação obrigatória</label><input id="evidence-${t.id}" type="file" accept="image/*" capture="environment"><p class="upload-note">Fotografe a tarefa concluída. A imagem de referência não substitui esta comprovação.</p><button class="secondary" onclick="submitTask('${t.id}')">📷 Enviar foto e solicitar aprovação</button>`:''}</div>`;
+  const imageHtml=await renderTaskImage(t.image_path);return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(t.rejection_reason)}</p>`:''}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<label for="evidence-${t.id}">Foto de comprovação (opcional)</label><input id="evidence-${t.id}" type="file" accept="image/*"><p class="upload-note">A foto é opcional. Você pode tirar uma foto ou escolher uma imagem da galeria. Também pode concluir sem foto.</p><button class="secondary" onclick="submitTask('${t.id}')">✓ Concluir tarefa e enviar para aprovação</button>`:''}</div>`;
  })).then(items=>items.join(''))):'<p>Nenhuma tarefa encontrada para esta conta.</p>';
  if(isParent){const pending=tasks.filter(t=>t.status==='submitted');$('approvalList').innerHTML=pending.length?await Promise.all(pending.map(async t=>{let who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Integrante';let reference=t.image_path?await signedMedia(t.image_path):null;let proofRows=[];const {data:evidence}=await db.from('task_evidence').select('storage_path,created_at').eq('task_id',t.id).order('created_at',{ascending:false}).limit(5);for(const ev of (evidence||[])){try{proofRows.push(await signedMedia(ev.storage_path));}catch(e){}}return `<div class="item"><b>${esc(t.title)}</b><p>${esc(who)} · ${money(t.reward_cents)}</p><div class="v6-evidence">${reference?`<figure><img src="${esc(reference)}" alt="Referência da tarefa"><figcaption>PADRÃO / REFERÊNCIA</figcaption></figure>`:'<div class="v6-empty">Sem imagem de referência</div>'}${proofRows.length?proofRows.map(u=>`<figure><img src="${esc(u)}" alt="Foto de comprovação"><figcaption>COMPROVAÇÃO ENVIADA</figcaption></figure>`).join(''):'<div class="v6-empty">Nenhuma foto de comprovação encontrada</div>'}</div><button onclick="approveTask('${t.id}')">Aprovar e creditar</button><button class="danger" onclick="rejectTask('${t.id}')">Rejeitar</button></div>`;})).then(a=>a.join('')):'<p>Nenhuma tarefa aguardando aprovação.</p>';}
 }
 window.claimTask=async id=>{try{let {error}=await db.rpc('claim_task',{p_task_id:id});if(error)throw error;msg('Tarefa reservada para você!');await loadTasks();await loadWeeklyCalendar();}catch(e){msg(e.message,true);}};
-window.submitTask=async id=>{try{const file=$(`evidence-${id}`)?.files?.[0];await uploadTaskEvidence(file,id);let {error}=await db.rpc('submit_task',{p_task_id:id});if(error)throw error;msg('Foto registrada e tarefa enviada para aprovação!');await loadTasks();await loadV6Dashboard();}catch(e){msg(e.message,true);}};
+window.submitTask=async id=>{
+ try{
+  const file=$(`evidence-${id}`)?.files?.[0]||null;
+  let photoResult={uploaded:false,path:null},photoWarning='';
+  if(file){
+   try{photoResult=await uploadTaskEvidence(file,id);}
+   catch(photoError){photoWarning=photoError?.message||'Não foi possível enviar a foto.';}
+  }
+  const {error}=await db.rpc('submit_task',{p_task_id:id});
+  if(error)throw error;
+  if(photoResult.uploaded)msg('Foto enviada e tarefa encaminhada para aprovação!');
+  else if(photoWarning)msg('Tarefa enviada para aprovação, mas a foto não foi anexada: '+photoWarning,true);
+  else msg('Tarefa enviada para aprovação sem foto!');
+  await loadTasks();await loadV6Dashboard();
+ }catch(e){msg(e.message,true);}
+};
 window.approveTask=async id=>{try{let {error}=await db.rpc('approve_task',{p_task_id:id});if(error)throw error;msg('Tarefa aprovada e crédito lançado!');await load();}catch(e){msg(e.message,true);}};
 window.rejectTask=async id=>{try{let reason=prompt('Motivo da rejeição (opcional):')||null;let {error}=await db.rpc('reject_task',{p_task_id:id,p_reason:reason});if(error)throw error;msg('Tarefa rejeitada.');await loadTasks();}catch(e){msg(e.message,true);}};
 $('loginBtn').onclick=async()=>{
