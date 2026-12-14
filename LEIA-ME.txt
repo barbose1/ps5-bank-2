@@ -1,0 +1,12 @@
+PS5 BANK 8.0 — pacote com histórico completo de tentativas
+
+Arquivos:
+- index.html: interface com histórico de envios, rejeições, motivos e aprovações.
+- PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: cria a tabela de histórico, recupera eventos reconstruíveis e registra novos eventos.
+
+IMPORTANTE:
+1. Faça backup do banco antes de qualquer migração.
+2. Revise o SQL no Supabase antes de executar.
+3. Não execute a migração antes de confirmar o esquema e os privilégios do projeto.
+4. Este pacote não foi executado no Supabase e não foi publicado no GitHub/Vercel.
+5. Eventos antigos só podem ser recuperados quando existem campos atuais que os comprovem; horários/autores de rejeições anteriores não disponíveis não são inventados.
