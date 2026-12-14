@@ -53,8 +53,12 @@ create table if not exists public.task_attempt_history (
   event_type text not null check (event_type in ('submitted','rejected','approved')),
   actor_id uuid references auth.users(id) on delete set null,
   reason text,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  recovered_without_original_time boolean not null default false
 );
+
+alter table public.task_attempt_history
+  add column if not exists recovered_without_original_time boolean not null default false;
 
 create index if not exists task_attempt_history_task_created_idx
   on public.task_attempt_history(task_id, created_at desc);
@@ -75,6 +79,36 @@ using (
 );
 
 grant select on public.task_attempt_history to authenticated;
+
+-- Backfill idempotente dos eventos que ainda podem ser reconstruídos dos campos atuais.
+-- O motivo da rejeição existente é copiado antes de qualquer nova tentativa limpá-lo.
+insert into public.task_attempt_history(task_id,attempt_number,event_type,actor_id,reason,created_at)
+select t.id, 1, 'submitted', t.assigned_to, null, t.submitted_at
+from public.tasks t
+where t.submitted_at is not null
+  and t.status in ('approved','rejected','submitted')
+  and not exists (
+    select 1 from public.task_attempt_history h
+    where h.task_id=t.id and h.attempt_number=1 and h.event_type='submitted'
+  );
+
+insert into public.task_attempt_history(task_id,attempt_number,event_type,actor_id,reason,created_at)
+select t.id, 1, 'approved', t.approved_by, null, t.approved_at
+from public.tasks t
+where t.status='approved' and t.approved_at is not null
+  and not exists (
+    select 1 from public.task_attempt_history h
+    where h.task_id=t.id and h.attempt_number=1 and h.event_type='approved'
+  );
+
+insert into public.task_attempt_history(task_id,attempt_number,event_type,actor_id,reason,created_at,recovered_without_original_time)
+select t.id, 1, 'rejected', null, t.rejection_reason, now(), true
+from public.tasks t
+where t.status='rejected'
+  and not exists (
+    select 1 from public.task_attempt_history h
+    where h.task_id=t.id and h.attempt_number=1 and h.event_type='rejected'
+  );
 
 create or replace function public.log_task_attempt_event()
 returns trigger

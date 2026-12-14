@@ -60,11 +60,29 @@ button{background:linear-gradient(110deg,#147fbd,#416dff 68%,#7863ed);border:1px
 @media(max-width:700px){.wrap{padding:10px 10px 110px}.top{gap:8px}.brand b{font-size:16px}.brand small{font-size:9px}.head-actions{gap:4px}.head-actions button{padding:10px 11px;font-size:12px}.card{padding:16px;border-radius:19px}.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family-nav{gap:2px;padding-left:4px;padding-right:4px}.family-nav a{font-size:9px}.family-nav a span{font-size:19px}}
 @media(prefers-reduced-motion:no-preference){.card,.stat,.v6-metric{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}.card:hover{border-color:#347f9d}.stat:hover,.v6-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0006,0 0 20px #20c9e51a}}
 
+
+/* FINAL VISUAL UPGRADE — CYBER PLAYSTATION */
+:root{--bg:#050b14;--panel:#0b1a2b;--line:#174b69;--muted:#9ab6c8;--text:#effaff;--cyan:#37eaff;--blue:#167dff;--violet:#765bff;--pink:#d45bff;--gold:#ffd477;--red:#ff718e;--green:#55f0b5}
+body{background:radial-gradient(ellipse at 8% 0%,#063b62 0,transparent 34%),radial-gradient(ellipse at 92% 5%,#172a66 0,transparent 31%),radial-gradient(ellipse at 50% 100%,#071d36 0,transparent 45%),#050b14}
+.card,.stat{background:linear-gradient(145deg,#10283dF2,#0a1728F7 66%,#111b38F5);border-color:#1b5875;box-shadow:0 0 24px #0b9dd51c,0 16px 42px #0008}
+.hero{background:linear-gradient(115deg,#073b59,#12366b 55%,#25245d);border-color:#28cde9;box-shadow:0 0 34px #14c9ed28,0 18px 44px #0008}
+.v6-metric{background:linear-gradient(145deg,#102b41,#0a1728);border-color:#22546d}
+button{background:linear-gradient(110deg,#078fbd,#176fff 68%,#725bff);border-color:#45dfff;box-shadow:0 6px 22px #087ec455}
+button.secondary{background:linear-gradient(110deg,#102d43,#172b48);border-color:#2b637e}
+.pill{background:#092b40;border-color:#1b6680;color:#baf5ff}
+.family-nav{background:#040c16f5;border-top:1px solid #1c607b;box-shadow:0 -10px 28px #0009}
+.family-nav a:hover,.family-nav a:focus{color:#47eaff;background:#0c496055}
+.timer-panel{background:linear-gradient(120deg,#07384b,#102d59);border-color:#2dd9ef;box-shadow:0 0 30px #13cde533}
+.weekday-grid label{background:#0b2134;border-color:#23536e}
+#dashboardV6 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.wrap{max-width:1320px;padding-left:24px;padding-right:24px}#dashboardV6 .v6-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ps5,#weeklyCalendarCard{display:inline-block;vertical-align:top;width:calc(50% - 10px)}#ps5{margin-right:12px}#weeklyCalendarCard{margin-left:0}#tasksCard,#approvalCard,#familyCard{width:100%}}
+@media(max-width:560px){#dashboardV6 .grid{grid-template-columns:1fr}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 BANK</b><small>FUTURE FAMILY SYSTEM · 8.0</small></div></div><div class="head-actions"><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button><button id="logout" class="secondary hidden">Sair</button></div></header>
 <div id="message" role="status" aria-live="polite"></div>
-<section id="login" class="card login"><div class="logo">₿</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
+<section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
 <section class="card hero" id="inicio"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA DIGITAL FICTÍCIA</span></div></section>
 
@@ -99,7 +117,7 @@ button{background:linear-gradient(110deg,#147fbd,#416dff 68%,#7863ed);border:1px
 <label><input class="weekly-day" type="checkbox" value="7"> Sábado</label>
 </div>
 <p class="small">A mesma programação será repetida em todos os dias selecionados, de domingo a sábado.</p></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div>
-<details class="v6-notice"><summary>Histórico recente de tarefas aprovadas</summary><div id="taskHistoryList"></div></details>
+<details class="v6-notice"><summary>Histórico completo de tentativas</summary><div id="taskHistoryList"></div></details>
 </section>
 <section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
 <section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section>
@@ -119,7 +137,7 @@ button{background:linear-gradient(110deg,#147fbd,#416dff 68%,#7863ed);border:1px
 
 <section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
 <nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#tasksCard"><span>✦</span>Tarefas</a><a href="#approvalCard" data-parent-only="true"><span>🛡️</span>Aprovações</a><a href="#weeklyCalendarCard"><span>▦</span>Semana</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#familyCard"><span>♛</span>Família</a></nav>
-</main><div class="footer">PS5 BANK 8.0 · FUTURE FAMILY SYSTEM · SISTEMA FAMILIAR DE RECOMPENSAS</div></div>
+</main><div class="footer">PS5 BANK 8.0 · FUTURE FAMILY SYSTEM · FAMÍLIA BARBOSA</div></div>
 <script>
 // PWA install support (requires HTTPS hosting).
 let deferredInstallPrompt=null;
@@ -272,9 +290,25 @@ async function loadTasks(){
   }));
   return `<div class="task-section-title">${section.title} (${section.rows.length})</div>${cards.join('')}`;
  }))).join(''):'<p>Nenhuma tarefa ativa encontrada para esta conta.</p>';
- const history=tasks.filter(t=>['approved'].includes(t.status));
- let historyHtml=history.length?history.slice(0,30).map(t=>`<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">Aprovada</span></div><p class="small">${money(t.reward_cents)} · ${dateLabel(String(t.created_at).slice(0,10))}</p></div>`).join(''):'<p class="small">Nenhuma tarefa aprovada neste recorte.</p>';
- const historyNode=$('taskHistoryList');if(historyNode)historyNode.innerHTML=historyHtml;
+ // Histórico completo: o RLS libera ao integrante apenas suas tarefas e aos responsáveis toda a família.
+ const historyNode=$('taskHistoryList');
+ if(historyNode){
+  const {data:attemptRows,error:historyError}=await db.from('task_attempt_history')
+   .select('task_id,attempt_number,event_type,actor_id,reason,created_at,recovered_without_original_time,tasks(title,assigned_to)')
+   .order('created_at',{ascending:false}).limit(300);
+  if(historyError){historyNode.innerHTML='<p class="small">Não foi possível carregar o histórico. Verifique se a migração 8.0 foi aplicada.</p>';}
+  else if(!attemptRows?.length){historyNode.innerHTML='<p class="small">Nenhuma tentativa registrada ainda.</p>';}
+  else{
+   const labels={submitted:'Enviada para aprovação',rejected:'Rejeitada',approved:'Aprovada'};
+   historyNode.innerHTML=attemptRows.map(ev=>{
+    const taskTitle=ev.tasks?.title||'Tarefa';
+    const actor=profiles.find(p=>p.id===ev.actor_id)?.display_name||'Registro do sistema';
+    const when=new Date(ev.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+    const tone=ev.event_type==='rejected'?'var(--red)':ev.event_type==='approved'?'var(--green)':'var(--cyan)';
+    return `<div class="item"><div class="row"><b>${esc(taskTitle)}</b><span class="pill">Tentativa ${Number(ev.attempt_number)||1}</span></div><p class="small" style="color:${tone}">${labels[ev.event_type]||esc(ev.event_type)}</p><p class="small">${esc(actor)} · ${when}</p>${ev.reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(ev.reason)}</p>`:''}</div>`;
+   }).join('');
+  }
+ }
  if(isParent){
   const pending=tasks.filter(t=>t.status==='submitted');
   $('approvalList').innerHTML=pending.length?await Promise.all(pending.map(async t=>{
