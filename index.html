@@ -268,7 +268,7 @@ async function load(){
  }catch(e){if(version===loadVersion)throw e;}
 }
 async function loadTasks(){
- const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path').order('created_at',{ascending:false}).limit(150);
+ const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path,scheduled_for').order('created_at',{ascending:false}).limit(150);
  if(error)throw error;tasks=data||[];
  const visible=tasks.filter(t=>(isParent||t.assigned_to===user.id||t.status==='available') && !['submitted','approved'].includes(t.status));
  const sections=[
@@ -282,11 +282,15 @@ async function loadTasks(){
    const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Disponível para todos';
    const status={available:'Disponível',pending:'Em andamento',rejected:'Rejeitada'}[t.status]||t.status;
    const submit=['pending','rejected'].includes(t.status)&&t.assigned_to===user.id;
+   const todaySP=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const scheduledDate=t.scheduled_for||null;
+   const isTooEarly=!!scheduledDate&&scheduledDate>todaySP;
+   const scheduledNote=scheduledDate?`<p class="small">Programada para: ${dateLabel(scheduledDate)}</p>`:'';
    const claim=!isParent&&t.status==='available'&&!t.assigned_to;
    const minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
    const imageHtml=await renderTaskImage(t.image_path);
    const retryNote=t.status==='rejected'?'<p class="small" style="color:var(--gold)">A tarefa continua com você. Corrija o que foi solicitado e envie novamente; não será criada outra tarefa.</p>':'';
-   return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo da rejeição: ${esc(t.rejection_reason)}</p>`:''}${retryNote}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<label for="evidence-${t.id}">Foto de comprovação (opcional)</label><input id="evidence-${t.id}" type="file" accept="image/*" capture="environment"><p class="upload-note">Você pode tirar uma foto, escolher uma imagem da galeria ou enviar sem foto.</p><button class="secondary" onclick="submitTask('${t.id}')">${t.status==='rejected'?'↻ Refazer tarefa e enviar':'✓ Concluir tarefa e enviar para aprovação'}</button>`:''}</div>`;
+   return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p>${scheduledNote}<p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo da rejeição: ${esc(t.rejection_reason)}</p>`:''}${retryNote}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit&&!isTooEarly?`<label for="evidence-${t.id}">Foto de comprovação (opcional)</label><input id="evidence-${t.id}" type="file" accept="image/*" capture="environment"><p class="upload-note">Você pode tirar uma foto, escolher uma imagem da galeria ou enviar sem foto.</p><button class="secondary" onclick="submitTask('${t.id}')">${t.status==='rejected'?'↻ Refazer tarefa e enviar':'✓ Concluir tarefa e enviar para aprovação'}</button>`:submit&&isTooEarly?`<p class="small" style="color:var(--gold)">Esta tarefa só poderá ser concluída e enviada a partir de ${dateLabel(scheduledDate)}.</p>`:''}</div>`;
   }));
   return `<div class="task-section-title">${section.title} (${section.rows.length})</div>${cards.join('')}`;
  }))).join(''):'<p>Nenhuma tarefa ativa encontrada para esta conta.</p>';
@@ -328,6 +332,7 @@ window.submitTask=async id=>{
  try{
   const currentTask=tasks.find(t=>t.id===id);
   if(!currentTask)throw new Error('Tarefa não encontrada. Atualize a tela e tente novamente.');
+  if(currentTask.scheduled_for){const todaySP=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(currentTask.scheduled_for>todaySP)throw new Error('Esta tarefa só poderá ser concluída e enviada a partir de '+dateLabel(currentTask.scheduled_for)+'.');}
   // A política de Storage permite upload de evidência quando a tarefa está pending.
   // Em caso de rejeição, a RPC devolve a MESMA tarefa para pending antes do upload.
   if(currentTask.status==='rejected'){

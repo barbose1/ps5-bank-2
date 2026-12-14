@@ -10,3 +10,16 @@ IMPORTANTE:
 3. Não execute a migração antes de confirmar o esquema e os privilégios do projeto.
 4. Este pacote não foi executado no Supabase e não foi publicado no GitHub/Vercel.
 5. Eventos antigos só podem ser recuperados quando existem campos atuais que os comprovem; horários/autores de rejeições anteriores não disponíveis não são inventados.
+PS5 BANK 8.0 — PACOTE CONSOLIDADO
+
+Conteúdo:
+- index.html: interface 8.0 com histórico completo e bloqueio visual de tarefas antes da data programada.
+- PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: migração aditiva para histórico e validação da data no banco.
+
+REGRA NOVA:
+Uma tarefa com scheduled_for futuro não pode ser enviada para aprovação antes da data programada. A interface informa a data de liberação e o banco também bloqueia tentativas diretas. Tarefas atrasadas continuam podendo ser concluídas.
+
+Atenção:
+- Faça backup antes de executar a migração no Supabase.
+- A migração SQL ainda não foi executada nem validada contra o banco real.
+- Não houve publicação no GitHub/main ou Vercel.

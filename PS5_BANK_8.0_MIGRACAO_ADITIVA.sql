@@ -309,6 +309,29 @@ using (
   )
 );
 
+-- 8) Impede conclusão/envio antes da data programada (fuso de São Paulo).
+-- A regra é aplicada no banco para também bloquear chamadas diretas à RPC.
+create or replace function public.enforce_task_scheduled_date_before_submit()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.status = 'submitted'
+     and new.scheduled_for is not null
+     and new.scheduled_for > (pg_catalog.now() at time zone 'America/Sao_Paulo')::date then
+    raise exception 'Esta tarefa só poderá ser concluída e enviada a partir de %.',
+      pg_catalog.to_char(new.scheduled_for, 'DD/MM/YYYY');
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_enforce_task_scheduled_date_before_submit on public.tasks;
+create trigger trg_enforce_task_scheduled_date_before_submit
+before update of status on public.tasks
+for each row execute function public.enforce_task_scheduled_date_before_submit();
+
 commit;
 
 -- NOTAS DE VALIDAÇÃO:
