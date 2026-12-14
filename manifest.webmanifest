@@ -1,14 +1,12 @@
 {
-  "id": "/",
-  "name": "PS5 BANK — Future Family System",
+  "name": "PS5 BANK 8.0",
   "short_name": "PS5 BANK",
-  "description": "Tarefas, recompensas e controle de tempo PS5 da família.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#050b14",
-  "theme_color": "#07111f",
+  "theme_color": "#050b14",
+  "description": "PS5 BANK 8.0 — sistema familiar de tarefas, recompensas e controle de tempo do PS5.",
   "icons": [
     {
       "src": "icons/icon-192.png",
