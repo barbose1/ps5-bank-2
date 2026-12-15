@@ -78,6 +78,29 @@ button.secondary{background:linear-gradient(110deg,#102d43,#172b48);border-color
 @media(min-width:900px){.wrap{max-width:1320px;padding-left:24px;padding-right:24px}#dashboardV6 .v6-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ps5,#weeklyCalendarCard{display:inline-block;vertical-align:top;width:calc(50% - 10px)}#ps5{margin-right:12px}#weeklyCalendarCard{margin-left:0}#tasksCard,#approvalCard,#familyCard{width:100%}}
 @media(max-width:560px){#dashboardV6 .grid{grid-template-columns:1fr}}
 
+
+/* FUTURE UI refinement — mantém a identidade PS5 BANK e os seis módulos existentes. */
+:root{--bg:#050b16;--panel:#0b1727;--line:#1c5269;--muted:#91adbf;--text:#effaff;--cyan:#35eaff;--blue:#328cff;--violet:#8265ff;--pink:#d45cff;--gold:#ffd477;--red:#ff718e;--green:#55efc0}
+body{background:radial-gradient(ellipse at 8% 0%,#07344b 0,transparent 34%),radial-gradient(ellipse at 96% 12%,#21164b 0,transparent 32%),radial-gradient(ellipse at 50% 100%,#0a2340 0,transparent 48%),#050b16;letter-spacing:.01em}
+.top{background:#050d18eF;border-bottom:1px solid #17465b;box-shadow:0 8px 30px #0005}
+.logo{background:linear-gradient(135deg,#48f5ff,#348dff 55%,#8d68ff);box-shadow:0 0 28px #35eaff66, inset 0 1px #fff8}
+.card{background:linear-gradient(145deg,#10283bed,#091525f7 68%,#101a31f5);border:1px solid #20516b;box-shadow:inset 0 1px #d5faff0c,0 16px 42px #0008,0 0 24px #13c9ed12}
+.hero{background:linear-gradient(115deg,#073d54,#10365d 53%,#24204f);border-color:#29cbe8;box-shadow:0 0 36px #14c9ed2c,0 18px 44px #0009}
+.hero:after{content:'✧';color:#63f2ff;text-shadow:0 0 30px #35eaff;opacity:.16}
+.stat,.member,.v6-metric{background:linear-gradient(145deg,#102c40,#091726 80%);border-color:#24536b;box-shadow:inset 0 1px #d7faff0d,0 10px 28px #0006}
+.stat strong,.member strong,.v6-metric strong{ text-shadow:0 0 18px #35eaff18 }
+button{background:linear-gradient(110deg,#087fae,#246bdb 58%,#7254db);border:1px solid #47eaff99;box-shadow:0 6px 22px #087fae38;color:#fff}
+button.secondary{background:linear-gradient(110deg,#102a3d,#17233c);border:1px solid #315e75;color:#e5faff}
+input,select,textarea{background:#061321;border-color:#28546b;color:#effaff}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35eaff22,0 0 18px #35eaff18}
+.pill{background:#0b3044;border-color:#28677e;color:#baf7ff}
+.family-nav{background:#040c16f5;border-top:1px solid #1c607b;box-shadow:0 -10px 30px #000a}
+.family-nav a{color:#a4c5d5}
+.family-nav a:hover,.family-nav a:focus{color:#47eaff;background:#0c496055;text-shadow:0 0 12px #35eaff}
+.timer-panel{background:linear-gradient(125deg,#082f43,#12294d);border-color:#35eaff;box-shadow:0 0 32px #13cde544,inset 0 0 30px #0c8caa18}
+#message{background:#0b2638;border-color:#28647b}
+@media(prefers-reduced-motion:no-preference){button,.card,.stat,.member{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}.card:focus-within{border-color:#35eaff88}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 BANK</b><small>FUTURE FAMILY SYSTEM · 8.0</small></div></div><div class="head-actions"><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button><button id="logout" class="secondary hidden">Sair</button></div></header>
@@ -117,7 +140,7 @@ button.secondary{background:linear-gradient(110deg,#102d43,#172b48);border-color
 <label><input class="weekly-day" type="checkbox" value="7"> Sábado</label>
 </div>
 <p class="small">A mesma programação será repetida em todos os dias selecionados, de domingo a sábado.</p></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div>
-<details class="v6-notice"><summary>Histórico completo de tentativas</summary><div id="taskHistoryList"></div></details>
+<details class="v6-notice"><summary>Histórico recente de tarefas aprovadas</summary><div id="taskHistoryList"></div></details>
 </section>
 <section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
 <section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section>
@@ -268,7 +291,7 @@ async function load(){
  }catch(e){if(version===loadVersion)throw e;}
 }
 async function loadTasks(){
- const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path,scheduled_for').order('created_at',{ascending:false}).limit(150);
+ const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path').order('created_at',{ascending:false}).limit(150);
  if(error)throw error;tasks=data||[];
  const visible=tasks.filter(t=>(isParent||t.assigned_to===user.id||t.status==='available') && !['submitted','approved'].includes(t.status));
  const sections=[
@@ -282,37 +305,17 @@ async function loadTasks(){
    const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Disponível para todos';
    const status={available:'Disponível',pending:'Em andamento',rejected:'Rejeitada'}[t.status]||t.status;
    const submit=['pending','rejected'].includes(t.status)&&t.assigned_to===user.id;
-   const todaySP=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-   const scheduledDate=t.scheduled_for||null;
-   const isTooEarly=!!scheduledDate&&scheduledDate>todaySP;
-   const scheduledNote=scheduledDate?`<p class="small">Programada para: ${dateLabel(scheduledDate)}</p>`:'';
    const claim=!isParent&&t.status==='available'&&!t.assigned_to;
    const minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
    const imageHtml=await renderTaskImage(t.image_path);
    const retryNote=t.status==='rejected'?'<p class="small" style="color:var(--gold)">A tarefa continua com você. Corrija o que foi solicitado e envie novamente; não será criada outra tarefa.</p>':'';
-   return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p>${scheduledNote}<p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo da rejeição: ${esc(t.rejection_reason)}</p>`:''}${retryNote}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit&&!isTooEarly?`<label for="evidence-${t.id}">Foto de comprovação (opcional)</label><input id="evidence-${t.id}" type="file" accept="image/*" capture="environment"><p class="upload-note">Você pode tirar uma foto, escolher uma imagem da galeria ou enviar sem foto.</p><button class="secondary" onclick="submitTask('${t.id}')">${t.status==='rejected'?'↻ Refazer tarefa e enviar':'✓ Concluir tarefa e enviar para aprovação'}</button>`:submit&&isTooEarly?`<p class="small" style="color:var(--gold)">Esta tarefa só poderá ser concluída e enviada a partir de ${dateLabel(scheduledDate)}.</p>`:''}</div>`;
+   return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo da rejeição: ${esc(t.rejection_reason)}</p>`:''}${retryNote}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<label for="evidence-${t.id}">Foto de comprovação (opcional)</label><input id="evidence-${t.id}" type="file" accept="image/*" capture="environment"><p class="upload-note">Você pode tirar uma foto, escolher uma imagem da galeria ou enviar sem foto.</p><button class="secondary" onclick="submitTask('${t.id}')">${t.status==='rejected'?'↻ Refazer tarefa e enviar':'✓ Concluir tarefa e enviar para aprovação'}</button>`:''}</div>`;
   }));
   return `<div class="task-section-title">${section.title} (${section.rows.length})</div>${cards.join('')}`;
  }))).join(''):'<p>Nenhuma tarefa ativa encontrada para esta conta.</p>';
- // Histórico completo: o RLS libera ao integrante apenas suas tarefas e aos responsáveis toda a família.
- const historyNode=$('taskHistoryList');
- if(historyNode){
-  const {data:attemptRows,error:historyError}=await db.from('task_attempt_history')
-   .select('task_id,attempt_number,event_type,actor_id,reason,created_at,recovered_without_original_time,tasks(title,assigned_to)')
-   .order('created_at',{ascending:false}).limit(300);
-  if(historyError){historyNode.innerHTML='<p class="small">Não foi possível carregar o histórico. Verifique se a migração 8.0 foi aplicada.</p>';}
-  else if(!attemptRows?.length){historyNode.innerHTML='<p class="small">Nenhuma tentativa registrada ainda.</p>';}
-  else{
-   const labels={submitted:'Enviada para aprovação',rejected:'Rejeitada',approved:'Aprovada'};
-   historyNode.innerHTML=attemptRows.map(ev=>{
-    const taskTitle=ev.tasks?.title||'Tarefa';
-    const actor=profiles.find(p=>p.id===ev.actor_id)?.display_name||'Registro do sistema';
-    const when=new Date(ev.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
-    const tone=ev.event_type==='rejected'?'var(--red)':ev.event_type==='approved'?'var(--green)':'var(--cyan)';
-    return `<div class="item"><div class="row"><b>${esc(taskTitle)}</b><span class="pill">Tentativa ${Number(ev.attempt_number)||1}</span></div><p class="small" style="color:${tone}">${labels[ev.event_type]||esc(ev.event_type)}</p><p class="small">${esc(actor)} · ${when}</p>${ev.reason?`<p class="small" style="color:var(--red)">Motivo: ${esc(ev.reason)}</p>`:''}</div>`;
-   }).join('');
-  }
- }
+ const history=tasks.filter(t=>['approved'].includes(t.status));
+ let historyHtml=history.length?history.slice(0,30).map(t=>`<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">Aprovada</span></div><p class="small">${money(t.reward_cents)} · ${dateLabel(String(t.created_at).slice(0,10))}</p></div>`).join(''):'<p class="small">Nenhuma tarefa aprovada neste recorte.</p>';
+ const historyNode=$('taskHistoryList');if(historyNode)historyNode.innerHTML=historyHtml;
  if(isParent){
   const pending=tasks.filter(t=>t.status==='submitted');
   $('approvalList').innerHTML=pending.length?await Promise.all(pending.map(async t=>{
@@ -332,7 +335,6 @@ window.submitTask=async id=>{
  try{
   const currentTask=tasks.find(t=>t.id===id);
   if(!currentTask)throw new Error('Tarefa não encontrada. Atualize a tela e tente novamente.');
-  if(currentTask.scheduled_for){const todaySP=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(currentTask.scheduled_for>todaySP)throw new Error('Esta tarefa só poderá ser concluída e enviada a partir de '+dateLabel(currentTask.scheduled_for)+'.');}
   // A política de Storage permite upload de evidência quando a tarefa está pending.
   // Em caso de rejeição, a RPC devolve a MESMA tarefa para pending antes do upload.
   if(currentTask.status==='rejected'){
