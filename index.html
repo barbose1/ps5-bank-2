@@ -102,89 +102,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 @media(prefers-reduced-motion:no-preference){button,.card,.stat,.member{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}.card:focus-within{border-color:#35eaff88}}
 
 
-/* PS5 BANK 8.1 — layout system based on the six approved references */
-:root{--bg:#050a18;--panel:#0b1728;--line:#24475e;--muted:#9bb4c7;--text:#effaff;--cyan:#39f1ed;--blue:#268dff;--violet:#9a55ff;--pink:#ed54c8;--green:#50e0b0}
-body{background:radial-gradient(ellipse at 12% 8%,#102b50 0,transparent 38%),radial-gradient(ellipse at 92% 24%,#28134d 0,transparent 35%),#040916;color:var(--text)}
-.wrap{max-width:1120px;padding-bottom:104px}
-.top{background:#050d1bec;border:1px solid #1d536b;box-shadow:0 12px 40px #0008;backdrop-filter:blur(18px);position:sticky;top:0;z-index:25}
-.brand .logo,.login .logo{background:linear-gradient(140deg,#22e9f0,#287cff 55%,#9a50ff);box-shadow:0 0 28px #19d8ed55;color:#061327}
-.brand b{letter-spacing:.22em}.brand small{letter-spacing:.16em;color:#8ddde7}
-.card{background:linear-gradient(145deg,#0d2032f2,#091425f5 65%,#11142ff2);border:1px solid #28546b;border-radius:26px;box-shadow:0 14px 36px #0005,inset 0 1px #ffffff0b;backdrop-filter:blur(16px);padding:22px;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#4df7efaa,#a35cff88,transparent);pointer-events:none}
-.card h2{letter-spacing:.015em}.hero{background:linear-gradient(120deg,#073448,#122a52 60%,#26194c);border-color:#39e9e1;box-shadow:0 0 24px #23d9e522}
-#dashboardV6{background:linear-gradient(145deg,#101e38,#0a1729 55%,#1b1640)}
-.v6-metric,.stat,.member{background:linear-gradient(145deg,#10263a,#0a1727);border:1px solid #28566d;border-radius:22px;box-shadow:inset 0 1px #ffffff0a}
-.v6-metric strong{color:#efffff;text-shadow:0 0 18px #2ce9ed33}
-button{background:linear-gradient(120deg,#078fae,#386de8 60%,#8050df);border:1px solid #56e6ee;color:white;border-radius:15px;box-shadow:0 8px 22px #1269a533;font-weight:750}
-button.secondary{background:#10283a;border:1px solid #35647a;color:#d7f6ff;box-shadow:none}button.danger{background:linear-gradient(120deg,#a52e69,#6b285b);border-color:#e65b9c}
-input,select,textarea{background:#061321;border:1px solid #315b70;border-radius:15px;color:#effaff;padding:14px}
-.pill{border:1px solid #34768a;background:#0b3044;color:#bdfaff;border-radius:999px;letter-spacing:.08em}
-.family-nav{background:#030b16f2;border-top:1px solid #1e536c;box-shadow:0 -12px 36px #0009;padding:10px 8px calc(10px + env(safe-area-inset-bottom));gap:5px}
-.family-nav a{font-size:11px;color:#9fbacb;border:1px solid transparent;border-radius:17px;padding:9px 3px;max-width:150px;transition:.2s}
-.family-nav a span{font-size:22px}.family-nav a.active{color:#4df5f0;background:linear-gradient(145deg,#10394b,#12223d);border-color:#287b91;box-shadow:0 0 22px #25dce333,inset 0 0 18px #23d9e411;text-shadow:0 0 12px #36f3ec}
-.ps5-view .card#ps5{background:linear-gradient(135deg,#08283c,#101b3e 60%,#281746);border-color:#278ed9}
-#sessionTimer{border-radius:50%;width:min(270px,75vw);height:min(270px,75vw);margin:24px auto;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle,#071628 54%,#0c2c45 57%,#13dce8 63%,#164a84 68%,#0b1728 72%);border:2px solid #3ef4ed;box-shadow:0 0 35px #21dfe866,inset 0 0 25px #25c9df33}
-#sessionTimer.active{display:flex}.timer-value{font-size:clamp(36px,10vw,54px);font-weight:900;color:#64fff5;text-shadow:0 0 22px #23dfe9}.timer-label{font-size:10px;letter-spacing:.16em;color:#b8faff}
-.view-panel{display:none;animation:panelIn .28s ease}.view-panel.active{display:block}@keyframes panelIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
-.view-heading{padding:22px 24px;margin:4px 0 16px;border-radius:25px;background:linear-gradient(115deg,#073449,#12294e 62%,#29194e);border:1px solid #287d98;box-shadow:0 0 24px #17d4e51a;position:relative;overflow:hidden}
-.view-heading:after{content:attr(data-mark);position:absolute;right:18px;top:4px;font-size:76px;opacity:.08;font-weight:900}
-.view-kicker{font-size:11px;letter-spacing:.2em;color:#49e9ed;font-weight:900}.view-heading h1{font-size:clamp(27px,6vw,39px);margin:8px 0}.view-heading p{color:#9dbbce;margin:0;max-width:540px}
-#tasksCard{border-color:#247c91}#approvalCard{border-color:#7959a8}#weeklyCalendarCard{border-color:#258db1}#familyCard{border-color:#278d88}
-#weeklyCalendar>div{border-bottom:1px solid #24445b;padding:12px 0}
-.footer{color:#66899c;letter-spacing:.12em;font-size:10px}
-@media(max-width:560px){.wrap{padding:12px 12px 108px}.top{padding:12px}.card{padding:18px;border-radius:23px}.family-nav{gap:2px}.family-nav a{font-size:9px;padding:8px 1px}.family-nav a span{font-size:21px}.view-heading{padding:20px}}
-
-
-/* PS5 BANK 8.1 FINAL — identidade verde neon e seis ambientes próprios */
-:root{--bg:#030a08;--panel:#071713;--line:#164b36;--muted:#9ab9aa;--text:#effff5;--cyan:#72ff9b;--blue:#22d879;--violet:#1cbf73;--pink:#a6ff4d;--green:#55ff83;--gold:#d8ff75;--red:#ff6687}
-html{background:#030a08;scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 8% 0%,#0b3926 0,transparent 38%),radial-gradient(ellipse at 95% 22%,#123c27 0,transparent 34%),linear-gradient(160deg,#020806,#06140e 58%,#030a08);color:#effff5}
+/* PS5 BANK 8.1 — seis ambientes independentes, identidade verde neon */
+:root{--neon:#43ff8b;--neon2:#00d978;--deep:#03130d;--panel:#071d15;--line:#1d6848;--glow:#27f58a55}
+body{background:radial-gradient(ellipse at 12% 0%,#073a25 0,transparent 42%),radial-gradient(ellipse at 95% 30%,#092a1b 0,transparent 40%),#020b08;color:#eafff2}
 .wrap{max-width:1120px}
-.top{background:#04110cf2;border:1px solid #1c7048;box-shadow:0 12px 40px #0009,0 0 22px #39ff8420}
-.brand .logo,.login .logo{background:linear-gradient(145deg,#a6ff4d,#27e878 55%,#07985b);color:#03150b;box-shadow:0 0 28px #48ff8a66}
-.brand small{color:#9cffbd}
-.card{background:linear-gradient(145deg,#0a2117f5,#07150ff7 62%,#0b2418f5);border:1px solid #1b6040;box-shadow:0 14px 36px #0007,inset 0 1px #d9ffe70a}
-.card:before{background:linear-gradient(90deg,transparent,#5dff9b,#c0ff65,transparent)}
-.hero,.view-heading{background:linear-gradient(118deg,#073d29,#0b2b1c 58%,#143c22);border-color:#42e982;box-shadow:0 0 26px #32ff7a20}
-.view-kicker,.eyebrow,.task-section-title{color:#79ffab}
-.view-heading h1{color:#f0fff5;letter-spacing:-.025em}
-.view-heading p{color:#acd0b8}
-.v6-metric,.stat,.member{background:linear-gradient(145deg,#0c2b1c,#07170f);border:1px solid #246b45;box-shadow:inset 0 1px #ffffff0b}
-.v6-metric strong{color:#a4ffbd;text-shadow:0 0 18px #37ff803b}
-button{background:linear-gradient(115deg,#0da85d,#32e879 65%,#a3f34d);border:1px solid #8affae;color:#03170b;box-shadow:0 7px 22px #19d66b35;font-weight:850}
-button.secondary{background:linear-gradient(120deg,#102b1d,#0b2016);border:1px solid #347a50;color:#dfffea;box-shadow:none}
-button.danger{background:linear-gradient(120deg,#8c2847,#5a1d38);border-color:#e56b91;color:white}
-input,select,textarea{background:#04110b;border:1px solid #286344;color:#effff5;border-radius:14px}
-input:focus,select:focus,textarea:focus{border-color:#7bff9f;box-shadow:0 0 0 3px #4bff8a20}
-.pill{background:#0b2b1b;border:1px solid #347b50;color:#baffce}
-.family-nav{background:#020b07f5;border-top:1px solid #1d7044;box-shadow:0 -10px 34px #000b}
-.family-nav a{color:#a2c5af;border-radius:16px}
-.family-nav a.active,.family-nav a:hover,.family-nav a:focus{color:#a8ffb8;background:linear-gradient(145deg,#103d25,#092316);border-color:#4ae982;box-shadow:0 0 22px #28ff7738,inset 0 0 18px #25d95b18;text-shadow:0 0 12px #65ff9a}
-#dashboardV6{background:radial-gradient(circle at 92% 5%,#164d2d 0,transparent 34%),linear-gradient(145deg,#0a2418,#06140d 65%,#102b19)}
-#ps5{background:radial-gradient(circle at 50% 38%,#145b32 0,transparent 45%),linear-gradient(145deg,#071d12,#0b2a1b);border-color:#59f58b}
-#sessionTimer{background:radial-gradient(circle,#06170d 53%,#0c3a20 57%,#7bff9b 63%,#1b8d4b 68%,#07170f 73%);border:2px solid #7cff9e;box-shadow:0 0 38px #43ff8a66,inset 0 0 25px #25d95b33}
-.timer-value{color:#9affb5;text-shadow:0 0 22px #4aff8a}
-#tasksCard{border-color:#49d979}
-#approvalCard{border-color:#8eea75}
-#weeklyCalendarCard{border-color:#38c978}
-#familyCard{border-color:#75ed8b}
-#weeklyCalendar>div{border-bottom:1px solid #245b3c}
-#message{background:#092317;border-color:#3b985e;color:#eaffef}
-.footer{color:#75a889}
-/* Visual identity by workspace */
-#view-home .view-heading:after{content:'◉';color:#8affaa}
-#view-tasks .view-heading{background:linear-gradient(120deg,#09291a,#0b351f 58%,#1b3e1c)}
-#view-tasks #tasksCard{background:linear-gradient(145deg,#0a2116,#07140e 65%,#102b18)}
-#view-approvals .view-heading{background:linear-gradient(120deg,#0b2a1b,#12351e 60%,#25421c)}
-#view-approvals #approvalCard{box-shadow:0 0 25px #79ff8d17}
-#view-week .view-heading{background:linear-gradient(120deg,#073321,#0a2c1c 60%,#17432b)}
-#view-week #weeklyCalendarCard{background:linear-gradient(145deg,#092317,#06140e)}
-#view-ps5 .view-heading{background:radial-gradient(circle at 85% 50%,#1c6634,transparent 35%),linear-gradient(120deg,#062719,#0b351e 65%,#173b20)}
-#view-family .view-heading{background:linear-gradient(120deg,#08291b,#103820 60%,#25401c)}
-#view-family #notificationsV6,#view-family #goalsV6,#view-family #familyCard{background:linear-gradient(145deg,#0b2418,#07150e 68%,#102a19)}
-.view-panel{animation:panelIn .24s ease}
-@keyframes panelIn{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(max-width:560px){.view-heading{padding:20px 19px}.card{border-radius:21px}.family-nav a.active{box-shadow:0 0 17px #28ff7738}}
+.top{background:linear-gradient(110deg,#04150e,#071d14);border:1px solid #1c704a;box-shadow:0 0 30px #00e67618;padding:14px 18px}
+.logo{background:linear-gradient(135deg,#70ff54,#00c978);color:#03140b;box-shadow:0 0 26px #36ff8c55}
+.brand small{color:#8fffc0;letter-spacing:.18em}
+.app-view{display:none;animation:viewIn .28s ease both;padding-bottom:10px}.app-view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.view-heading{position:relative;overflow:hidden;margin:12px 0 18px;padding:25px 22px;border:1px solid #27c977;border-radius:28px;background:linear-gradient(115deg,#062b1c,#0b3021 55%,#102a20);box-shadow:0 0 30px #1cff7a18,inset 0 0 35px #1cff7a0c}
+.view-heading:after{content:'✦';position:absolute;right:22px;top:18px;font-size:76px;color:#6cff9b12}
+.view-index{font-size:11px;letter-spacing:.2em;font-weight:800;color:#55ffa0;margin-bottom:10px}
+.view-heading h1{font-size:clamp(27px,5vw,38px);line-height:1.08;margin:0 0 8px;color:#f0fff6}
+.view-heading p{margin:0;color:#a8d8bd;font-size:15px;max-width:650px;line-height:1.55}
+.card,.stat,.v6-metric{background:linear-gradient(145deg,#071d15,#0a2419)!important;border-color:#205b40!important;box-shadow:0 12px 32px #0005,inset 0 1px #8dffb00a}
+.hero{background:linear-gradient(120deg,#073b25,#0b2d20 65%,#143a25)!important;border:1px solid #3df78c!important;box-shadow:0 0 25px #27f58a20!important}
+.eyebrow,.cyan,.v6-kicker{color:#4dff9a!important}.pill{background:#0b3020!important;border-color:#287a50!important;color:#b6ffd1!important}
+button{background:linear-gradient(115deg,#0bbd70,#35ed8a)!important;border:1px solid #70ffad!important;color:#03150b!important;box-shadow:0 5px 18px #13e77a25!important;font-weight:800}
+button.secondary{background:#0b2b1d!important;color:#d9ffe8!important;border-color:#327b54!important}button.danger{background:linear-gradient(110deg,#84384b,#542334)!important;color:white!important;border-color:#b84d68!important}
+input,select,textarea{background:#04160e!important;border-color:#286847!important;color:#edfff4!important}input:focus,select:focus,textarea:focus{border-color:#54ff9c!important;box-shadow:0 0 0 3px #3cff8b22!important}
+.family-nav{background:#020c08f5!important;border-top:1px solid #1d7048!important;box-shadow:0 -10px 30px #000a!important;backdrop-filter:blur(22px)}
+.family-nav a{color:#9bcab0!important;border:1px solid transparent}.family-nav a.active{color:#68ffad!important;background:linear-gradient(145deg,#0a3924,#0a2418)!important;border:1px solid #46f995!important;box-shadow:0 0 20px #22f08035;text-shadow:0 0 10px #4bff9a}
+.family-nav a span{filter:drop-shadow(0 0 5px #4dff9a55)}
+.v6-bar{background:linear-gradient(180deg,#83ffad,#19d875)!important}.v6-progress span{background:linear-gradient(90deg,#19d875,#7cffaa)!important}
+.timer-panel{background:radial-gradient(circle at center,#0d462b,#061b11)!important;border-color:#4bff9b!important;box-shadow:0 0 32px #2aff8840!important}
+#message{background:#092719!important;border-color:#287b50!important}
+@media(max-width:560px){.view-heading{padding:22px 18px;border-radius:24px}.view-heading:after{font-size:58px;right:12px}.family-nav a{font-size:9px!important}}
 
 </style></head>
 <body><div class="wrap">
@@ -192,10 +136,10 @@ input:focus,select:focus,textarea:focus{border-color:#7bff9f;box-shadow:0 0 0 3p
 <div id="message" role="status" aria-live="polite"></div>
 <section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
-<section class="card hero" id="inicio"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA FAMILIAR</span></div></section>
-
-<section class="card" id="dashboardV6">
- <div class="v6-head"><div><div class="v6-kicker">EXPERIÊNCIA FAMILIAR 8.1</div><h2 class="v6-title">📊 Painel inteligente da família</h2><p class="small">Indicadores calculados a partir das tarefas, saldos e sessões disponíveis para sua conta.</p></div><span class="pill">DADOS REAIS</span></div>
+<section class="app-view active" data-view="inicio" id="view-inicio">
+ <div class="view-heading"><div class="view-index">01 / 06 · PAINEL DA FAMÍLIA</div><h1>Visão geral</h1><p>Acompanhe saldos, atividades e conquistas em um só lugar.</p></div>
+<section class="card hero" id="inicio"><div class="row"><div><div class="eyebrow">PAINEL FAMILIAR</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">CONTA DIGITAL FICTÍCIA</span></div></section><section class="card" id="dashboardV6">
+ <div class="v6-head"><div><div class="v6-kicker">ULTIMATE FAMILY SYSTEM 8.0</div><h2 class="v6-title">📊 Inteligência familiar</h2><p class="small">Indicadores calculados a partir das tarefas, saldos e sessões disponíveis para sua conta.</p></div><span class="pill">DADOS REAIS</span></div>
  <div class="v6-grid" style="margin-top:14px">
   <div class="v6-metric"><small>TAREFAS CONCLUÍDAS</small><strong id="v6Done">—</strong><em id="v6DoneSub">Aprovadas</em></div>
   <div class="v6-metric"><small>EM APROVAÇÃO</small><strong id="v6Waiting">—</strong><em>Precisam de análise</em></div>
@@ -207,12 +151,9 @@ input:focus,select:focus,textarea:focus{border-color:#7bff9f;box-shadow:0 0 0 3p
   <div class="stat"><span>DESEMPENHO POR INTEGRANTE</span><div id="v6MemberStats"><div class="v6-empty">Carregando desempenho…</div></div></div>
  </div>
  <p class="small">Os indicadores não alteram saldos nem concedem créditos. O crédito continua sendo feito exclusivamente pela aprovação oficial da tarefa.</p>
-</section>
-
-<section class="card" id="profilePersonalization"><div class="row"><h2>🧑‍🚀 MEU AVATAR</h2><span class="pill">PERSONALIZE SEU PERFIL</span></div><div class="row" style="justify-content:flex-start"><div id="myAvatarPreview" class="avatar">🎮</div><div style="flex:1;min-width:180px"><b id="avatarOwnerName">Meu perfil</b><p class="small">Escolha um personagem ou envie uma foto sua pelo celular.</p></div></div><div class="avatar-options" id="avatarChoices"><button type="button" class="avatar-choice" data-avatar="preset:controller" aria-label="Controle">🎮</button><button type="button" class="avatar-choice" data-avatar="preset:robot" aria-label="Robô">🤖</button><button type="button" class="avatar-choice" data-avatar="preset:star" aria-label="Estrela">⭐</button><button type="button" class="avatar-choice" data-avatar="preset:rocket" aria-label="Foguete">🚀</button><button type="button" class="avatar-choice" data-avatar="preset:gamepad" aria-label="Gamepad">🕹️</button><button type="button" class="avatar-choice" data-avatar="preset:crown" aria-label="Coroa">👑</button></div><label for="avatarFile">Ou carregar foto da câmera/galeria</label><input id="avatarFile" type="file" accept="image/*"><p class="upload-note">Imagem JPG, PNG ou WEBP, até 5 MB. Visível apenas para a família conectada.</p><button id="saveAvatarBtn">Salvar meu avatar</button></section>
-<section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
-<section class="card" id="ps5"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p><div id="sessionTimer" class="timer-panel" aria-live="polite"><div class="timer-label" id="timerLabel">SESSÃO PS5 EM ANDAMENTO</div><div class="timer-value" id="timerValue">--:--</div><div class="timer-owner" id="timerOwner"></div></div></section>
-<section class="card" id="weeklyCalendarCard"><div class="row"><h2>📅 CALENDÁRIO SEMANAL</h2><span class="pill" id="weekLabel">SEMANA ATUAL</span></div><p class="small">Tarefas programadas de domingo a sábado. As semanas anteriores permanecem no histórico.</p><div id="weeklyCalendar"><p>Carregando calendário...</p></div><div id="archiveWeekArea" class="hidden"><button id="archiveWeekBtn" class="secondary">Arquivar semana concluída</button></div></section>
+</section><section class="card" id="profilePersonalization"><div class="row"><h2>🧑‍🚀 MEU AVATAR</h2><span class="pill">PERSONALIZE SEU PERFIL</span></div><div class="row" style="justify-content:flex-start"><div id="myAvatarPreview" class="avatar">🎮</div><div style="flex:1;min-width:180px"><b id="avatarOwnerName">Meu perfil</b><p class="small">Escolha um personagem ou envie uma foto sua pelo celular.</p></div></div><div class="avatar-options" id="avatarChoices"><button type="button" class="avatar-choice" data-avatar="preset:controller" aria-label="Controle">🎮</button><button type="button" class="avatar-choice" data-avatar="preset:robot" aria-label="Robô">🤖</button><button type="button" class="avatar-choice" data-avatar="preset:star" aria-label="Estrela">⭐</button><button type="button" class="avatar-choice" data-avatar="preset:rocket" aria-label="Foguete">🚀</button><button type="button" class="avatar-choice" data-avatar="preset:gamepad" aria-label="Gamepad">🕹️</button><button type="button" class="avatar-choice" data-avatar="preset:crown" aria-label="Coroa">👑</button></div><label for="avatarFile">Ou carregar foto da câmera/galeria</label><input id="avatarFile" type="file" accept="image/*"><p class="upload-note">Imagem JPG, PNG ou WEBP, até 5 MB. Visível apenas para a família conectada.</p><button id="saveAvatarBtn">Salvar meu avatar</button></section></section>
+<section class="app-view" data-view="tarefas" id="view-tarefas">
+ <div class="view-heading"><div class="view-index">02 / 06 · MISSÕES E RECOMPENSAS</div><h1>Quadro de tarefas</h1><p>Organize atividades, responsáveis, prazos e recompensas.</p></div>
 <section class="card" id="tasksCard"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label for="taskCatalogSelect">Escolher tarefa pronta do catálogo</label><select id="taskCatalogSelect"><option value="">＋ Criar tarefa personalizada</option></select><p class="upload-note">Escolha um modelo para preencher título, descrição e recompensa. Todos os campos continuam editáveis.</p><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><label for="taskImageFile">Imagem da tarefa (opcional)</label><input id="taskImageFile" type="file" accept="image/*"><p class="upload-note">Envie uma foto real da casa ou deixe sem imagem para usar a ilustração padrão.</p><label style="display:flex;align-items:center;gap:9px;margin:5px 0 10px"><input id="repeatWeekly" type="checkbox" style="width:auto;margin:0"> Repetir esta tarefa toda semana</label><div id="weeklyDayArea" class="hidden">
 <label>Selecione um ou mais dias (domingo a sábado)</label>
 <div class="weekday-grid">
@@ -226,26 +167,48 @@ input:focus,select:focus,textarea:focus{border-color:#7bff9f;box-shadow:0 0 0 3p
 </div>
 <p class="small">A mesma programação será repetida em todos os dias selecionados, de domingo a sábado.</p></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div>
 <details class="v6-notice"><summary>Histórico recente de tarefas aprovadas</summary><div id="taskHistoryList"></div></details>
-</section>
-<section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
-<section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section>
-
+</section></section>
+<section class="app-view" data-view="aprovacoes" id="view-aprovacoes">
+ <div class="view-heading"><div class="view-index">03 / 06 · ÁREA DOS RESPONSÁVEIS</div><h1>Central de aprovações</h1><p>Confira as entregas e libere recompensas com segurança.</p></div>
+<section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section><section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section></section>
+<section class="app-view" data-view="semana" id="view-semana">
+ <div class="view-heading"><div class="view-index">04 / 06 · PLANEJAMENTO</div><h1>Agenda da família</h1><p>Calendário de domingo a sábado e histórico das atividades.</p></div>
+<section class="card" id="weeklyCalendarCard"><div class="row"><h2>📅 CALENDÁRIO SEMANAL</h2><span class="pill" id="weekLabel">SEMANA ATUAL</span></div><p class="small">Tarefas programadas de domingo a sábado. As semanas anteriores permanecem no histórico.</p><div id="weeklyCalendar"><p>Carregando calendário...</p></div><div id="archiveWeekArea" class="hidden"><button id="archiveWeekBtn" class="secondary">Arquivar semana concluída</button></div></section></section>
+<section class="app-view" data-view="ps5" id="view-ps5">
+ <div class="view-heading"><div class="view-index">05 / 06 · TEMPO DE JOGO</div><h1>Central PlayStation</h1><p>Saldo disponível, limite diário e sessão controlada em tempo real.</p></div>
+<section class="card" id="ps5"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p><div id="sessionTimer" class="timer-panel" aria-live="polite"><div class="timer-label" id="timerLabel">SESSÃO PS5 EM ANDAMENTO</div><div class="timer-value" id="timerValue">--:--</div><div class="timer-owner" id="timerOwner"></div></div></section></section>
+<section class="app-view" data-view="familia" id="view-familia">
+ <div class="view-heading"><div class="view-index">06 / 06 · NOSSO NÚCLEO</div><h1>Espaço da família</h1><p>Integrantes, avisos e conquistas compartilhadas.</p></div>
 <section class="card" id="notificationsV6">
  <div class="v6-head"><h2>🔔 CENTRAL DE NOTIFICAÇÕES</h2><span class="pill">FAMÍLIA</span></div>
  <div id="v6Notifications"><div class="v6-empty">As notificações serão exibidas aqui quando o módulo estiver configurado no banco.</div></div>
  <p class="small">Esta versão prepara a central visual. Alertas persistentes e push exigem aplicar a migração SQL e configurar o serviço de envio.</p>
-</section>
-<section class="card" id="goalsV6">
+</section><section class="card" id="goalsV6">
  <div class="v6-head"><h2>🏆 METAS & CONQUISTAS</h2><span class="pill">GAMIFICAÇÃO</span></div>
  <div class="grid">
   <div class="stat"><span>DESAFIO DA SEMANA</span><strong>Em preparação</strong><em>Metas configuráveis na próxima etapa</em></div>
   <div class="stat"><span>CONQUISTAS</span><strong>Histórico preservado</strong><em>Nenhuma medalha fictícia será atribuída</em></div>
  </div>
-</section>
+</section><section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section></section>
+<nav class="family-nav" id="familyNav"><a href="#view-inicio" data-tab="inicio" class="active"><span>⌂</span>Início</a><a href="#view-tarefas" data-tab="tarefas"><span>✦</span>Tarefas</a><a href="#view-aprovacoes" data-tab="aprovacoes" data-parent-only="true"><span>🛡️</span>Aprovações</a><a href="#view-semana" data-tab="semana"><span>▦</span>Semana</a><a href="#view-ps5" data-tab="ps5"><span>🎮</span>PS5</a><a href="#view-familia" data-tab="familia"><span>♛</span>Família</a></nav>
 
-<section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
-<nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#tasksCard"><span>✦</span>Tarefas</a><a href="#approvalCard" data-parent-only="true"><span>🛡️</span>Aprovações</a><a href="#weeklyCalendarCard"><span>▦</span>Semana</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#familyCard"><span>♛</span>Família</a></nav>
-</main><div class="footer">PS5 BANK 8.1 · FAMÍLIA BARBOSA</div></div>
+
+
+
+
+<section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
+
+
+
+
+
+
+
+
+
+
+
+</main><div class="footer">PS5 BANK 8.1 · EXPERIÊNCIA FAMILIAR · FAMÍLIA BARBOSA</div></div>
 <script>
 // PWA install support (requires HTTPS hosting).
 let deferredInstallPrompt=null;
@@ -550,35 +513,19 @@ db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){loadVersion++;user=
 (async()=>{try{await load();}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true);}})();
 </script>
 <script>
-/* Six functional workspaces: existing sections are moved, not recreated, so all original IDs and handlers remain intact. */
-(()=>{
- const setup=()=>{
-  const app=document.getElementById('app'), nav=document.getElementById('familyNav'); if(!app||!nav||app.dataset.workspace81)return; app.dataset.workspace81='1';
-  const defs=[
-   {id:'view-home',title:'Painel da família',sub:'Indicadores, saldo e perfil em uma visão inteligente.',mark:'◉',items:['inicio','dashboardV6','profilePersonalization']},
-   {id:'view-tasks',title:'Tarefas e recompensas',sub:'Organize tarefas, acompanhe o progresso e conquiste créditos.',mark:'✦',items:['tasksCard']},
-   {id:'view-approvals',title:'Central de aprovações',sub:'Revise entregas e administre as contas infantis com segurança.',mark:'⬡',items:['approvalCard','childEmailCard']},
-   {id:'view-week',title:'Fluxo da semana',sub:'Planejamento de domingo a sábado e histórico das atividades.',mark:'▦',items:['weeklyCalendarCard']},
-   {id:'view-ps5',title:'Central PS5',sub:'Saldo de jogo, limite diário e controle da sessão em tempo real.',mark:'◉',items:['ps5']},
-   {id:'view-family',title:'Nossa família',sub:'Integrantes, notificações e conquistas da família.',mark:'♛',items:['notificationsV6','goalsV6','familyCard']}
-  ];
-  const first=app.querySelector('#inicio'); if(!first)return;
-  const grid=app.querySelector(':scope > section.grid');
-  defs[0].items.push('__balanceGrid');
-  const containers=[];
-  defs.forEach((d,i)=>{
-   const panel=document.createElement('section');panel.className='view-panel'+(i===0?' active':'');panel.id=d.id;panel.setAttribute('aria-label',d.title);
-   const hero=document.createElement('div');hero.className='view-heading';hero.dataset.mark=d.mark;hero.innerHTML='<div class="view-kicker">PS5 BANK 8.1 · '+String(i+1).padStart(2,'0')+' / 06</div><h1>'+d.title+'</h1><p>'+d.sub+'</p>';panel.appendChild(hero);
-   d.items.forEach(id=>{let el=id==='__balanceGrid'?grid:document.getElementById(id);if(el)panel.appendChild(el)});
-   app.insertBefore(panel,nav);containers.push(panel);
-  });
-  const links=[...nav.querySelectorAll('a')];
-  links.forEach((a,i)=>{a.href='#'+defs[i].id;a.addEventListener('click',e=>{e.preventDefault();activate(i)});});
-  function activate(i){containers.forEach((p,n)=>p.classList.toggle('active',n===i));links.forEach((a,n)=>{a.classList.toggle('active',n===i);if(n===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'});}
-  window.ps5BankNavigate=activate;activate(0);
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+// Navegação entre seis telas independentes; os elementos originais e seus IDs são preservados.
+(function(){
+ const nav=document.getElementById('familyNav'); if(!nav)return;
+ const links=[...nav.querySelectorAll('[data-tab]')];
+ function showTab(name,updateHash=true){
+   const view=document.querySelector('.app-view[data-view="'+name+'"]'); if(!view)return;
+   document.querySelectorAll('.app-view').forEach(v=>v.classList.toggle('active',v===view));
+   links.forEach(a=>a.classList.toggle('active',a.dataset.tab===name));
+   if(updateHash) history.replaceState(null,'','#view-'+name);
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showTab(a.dataset.tab)}));
+ const initial=location.hash.replace('#view-',''); if(links.some(a=>a.dataset.tab===initial))showTab(initial,false);else showTab('inicio',false);
 })();
 </script>
-
 </body></html>

@@ -1,11 +1,9 @@
-PS5 BANK 8.1 — VERDE NEON
-PACOTE FINAL PARA INSTALAÇÃO E HOMOLOGAÇÃO
+PS5 BANK 8.1 — VERDE NEON | PACOTE DE INSTALAÇÃO
 
-Esta versão traz seis áreas visuais próprias: Início, Tarefas, Aprovações, Semana, PS5 e Família.
-Identidade visual em verde neon, fundo escuro e cartões luminosos, inspirada nas referências escolhidas.
+Esta compilação apresenta seis telas independentes: Início, Tarefas, Aprovações, Semana, PS5 e Família.
 
-O projeto preserva a estrutura funcional existente: autenticação, tarefas, aprovações, calendário semanal (domingo a sábado), saldos, conversão de R$ 1,00 em 1 minuto de PS5, sessões e perfis familiares.
+Instalação: publique o conteúdo desta pasta em hospedagem HTTPS (por exemplo, Vercel) mantendo index.html, manifest.webmanifest, sw.js e a pasta icons na mesma estrutura. Depois abra o endereço no navegador do celular e escolha Instalar app / Adicionar à tela inicial.
 
-Arquivos: index.html, manifest.webmanifest, sw.js e ícones.
+Importante: esta entrega não publica no GitHub, Vercel ou Supabase. Não executa migrações. Antes de substituir a versão estável, faça homologação com as contas de teste e confirme login, criação/aprovação de tarefas, calendário, saldos e sessões PS5.
 
-IMPORTANTE: pacote para instalação/homologação. Não foi publicado no GitHub, Vercel nem aplicado ao Supabase. Não execute migrações de banco por causa desta atualização visual.
+Regras mantidas na interface: R$ 1,00 = 1 minuto de PS5; semana de domingo a sábado; seis abas originais. Nenhuma alteração de banco de dados foi incluída.
