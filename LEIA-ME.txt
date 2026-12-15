@@ -1,16 +1,11 @@
-PS5 BANK 8.1 — VISIONARY FAMILY EXPERIENCE
+PS5 BANK 8.1 — VERDE NEON
+PACOTE FINAL PARA INSTALAÇÃO E HOMOLOGAÇÃO
 
-PACOTE DE HOMOLOGAÇÃO — NÃO PUBLICADO
+Esta versão traz seis áreas visuais próprias: Início, Tarefas, Aprovações, Semana, PS5 e Família.
+Identidade visual em verde neon, fundo escuro e cartões luminosos, inspirada nas referências escolhidas.
 
-Conteúdo:
-- index.html: interface 8.1 com seis áreas navegáveis, baseada nas referências visuais aprovadas.
-- manifest.webmanifest, sw.js e ícones: suporte PWA reaproveitado do pacote anterior.
+O projeto preserva a estrutura funcional existente: autenticação, tarefas, aprovações, calendário semanal (domingo a sábado), saldos, conversão de R$ 1,00 em 1 minuto de PS5, sessões e perfis familiares.
 
-IMPORTANTE:
-1. Este pacote não executa migrações SQL e não altera o Supabase.
-2. Não foi publicado no GitHub, Vercel ou domínio de produção.
-3. O HTML mantém os IDs, funções e chamadas Supabase do arquivo-base recebido; exige o mesmo projeto Supabase e as configurações já existentes.
-4. Teste primeiro em homologação. Verifique login, saldo, tarefas, aprovações, calendário, avatar e início/fim de sessão antes de promover.
-5. Semana: domingo a sábado. Conversão: R$ 1,00 = 1 minuto.
+Arquivos: index.html, manifest.webmanifest, sw.js e ícones.
 
-Arquivo-base: index (7).html enviado nesta conversa.
+IMPORTANTE: pacote para instalação/homologação. Não foi publicado no GitHub, Vercel nem aplicado ao Supabase. Não execute migrações de banco por causa desta atualização visual.
