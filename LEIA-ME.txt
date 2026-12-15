@@ -1,9 +1,16 @@
-PS5 BANK 8.1 — VERDE NEON | PACOTE DE INSTALAÇÃO
+PS5 BANK 8.1 — PACOTE FINAL RECONSTRUÍDO
 
-Esta compilação apresenta seis telas independentes: Início, Tarefas, Aprovações, Semana, PS5 e Família.
+Esta versão reorganiza a interface em seis áreas independentes: Início, Tarefas, Aprovações, Semana, PS5 e Família. Os módulos originais são movidos para as novas áreas sem duplicar identificadores, mantendo as chamadas existentes ao Supabase no código-base.
 
-Instalação: publique o conteúdo desta pasta em hospedagem HTTPS (por exemplo, Vercel) mantendo index.html, manifest.webmanifest, sw.js e a pasta icons na mesma estrutura. Depois abra o endereço no navegador do celular e escolha Instalar app / Adicionar à tela inicial.
+INSTALAÇÃO / HOMOLOGAÇÃO
+1. Extraia todo o conteúdo do ZIP mantendo a pasta icons.
+2. Publique os arquivos em um ambiente de homologação com HTTPS (não substitua a produção).
+3. Abra o endereço no Chrome Android, entre com uma conta de teste e valide as seis abas.
+4. Para instalar, use o menu do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”.
 
-Importante: esta entrega não publica no GitHub, Vercel ou Supabase. Não executa migrações. Antes de substituir a versão estável, faça homologação com as contas de teste e confirme login, criação/aprovação de tarefas, calendário, saldos e sessões PS5.
-
-Regras mantidas na interface: R$ 1,00 = 1 minuto de PS5; semana de domingo a sábado; seis abas originais. Nenhuma alteração de banco de dados foi incluída.
+IMPORTANTE
+- Nenhuma alteração foi feita no GitHub, Vercel de produção ou Supabase.
+- Nenhuma migração SQL é necessária para a reconstrução visual.
+- A integração e as permissões continuam dependendo das configurações existentes no Supabase.
+- Não foi possível executar testes autenticados contra o seu projeto Supabase nesta etapa; valide login, permissões, upload de comprovantes, aprovações e sessões no ambiente de homologação antes de liberar para a família.
+- O cronômetro visual reflete a sessão retornada pelo banco; o encerramento e a contabilização continuam sob responsabilidade das funções existentes no banco.
