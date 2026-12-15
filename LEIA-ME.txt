@@ -1,22 +1,16 @@
 PS5 BANK 8.1 — VISIONARY FAMILY EXPERIENCE
 
-CONTEÚDO
-- index.html: aplicativo com seis ambientes dedicados (Início, Tarefas, Aprovações, Semana, PS5 e Família).
-- manifest.webmanifest e sw.js: suporte PWA e cache atualizado para a versão 8.1.
-- icons/: ícones do aplicativo preservados.
+PACOTE DE HOMOLOGAÇÃO — NÃO PUBLICADO
 
-O QUE MUDOU
-- Navegação por seis telas independentes, com cabeçalhos e identidade visual próprios.
-- Os módulos existentes foram reorganizados sem renomear seus IDs, para preservar os vínculos com os recursos e manipuladores já existentes.
-- Identidade visual futurista Premium, com efeitos discretos e adaptação a celular.
-- Retorno automático à tela Início após entrar ou sair.
+Conteúdo:
+- index.html: interface 8.1 com seis áreas navegáveis, baseada nas referências visuais aprovadas.
+- manifest.webmanifest, sw.js e ícones: suporte PWA reaproveitado do pacote anterior.
 
-PRESERVAÇÃO E LIMITES
-- A versão foi construída a partir do index.html enviado para revisão.
-- Não contém migração SQL e não exige alteração no banco para aplicar apenas a reorganização visual.
-- Não houve publicação no GitHub, Vercel ou alteração no Supabase.
-- A integração com Supabase, login, saldos, tarefas, aprovações, calendário e sessões foi mantida no código-base; a validação real de ponta a ponta depende de testar com as contas e o banco do projeto.
-- O pacote não deve ser considerado aprovado para produção antes do teste de login e das seis telas no ambiente de homologação.
+IMPORTANTE:
+1. Este pacote não executa migrações SQL e não altera o Supabase.
+2. Não foi publicado no GitHub, Vercel ou domínio de produção.
+3. O HTML mantém os IDs, funções e chamadas Supabase do arquivo-base recebido; exige o mesmo projeto Supabase e as configurações já existentes.
+4. Teste primeiro em homologação. Verifique login, saldo, tarefas, aprovações, calendário, avatar e início/fim de sessão antes de promover.
+5. Semana: domingo a sábado. Conversão: R$ 1,00 = 1 minuto.
 
-PUBLICAÇÃO
-Substitua os arquivos do projeto apenas em uma branch de teste/homologação. Não publique na branch main nem no Vercel Production sem autorização expressa.
+Arquivo-base: index (7).html enviado nesta conversa.

@@ -102,38 +102,37 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 @media(prefers-reduced-motion:no-preference){button,.card,.stat,.member{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}.card:focus-within{border-color:#35eaff88}}
 
 
-
-/* PS5 BANK 8.1 — seis ambientes dedicados */
-#app .app-screen{display:none;animation:screenIn .28s ease both;min-height:52vh;padding-bottom:12px}
-#app .app-screen.is-active{display:block}
-#app .screen-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 16px;padding:20px 21px;border:1px solid #24627b;border-radius:24px;background:linear-gradient(115deg,#0b3448,#102b4b 58%,#211d4d);box-shadow:inset 0 1px #c6f8ff12,0 15px 38px #0006;position:relative;overflow:hidden}
-#app .screen-heading:after{content:attr(data-symbol);position:absolute;right:20px;top:-22px;font-size:100px;line-height:1;color:#54eaff;opacity:.08;pointer-events:none}
-#app .screen-heading .screen-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--cyan)}
-#app .screen-heading h1{font-size:clamp(23px,4vw,34px);margin:5px 0}
-#app .screen-heading p{margin:0;max-width:620px;font-size:12px}
-#app .screen-heading .pill{position:relative;z-index:1}
-#app .app-screen[data-screen="home"] .screen-heading{background:linear-gradient(115deg,#073d54,#10456a 52%,#252052);border-color:#35d9ef}
-#app .app-screen[data-screen="tasks"] .screen-heading{background:linear-gradient(115deg,#0b3448,#113b4d 54%,#173c5c);border-color:#32d7df}
-#app .app-screen[data-screen="approvals"] .screen-heading{background:linear-gradient(115deg,#34294c,#172d4b 58%,#123d4b);border-color:#8b78ff}
-#app .app-screen[data-screen="week"] .screen-heading{background:linear-gradient(115deg,#103c4b,#12324d 58%,#1c2855);border-color:#3dbeef}
-#app .app-screen[data-screen="ps5"] .screen-heading{background:linear-gradient(115deg,#082e49,#113d69 54%,#27205b);border-color:#397dff;box-shadow:0 0 30px #246dff22,0 15px 38px #0006}
-#app .app-screen[data-screen="family"] .screen-heading{background:linear-gradient(115deg,#123c3c,#12384b 54%,#29224d);border-color:#55e6bf}
-#app .app-screen .card{margin:14px 0}
-#app .app-screen .screen-intro{margin:0 0 14px;color:#9bc5d6;font-size:12px}
-#app .app-screen[data-screen="home"] #dashboardV6{border-color:#2a7c98}
-#app .app-screen[data-screen="tasks"] #tasksCard{border-color:#267b89}
-#app .app-screen[data-screen="approvals"] #approvalCard{border-color:#6657a5}
-#app .app-screen[data-screen="week"] #weeklyCalendarCard{border-color:#2b7393}
-#app .app-screen[data-screen="ps5"] #ps5{border-color:#367cce;box-shadow:0 0 28px #287fff18,0 15px 38px #0006}
-#app .app-screen[data-screen="family"] #familyCard{border-color:#287d76}
-.family-nav a{position:relative;transition:color .2s,background .2s,transform .2s}
-.family-nav a.is-active{color:#52efff;background:linear-gradient(180deg,#0d4055aa,#10233dcc);box-shadow:inset 0 0 0 1px #36dff055,0 0 20px #19c9e522;text-shadow:0 0 12px #35eaff55}
-.family-nav a.is-active:before{content:"";position:absolute;top:-9px;left:24%;right:24%;height:2px;border-radius:9px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
-.family-nav a span{transition:transform .2s}
-.family-nav a.is-active span{transform:translateY(-2px) scale(1.08)}
-@keyframes screenIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:560px){#app .screen-heading{padding:17px 16px;border-radius:20px;margin-top:5px}#app .screen-heading:after{right:10px;font-size:78px}#app .screen-heading h1{font-size:25px}#app .screen-heading p{max-width:82%}.family-nav a.is-active:before{top:-8px}}
-@media(prefers-reduced-motion:reduce){#app .app-screen{animation:none}.family-nav a,.family-nav a span{transition:none}}
+/* PS5 BANK 8.1 — layout system based on the six approved references */
+:root{--bg:#050a18;--panel:#0b1728;--line:#24475e;--muted:#9bb4c7;--text:#effaff;--cyan:#39f1ed;--blue:#268dff;--violet:#9a55ff;--pink:#ed54c8;--green:#50e0b0}
+body{background:radial-gradient(ellipse at 12% 8%,#102b50 0,transparent 38%),radial-gradient(ellipse at 92% 24%,#28134d 0,transparent 35%),#040916;color:var(--text)}
+.wrap{max-width:1120px;padding-bottom:104px}
+.top{background:#050d1bec;border:1px solid #1d536b;box-shadow:0 12px 40px #0008;backdrop-filter:blur(18px);position:sticky;top:0;z-index:25}
+.brand .logo,.login .logo{background:linear-gradient(140deg,#22e9f0,#287cff 55%,#9a50ff);box-shadow:0 0 28px #19d8ed55;color:#061327}
+.brand b{letter-spacing:.22em}.brand small{letter-spacing:.16em;color:#8ddde7}
+.card{background:linear-gradient(145deg,#0d2032f2,#091425f5 65%,#11142ff2);border:1px solid #28546b;border-radius:26px;box-shadow:0 14px 36px #0005,inset 0 1px #ffffff0b;backdrop-filter:blur(16px);padding:22px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#4df7efaa,#a35cff88,transparent);pointer-events:none}
+.card h2{letter-spacing:.015em}.hero{background:linear-gradient(120deg,#073448,#122a52 60%,#26194c);border-color:#39e9e1;box-shadow:0 0 24px #23d9e522}
+#dashboardV6{background:linear-gradient(145deg,#101e38,#0a1729 55%,#1b1640)}
+.v6-metric,.stat,.member{background:linear-gradient(145deg,#10263a,#0a1727);border:1px solid #28566d;border-radius:22px;box-shadow:inset 0 1px #ffffff0a}
+.v6-metric strong{color:#efffff;text-shadow:0 0 18px #2ce9ed33}
+button{background:linear-gradient(120deg,#078fae,#386de8 60%,#8050df);border:1px solid #56e6ee;color:white;border-radius:15px;box-shadow:0 8px 22px #1269a533;font-weight:750}
+button.secondary{background:#10283a;border:1px solid #35647a;color:#d7f6ff;box-shadow:none}button.danger{background:linear-gradient(120deg,#a52e69,#6b285b);border-color:#e65b9c}
+input,select,textarea{background:#061321;border:1px solid #315b70;border-radius:15px;color:#effaff;padding:14px}
+.pill{border:1px solid #34768a;background:#0b3044;color:#bdfaff;border-radius:999px;letter-spacing:.08em}
+.family-nav{background:#030b16f2;border-top:1px solid #1e536c;box-shadow:0 -12px 36px #0009;padding:10px 8px calc(10px + env(safe-area-inset-bottom));gap:5px}
+.family-nav a{font-size:11px;color:#9fbacb;border:1px solid transparent;border-radius:17px;padding:9px 3px;max-width:150px;transition:.2s}
+.family-nav a span{font-size:22px}.family-nav a.active{color:#4df5f0;background:linear-gradient(145deg,#10394b,#12223d);border-color:#287b91;box-shadow:0 0 22px #25dce333,inset 0 0 18px #23d9e411;text-shadow:0 0 12px #36f3ec}
+.ps5-view .card#ps5{background:linear-gradient(135deg,#08283c,#101b3e 60%,#281746);border-color:#278ed9}
+#sessionTimer{border-radius:50%;width:min(270px,75vw);height:min(270px,75vw);margin:24px auto;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle,#071628 54%,#0c2c45 57%,#13dce8 63%,#164a84 68%,#0b1728 72%);border:2px solid #3ef4ed;box-shadow:0 0 35px #21dfe866,inset 0 0 25px #25c9df33}
+#sessionTimer.active{display:flex}.timer-value{font-size:clamp(36px,10vw,54px);font-weight:900;color:#64fff5;text-shadow:0 0 22px #23dfe9}.timer-label{font-size:10px;letter-spacing:.16em;color:#b8faff}
+.view-panel{display:none;animation:panelIn .28s ease}.view-panel.active{display:block}@keyframes panelIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view-heading{padding:22px 24px;margin:4px 0 16px;border-radius:25px;background:linear-gradient(115deg,#073449,#12294e 62%,#29194e);border:1px solid #287d98;box-shadow:0 0 24px #17d4e51a;position:relative;overflow:hidden}
+.view-heading:after{content:attr(data-mark);position:absolute;right:18px;top:4px;font-size:76px;opacity:.08;font-weight:900}
+.view-kicker{font-size:11px;letter-spacing:.2em;color:#49e9ed;font-weight:900}.view-heading h1{font-size:clamp(27px,6vw,39px);margin:8px 0}.view-heading p{color:#9dbbce;margin:0;max-width:540px}
+#tasksCard{border-color:#247c91}#approvalCard{border-color:#7959a8}#weeklyCalendarCard{border-color:#258db1}#familyCard{border-color:#278d88}
+#weeklyCalendar>div{border-bottom:1px solid #24445b;padding:12px 0}
+.footer{color:#66899c;letter-spacing:.12em;font-size:10px}
+@media(max-width:560px){.wrap{padding:12px 12px 108px}.top{padding:12px}.card{padding:18px;border-radius:23px}.family-nav{gap:2px}.family-nav a{font-size:9px;padding:8px 1px}.family-nav a span{font-size:21px}.view-heading{padding:20px}}
 
 </style></head>
 <body><div class="wrap">
@@ -193,7 +192,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 </section>
 
 <section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
-<nav class="family-nav" id="familyNav" aria-label="Navegação principal"><a href="#inicio" data-screen-target="home" class="is-active" aria-current="page"><span>⌂</span>Início</a><a href="#tasksCard" data-screen-target="tasks"><span>✦</span>Tarefas</a><a href="#approvalCard" data-screen-target="approvals" data-parent-only="true"><span>🛡️</span>Aprovações</a><a href="#weeklyCalendarCard" data-screen-target="week"><span>▦</span>Semana</a><a href="#ps5" data-screen-target="ps5"><span>🎮</span>PS5</a><a href="#familyCard" data-screen-target="family"><span>♛</span>Família</a></nav>
+<nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#tasksCard"><span>✦</span>Tarefas</a><a href="#approvalCard" data-parent-only="true"><span>🛡️</span>Aprovações</a><a href="#weeklyCalendarCard"><span>▦</span>Semana</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#familyCard"><span>♛</span>Família</a></nav>
 </main><div class="footer">PS5 BANK 8.1 · VISIONARY FAMILY EXPERIENCE · FAMÍLIA BARBOSA</div></div>
 <script>
 // PWA install support (requires HTTPS hosting).
@@ -303,7 +302,7 @@ async function load(){
   const currentUserId=user.id;
   const {data:p,error:pe}=await db.from('profiles').select('id,display_name,role,avatar_path').order('display_name');if(pe)throw pe;if(version!==loadVersion)return;profiles=p||[];
   profile=profiles.find(x=>x.id===currentUserId);if(!profile)throw new Error('Perfil não encontrado em public.profiles para esta conta.');
-  isParent=profile.role==='parent';const approvalNav=document.querySelector('[data-parent-only="true"]');if(approvalNav)approvalNav.classList.toggle('hidden',!isParent);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');if(window.ps5BankNavigate)window.ps5BankNavigate('home',false);
+  isParent=profile.role==='parent';const approvalNav=document.querySelector('[data-parent-only="true"]');if(approvalNav)approvalNav.classList.toggle('hidden',!isParent);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
   if(isParent){const start=weekStartLocal();const {data:existingWeek,error:existingWeekError}=await db.from('task_weeks').select('status').eq('week_start',start).maybeSingle();if(existingWeekError)throw existingWeekError;if(version!==loadVersion)return;if(!existingWeek||existingWeek.status!=='archived'){const {error:weekGenError}=await db.rpc('generate_weekly_tasks_v71');if(weekGenError)throw weekGenError;if(version!==loadVersion)return;}}
   $('childEmailCard').classList.toggle('hidden',!isParent);
   if(isParent){const children=profiles.filter(x=>x.role==='child');$('childEmailMember').innerHTML=children.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');}
@@ -461,7 +460,7 @@ $('saveChildEmailBtn').onclick=async()=>{
 document.querySelectorAll('[data-avatar]').forEach(btn=>btn.onclick=()=>{selectedAvatar=btn.dataset.avatar;$('avatarFile').value='';document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===btn));$('myAvatarPreview').textContent=presetEmoji[selectedAvatar]||'🎮';});
 $('avatarFile').onchange=()=>{const file=$('avatarFile').files?.[0];if(!file)return;selectedAvatar='';document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.remove('selected'));const reader=new FileReader();reader.onload=()=>{$('myAvatarPreview').innerHTML=`<img src="${reader.result}" alt="Prévia da foto" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;};reader.readAsDataURL(file);};
 $('saveAvatarBtn').onclick=async()=>{const b=$('saveAvatarBtn');busy(b,true);try{let path=selectedAvatar;const file=$('avatarFile').files?.[0];if(file)path=await uploadMedia(file,'avatars');if(!path)throw new Error('Escolha um avatar ou uma foto.');const {error}=await db.rpc('set_my_avatar_path',{p_path:path});if(error)throw error;profile.avatar_path=path;profiles=profiles.map(p=>p.id===user.id?{...p,avatar_path:path}:p);$('avatarFile').value='';await renderAvatar(path,$('myAvatarPreview'));msg('Avatar atualizado com sucesso!');}catch(e){msg(e.message,true);}finally{busy(b,false,'Salvar meu avatar');}};
-$('logout').onclick=async()=>{let {error}=await db.auth.signOut();if(error){msg(error.message,true);return;}stopSessionDisplay();user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');if(window.ps5BankNavigate)window.ps5BankNavigate('home',false);msg('Você saiu da sua conta.');};
+$('logout').onclick=async()=>{let {error}=await db.auth.signOut();if(error){msg(error.message,true);return;}stopSessionDisplay();user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');msg('Você saiu da sua conta.');};
 $('taskCatalogSelect').onchange=()=>applyCatalogTask($('taskCatalogSelect').value);
 $('createTaskBtn').onclick=async()=>{
  let b=$('createTaskBtn');busy(b,true);
@@ -496,39 +495,38 @@ $('archiveWeekBtn').onclick=async()=>{const b=$('archiveWeekBtn');if(!confirm('A
 $('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;await refreshActiveSession();startSessionDisplay();msg('Sessão PS5 iniciada! O contador regressivo está ativo.');}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
 $('stopSession').onclick=async()=>{let b=$('stopSession');busy(b,true);try{const {data,error}=await db.rpc('stop_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão encerrada. Tempo contabilizado pelo banco.';if(typeof data==='number')$('sessionInfo').textContent+=` Tempo cobrado: ${Math.floor(data/60)} min ${data%60} s.`;activeSession=null;paintSessionTimer();msg('Sessão encerrada e tempo contabilizado.');await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'■ Encerrar sessão');}};
 db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){loadVersion++;user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}else if(event==='SIGNED_IN'){setTimeout(()=>load().catch(e=>msg(e.message||'Não foi possível carregar a conta.',true)),0);}});
-
-// 8.1: monta seis telas reais sem recriar os módulos nem alterar IDs/handlers existentes.
-(function initVisionaryScreens(){
- const app=$('app'), nav=$('familyNav'); if(!app||!nav)return;
- const definitions=[
-  {id:'home',title:'Seu painel familiar',kicker:'CENTRO DE COMANDO',desc:'Saldo, indicadores e seu perfil em um só lugar.',symbol:'⌂',nodes:['inicio','dashboardV6','profilePersonalization']},
-  {id:'tasks',title:'Missões & recompensas',kicker:'CENTRAL DE MISSÕES',desc:'Acompanhe tarefas, envie comprovações e conquiste recompensas.',symbol:'✦',nodes:['tasksCard']},
-  {id:'approvals',title:'Central de aprovações',kicker:'CONTROLE DOS RESPONSÁVEIS',desc:'Revise entregas e administre as contas infantis com segurança.',symbol:'⬡',nodes:['approvalCard','childEmailCard']},
-  {id:'week',title:'Planejamento semanal',kicker:'VISÃO DE DOMINGO A SÁBADO',desc:'Organização da semana atual e acesso ao histórico de tarefas.',symbol:'▦',nodes:['weeklyCalendarCard']},
-  {id:'ps5',title:'PlayStation command center',kicker:'TEMPO DE JOGO INTELIGENTE',desc:'Saldo de jogo, limite diário e controle de sessão em tempo real.',symbol:'🎮',nodes:['ps5']},
-  {id:'family',title:'Sua família conectada',kicker:'ECOSSISTEMA FAMILIAR',desc:'Integrantes, notificações e conquistas da família.',symbol:'♛',nodes:['familyCard','notificationsV6','goalsV6']}
- ];
- const metrics=$('balance')?.closest('section');
- const screens={};
- definitions.forEach((d,i)=>{
-  const screen=document.createElement('section');screen.className='app-screen'+(i===0?' is-active':'');screen.dataset.screen=d.id;screen.id='screen-'+d.id;
-  const head=document.createElement('header');head.className='screen-heading';head.dataset.symbol=d.symbol;
-  head.innerHTML=`<div><div class="screen-kicker">${d.kicker} · PS5 BANK 8.1</div><h1>${d.title}</h1><p>${d.desc}</p></div><span class="pill">${String(i+1).padStart(2,'0')} / 06</span>`;
-  screen.appendChild(head);app.insertBefore(screen,nav);screens[d.id]=screen;
-  d.nodes.forEach(id=>{const node=$(id);if(node)screen.appendChild(node);});
-  if(d.id==='home'&&metrics)screen.appendChild(metrics);
- });
- function activate(id,updateHash){
-  if(!screens[id])id='home';
-  Object.entries(screens).forEach(([key,node])=>node.classList.toggle('is-active',key===id));
-  nav.querySelectorAll('[data-screen-target]').forEach(a=>{const active=a.dataset.screenTarget===id;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(updateHash){const link=nav.querySelector(`[data-screen-target="${id}"]`);if(link&&location.hash!==link.getAttribute('href'))history.replaceState(null,'',link.getAttribute('href'));}
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- nav.addEventListener('click',e=>{const link=e.target.closest('[data-screen-target]');if(!link)return;e.preventDefault();activate(link.dataset.screenTarget,true);});
- window.addEventListener('hashchange',()=>{const link=[...nav.querySelectorAll('[data-screen-target]')].find(a=>a.getAttribute('href')===location.hash);if(link)activate(link.dataset.screenTarget,false);});
- window.ps5BankNavigate=activate;
- activate('home',false);
-})();
 (async()=>{try{await load();}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true);}})();
-</script></body></html>
+</script>
+<script>
+/* Six functional workspaces: existing sections are moved, not recreated, so all original IDs and handlers remain intact. */
+(()=>{
+ const setup=()=>{
+  const app=document.getElementById('app'), nav=document.getElementById('familyNav'); if(!app||!nav||app.dataset.workspace81)return; app.dataset.workspace81='1';
+  const defs=[
+   {id:'view-home',title:'Seu painel familiar',sub:'Indicadores, saldo e perfil em uma visão inteligente.',mark:'◉',items:['inicio','dashboardV6','profilePersonalization']},
+   {id:'view-tasks',title:'Missões & recompensas',sub:'Organize tarefas, acompanhe o progresso e conquiste créditos.',mark:'✦',items:['tasksCard']},
+   {id:'view-approvals',title:'Central de aprovações',sub:'Revise entregas e administre as contas infantis com segurança.',mark:'⬡',items:['approvalCard','childEmailCard']},
+   {id:'view-week',title:'Fluxo da semana',sub:'Planejamento de domingo a sábado e histórico das atividades.',mark:'▦',items:['weeklyCalendarCard']},
+   {id:'view-ps5',title:'PlayStation command center',sub:'Saldo de jogo, limite diário e controle de sessão em tempo real.',mark:'◉',items:['ps5']},
+   {id:'view-family',title:'Ecossistema familiar',sub:'Integrantes, notificações e conquistas da família.',mark:'♛',items:['notificationsV6','goalsV6','familyCard']}
+  ];
+  const first=app.querySelector('#inicio'); if(!first)return;
+  const grid=app.querySelector(':scope > section.grid');
+  defs[0].items.push('__balanceGrid');
+  const containers=[];
+  defs.forEach((d,i)=>{
+   const panel=document.createElement('section');panel.className='view-panel'+(i===0?' active':'');panel.id=d.id;panel.setAttribute('aria-label',d.title);
+   const hero=document.createElement('div');hero.className='view-heading';hero.dataset.mark=d.mark;hero.innerHTML='<div class="view-kicker">PS5 BANK 8.1 · '+String(i+1).padStart(2,'0')+' / 06</div><h1>'+d.title+'</h1><p>'+d.sub+'</p>';panel.appendChild(hero);
+   d.items.forEach(id=>{let el=id==='__balanceGrid'?grid:document.getElementById(id);if(el)panel.appendChild(el)});
+   app.insertBefore(panel,nav);containers.push(panel);
+  });
+  const links=[...nav.querySelectorAll('a')];
+  links.forEach((a,i)=>{a.href='#'+defs[i].id;a.addEventListener('click',e=>{e.preventDefault();activate(i)});});
+  function activate(i){containers.forEach((p,n)=>p.classList.toggle('active',n===i));links.forEach((a,n)=>{a.classList.toggle('active',n===i);if(n===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'});}
+  window.ps5BankNavigate=activate;activate(0);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+</script>
+
+</body></html>
