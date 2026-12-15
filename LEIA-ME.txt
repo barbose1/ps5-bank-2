@@ -1,25 +1,25 @@
-PS5 BANK 8.0 — pacote com histórico completo de tentativas
+PS5 BANK 8.0 — FUTURISTA FINAL (PACOTE PWA)
 
-Arquivos:
-- index.html: interface com histórico de envios, rejeições, motivos e aprovações.
-- PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: cria a tabela de histórico, recupera eventos reconstruíveis e registra novos eventos.
+CONTEÚDO
+- index.html: aplicação PS5 BANK, preservando a estrutura funcional e os seis módulos.
+- manifest.webmanifest, sw.js e icons/: instalação como aplicativo (PWA).
+- PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: migração opcional do Supabase.
 
-IMPORTANTE:
-1. Faça backup do banco antes de qualquer migração.
-2. Revise o SQL no Supabase antes de executar.
-3. Não execute a migração antes de confirmar o esquema e os privilégios do projeto.
-4. Este pacote não foi executado no Supabase e não foi publicado no GitHub/Vercel.
-5. Eventos antigos só podem ser recuperados quando existem campos atuais que os comprovem; horários/autores de rejeições anteriores não disponíveis não são inventados.
-PS5 BANK 8.0 — PACOTE CONSOLIDADO
+VISUAL
+A interface recebeu acabamento futurista neon azul/ciano com acentos violeta, cartões escuros, brilho controlado e navegação mobile. As imagens enviadas foram tratadas como referências de estilo; telas de outros produtos não foram copiadas como funcionalidades.
 
-Conteúdo:
-- index.html: interface 8.0 com histórico completo e bloqueio visual de tarefas antes da data programada.
-- PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: migração aditiva para histórico e validação da data no banco.
+REGRAS PRESERVADAS NO CÓDIGO-BASE
+- Seis abas: Início, Tarefas, Aprovações, Semana, PS5 e Família.
+- Conversão R$ 1,00 = 1 minuto de PS5.
+- Semana de domingo a sábado.
+- Evidência fotográfica opcional e fluxo de refazer tarefa rejeitada.
 
-REGRA NOVA:
-Uma tarefa com scheduled_for futuro não pode ser enviada para aprovação antes da data programada. A interface informa a data de liberação e o banco também bloqueia tentativas diretas. Tarefas atrasadas continuam podendo ser concluídas.
+INSTALAÇÃO
+1. Publique os arquivos da raiz deste pacote em hospedagem HTTPS (Vercel serve).
+2. Abra o domínio no Chrome/Android.
+3. Use “Instalar app” na interface ou menu do Chrome > Instalar app/Adicionar à tela inicial.
 
-Atenção:
-- Faça backup antes de executar a migração no Supabase.
-- A migração SQL ainda não foi executada nem validada contra o banco real.
-- Não houve publicação no GitHub/main ou Vercel.
+ATENÇÃO — NÃO É UMA HOMOLOGAÇÃO DE PRODUÇÃO
+Este pacote é instalável como PWA, mas não certifica a integração com o banco real. A migração SQL NÃO foi executada nem validada contra o Supabase ao vivo. Faça backup, revise a migração em ambiente de teste e valide login, permissões/RLS, tarefas, aprovações/créditos, recorrência, evidências e sessões PS5 antes de liberar à família. Não execute SQL às cegas.
+
+A publicação Production mostrada no Vercel deve ser conferida no domínio final após substituir os arquivos. Este pacote, por si só, não altera GitHub, Vercel ou Supabase.
