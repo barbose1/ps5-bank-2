@@ -102,46 +102,68 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 @media(prefers-reduced-motion:no-preference){button,.card,.stat,.member{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}.card:focus-within{border-color:#35eaff88}}
 
 
-/* PS5 BANK 8.1 — Tela 1 Início: camada visual isolada, sem alterar regras ou integrações */
-:root{color-scheme:dark;--bg:#030b0b;--panel:#071a18;--line:#145a4a;--muted:#a6c9c0;--text:#f2fff9;--cyan:#28e9e0;--blue:#168fff;--violet:#8d70ff;--pink:#db69ff;--gold:#ffd66e;--red:#ff5368;--green:#38f59a}
-body{background:radial-gradient(ellipse at 12% 0%,#064d3b 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#062c3d 0,transparent 34%),linear-gradient(180deg,#020908,#041511 55%,#020909);color:var(--text)}
-.top{background:#020b09ed;border-bottom:1px solid #18d99a55;box-shadow:0 8px 30px #0008}
-.logo{background:linear-gradient(135deg,#45ff65,#00c8b8 70%,#168fff);box-shadow:0 0 25px #00f0a766}
-.brand small{color:#a5e8cf}
-.card{background:linear-gradient(145deg,#09251fef,#061511f7 62%,#071d24f7);border:1px solid #1b765b;border-radius:26px;box-shadow:0 0 24px #00e69b16,0 16px 40px #0008,inset 0 1px #ffffff12}
-.hero{min-height:190px;padding:26px 24px;background:linear-gradient(115deg,#063b2b,#07513f 54%,#06334a);border:1px solid #38f59a;box-shadow:0 0 34px #00e99b35,inset 0 1px #ffffff1c}
-.hero:after{content:"◉";font-size:170px;right:6%;bottom:-45px;color:#7bffe0;opacity:.12}
-.eyebrow,.v6-kicker{color:#61ffad;letter-spacing:3px;font-weight:900}
-.hero h1{font-size:clamp(30px,6vw,46px);letter-spacing:-1px}
-.hero p{color:#c0e9db;font-size:16px}
-.pill{border-color:#237b60;background:#062e25;color:#baf9dd}
-#dashboardV6{padding:22px;background:linear-gradient(150deg,#071b17,#071b20 72%,#09251c);border-color:#1a7559}
-#dashboardV6 .v6-head{align-items:flex-start}
-#dashboardV6 .v6-title{font-size:clamp(23px,4vw,30px);letter-spacing:-.5px;color:#f2fff9}
-#dashboardV6 .v6-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#dashboardV6 .v6-metric{min-height:112px;padding:16px;border-radius:20px;border:1px solid #176c54;background:linear-gradient(145deg,#0b2b23,#071914);box-shadow:inset 0 1px #ffffff12,0 8px 22px #0005}
-#dashboardV6 .v6-metric small{color:#9fc8bb;letter-spacing:1px;font-size:10px}
-#dashboardV6 .v6-metric strong{display:block;color:#f4fff9;font-size:clamp(25px,5vw,34px);margin:8px 0}
-#dashboardV6 .v6-metric em{color:#54edb0;font-style:normal;font-size:12px}
-#dashboardV6 .stat{background:linear-gradient(145deg,#09251f,#071713);border-color:#17634e}
-#dashboardV6 .v6-chart,#dashboardV6 #v6MemberStats{color:#c7e9dc}
-.family-nav{background:#020c0aed;border-top:1px solid #20b98288;box-shadow:0 -10px 35px #0009}
-.family-nav a{color:#b4d6ca}
-.family-nav a:focus,.family-nav a:hover{color:#4dffb0;text-shadow:0 0 12px #21f59b}
-button{background:linear-gradient(110deg,#00c9a2,#168fff);border-color:#57ffcf;color:#03120f;box-shadow:0 0 18px #00dca344}
-button.secondary{background:#09281f;color:#c9ffea;border-color:#287a5b}
-@media(max-width:520px){.wrap{padding:12px 10px 100px}.hero{padding:23px 20px;margin-top:14px}.card{padding:17px;margin:13px 0}#dashboardV6 .v6-grid{gap:9px}#dashboardV6 .v6-metric{padding:13px;min-height:105px}}
+/* PS5 BANK 8.1 — Tela 1: Home Dashboard (visual only; data/actions preserved) */
+:root{color-scheme:dark;--bg:#070b1b;--panel:#101a35;--line:#344c83;--muted:#aab8d7;--text:#f4f7ff;--cyan:#45e8ff;--blue:#398cff;--violet:#a66cff;--pink:#f05bd7;--gold:#ffd477;--red:#ff718e;--green:#55edc2}
+body{background:radial-gradient(ellipse at 12% 0%,#243a79 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#42276f 0,transparent 34%),linear-gradient(155deg,#070b1b,#09142b 58%,#100d2b);}
+.top{background:#070d1df0;border-bottom:1px solid #2d477a;box-shadow:0 8px 30px #02061588}
+.logo{background:linear-gradient(135deg,#40e8ff,#367fff 55%,#a45fff);box-shadow:0 0 28px #38baff77}
+.brand small{color:#a7c9ed}
+.card{background:linear-gradient(145deg,#142447ed,#0b1429f7 65%,#171638f5);border:1px solid #345486;border-radius:25px;box-shadow:0 0 26px #3c79ff1c,0 18px 44px #0008,inset 0 1px #ffffff0c}
+.hero.home-hero{min-height:205px;padding:24px;background:linear-gradient(120deg,#122d55 0%,#172a58 48%,#302052 100%);border:1px solid #4eabff;box-shadow:0 0 34px #327cff33,inset 0 0 40px #40dfff0b}
+.home-hero-content{position:relative;z-index:2;max-width:78%}.home-label{margin-top:15px;color:#a9c8ff;font-size:11px;font-weight:900;letter-spacing:2.5px}.home-hero h1{font-size:clamp(34px,8vw,48px);letter-spacing:-1.5px;margin:7px 0}.home-hero p{font-size:16px;color:#d0ddf7;max-width:420px}.home-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.home-orbit{position:absolute;width:170px;height:170px;right:-12px;top:18px;border:1px solid #56cfff55;border-radius:50%;box-shadow:0 0 0 14px #55aaff0b,0 0 0 30px #55aaff08,0 0 35px #39cfff33}.home-orbit:before,.home-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #7a8dff55;border-radius:50%}.home-orbit:after{inset:42px;background:radial-gradient(circle,#52dfff55,#765bff22 65%,transparent);border:1px solid #65dfff77}.home-orbit span{position:absolute;width:9px;height:9px;right:25px;top:28px;border-radius:50%;background:#55efff;box-shadow:0 0 18px #55efff}.home-orbit i{position:absolute;width:7px;height:7px;left:23px;bottom:30px;border-radius:50%;background:#ba7bff;box-shadow:0 0 15px #ba7bff}
+.v6-kicker{color:#62eaff}.v6-title{font-size:clamp(21px,4vw,27px);letter-spacing:-.5px}.v6-metric,.stat,.member{background:linear-gradient(145deg,#17294b,#0d1830 75%,#171638);border:1px solid #35598a;border-radius:19px;box-shadow:inset 0 1px #ffffff0b,0 9px 24px #0004}.v6-metric strong{color:#f7fbff}.v6-metric em,.stat em{color:#59e8ff}.pill{background:#102a49;border-color:#3e79b4;color:#bceeff}.eyebrow{color:#5feaff}.cyan{color:#5feaff}
+button{background:linear-gradient(105deg,#12bcd3,#287dff 68%,#815cff);border-color:#62dfff88;box-shadow:0 5px 18px #167ac044;color:#fff}button.secondary{background:linear-gradient(110deg,#142c49,#20234a);border:1px solid #3d6d99;color:#e5f5ff}.family-nav{background:#070d1ff2;border-top:1px solid #31527f;box-shadow:0 -10px 28px #0008}.family-nav a{color:#a9bad8}.family-nav a:active,.family-nav a:hover{color:#58eaff;background:#16385d88}
+input,select,textarea{background:#081629;border-color:#345578;color:#eff8ff}input:focus,select:focus,textarea:focus{border-color:#45e8ff;box-shadow:0 0 0 3px #45e8ff20}
+.v6-chart{border-color:#34517e}.v6-bar{background:linear-gradient(180deg,#55efff,#4489ff 65%,#b36cff);box-shadow:0 0 16px #2adfff55}.v6-progress{background:#1b2b4a}.v6-progress span{background:linear-gradient(90deg,#45e8ff,#398cff,#b36cff)}.v6-notice{background:#10213b;border-color:#345a89}.timer-panel{background:linear-gradient(120deg,#0b3449,#142d55);border-color:#31d9ee;box-shadow:0 0 30px #13cde533}
+@media(max-width:560px){.home-hero{min-height:190px!important;padding:20px!important}.home-hero-content{max-width:84%}.home-orbit{width:130px;height:130px;right:-28px;top:25px;opacity:.8}.home-hero h1{font-size:36px}.home-hero p{font-size:14px}}
+
+
+/* PS5 BANK 8.1 — identidade verde neon e hierarquia por ambiente */
+:root{--cyan:#9cff35;--accent:#9cff35;--green:#9cff35;--bg:#050a08;--panel:#0b1510;--line:#24452d}
+body{background:radial-gradient(ellipse at 15% 0%,#17351b 0%,#07100b 38%,#030705 100%);color:#efffed}
+.card,.stat,.v6-metric{background:linear-gradient(145deg,#101d14f5,#09110cf5);border:1px solid #294a31;box-shadow:0 14px 36px #0008,inset 0 1px #baff3510}
+.card h2,.card h3{color:#eaffdf}
+button{background:linear-gradient(110deg,#6dbb18,#a6f52d 70%,#d4ff6b);border:1px solid #c6ff75;color:#071006;box-shadow:0 5px 22px #8eea2633;font-weight:850}
+button.secondary{background:linear-gradient(110deg,#14271a,#1b3521);border:1px solid #416b39;color:#e7ffdf}
+button.danger{background:linear-gradient(110deg,#71313a,#4d2029);border-color:#a84a55;color:#fff}
+input,select,textarea{background:#07110a;border:1px solid #34583a;color:#efffed}
+input:focus,select:focus,textarea:focus{border-color:#aaff39;box-shadow:0 0 0 3px #aaff3925}
+.pill{background:#172b18;border-color:#4d7832;color:#caff91}
+.login{background:linear-gradient(145deg,#142b18,#08120b);border-color:#78bb37;box-shadow:0 0 42px #8fe52b22,0 20px 60px #000a}
+.family-nav{background:#050b07f5;border-top:1px solid #426b2b;box-shadow:0 -10px 30px #000b}
+.family-nav a{color:#a9c5a0}.family-nav a:active,.family-nav a:hover,.family-nav a:focus{color:#c4ff68;background:#29491e88;text-shadow:0 0 12px #9cff35}
+.timer-panel{background:radial-gradient(circle at 50% 0%,#294c20,#0b1b0e 70%);border:1px solid #a4ef45;box-shadow:0 0 34px #8eea2630}
+.v6-bar{background:linear-gradient(180deg,#d3ff71,#8de52a 70%,#4f9c1e);box-shadow:0 0 16px #9cff3555}
+.v6-progress{background:#203521}.v6-progress span{background:linear-gradient(90deg,#bfff57,#71cb24)}
+.v6-notice{background:#0c1b10;border-color:#355b2c}.v6-empty{border-color:#3b5a32}.footer{color:#75936b}
+.home-hero{background:linear-gradient(120deg,#18351b 0%,#102416 52%,#1d3517 100%);border:1px solid #80c83c;box-shadow:0 0 36px #7bd52a25,inset 0 0 42px #baff3509}
+.home-label,.home-hero .eyebrow{color:#c6ff83}.home-hero h1{color:#f0ffe8}.home-hero p{color:#d1e8c9}
+/* ambientes com composição própria, sem alterar os identificadores usados pelo banco */
+#dashboardV6{border-top:3px solid #a4ed43;background:linear-gradient(145deg,#101d13,#09120c)}
+#profilePersonalization{border-left:3px solid #70c83b}
+#ps5{border-top:3px solid #b8f64d;background:radial-gradient(ellipse at 90% 0%,#203d1b,#0a140d 62%)}
+#weeklyCalendarCard{border-top:3px solid #74c94b;background:linear-gradient(145deg,#102017,#09120c)}
+#tasksCard{border-top:3px solid #c2f45d;background:linear-gradient(145deg,#172414,#0b120c)}
+#approvalCard{border-top:3px solid #e6c85a;background:linear-gradient(145deg,#241f10,#111008)}
+#familyCard{border-top:3px solid #7adf83;background:linear-gradient(145deg,#102018,#09120c)}
+#notificationsV6,#goalsV6{border-left:3px solid #8acb48}
+.family-nav a span{color:#b5ed68}
+@media(max-width:560px){.family-nav a{font-size:9px}.family-nav a span{font-size:18px}}
 
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 BANK</b><small>FUTURE FAMILY SYSTEM · 8.0</small></div></div><div class="head-actions"><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button><button id="logout" class="secondary hidden">Sair</button></div></header>
+<header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 BANK</b><small>FUTURE FAMILY SYSTEM · 8.1</small></div></div><div class="head-actions"><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button><button id="logout" class="secondary hidden">Sair</button></div></header>
 <div id="message" role="status" aria-live="polite"></div>
 <section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
-<section class="card hero" id="inicio"><div class="row"><div><div class="eyebrow">VISÃO GERAL DA FAMÍLIA</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><span class="pill">ÁREA DA FAMÍLIA</span></div></section>
+<section class="card hero home-hero" id="inicio">
+ <div class="home-orbit" aria-hidden="true"><span></span><i></i></div>
+ <div class="home-hero-content"><div class="eyebrow">PS5 BANK 8.1 · 01 / 06</div><div class="home-label">PAINEL PRINCIPAL</div><h1 id="hello">Olá!</h1><p id="roleText">Seu espaço familiar: saldo, tarefas e conquistas em um só lugar.</p><div class="home-chip-row"><span class="pill">VISÃO GERAL</span><span class="pill">CONTA FAMILIAR</span></div></div>
+</section>
 
 <section class="card" id="dashboardV6">
- <div class="v6-head"><div><div class="v6-kicker">PS5 BANK 8.1 · PAINEL INTELIGENTE</div><h2 class="v6-title">Inteligência familiar</h2><p class="small">Indicadores calculados a partir das tarefas, saldos e sessões disponíveis para sua conta.</p></div><span class="pill">DADOS REAIS</span></div>
+ <div class="v6-head"><div><div class="v6-kicker">PS5 BANK 8.1 · PAINEL INTELIGENTE</div><h2 class="v6-title">◈ Visão geral da família</h2><p class="small">Acompanhe seu progresso, recompensas e atividade familiar em tempo real.</p></div><span class="pill">DADOS REAIS</span></div>
  <div class="v6-grid" style="margin-top:14px">
   <div class="v6-metric"><small>TAREFAS CONCLUÍDAS</small><strong id="v6Done">—</strong><em id="v6DoneSub">Aprovadas</em></div>
   <div class="v6-metric"><small>EM APROVAÇÃO</small><strong id="v6Waiting">—</strong><em>Precisam de análise</em></div>
@@ -152,7 +174,7 @@ button.secondary{background:#09281f;color:#c9ffea;border-color:#287a5b}
   <div class="stat"><span>STATUS DAS TAREFAS</span><div id="v6StatusChart" class="v6-chart"><div class="v6-empty">Carregando indicadores…</div></div><div class="v6-legend"><span>● Aprovadas</span><span>● Em andamento</span><span>● Em aprovação</span><span>● Rejeitadas</span></div></div>
   <div class="stat"><span>DESEMPENHO POR INTEGRANTE</span><div id="v6MemberStats"><div class="v6-empty">Carregando desempenho…</div></div></div>
  </div>
- <p class="small">Visão consolidada da rotina familiar. Os indicadores são informativos e não alteram saldos nem concedem créditos; recompensas continuam dependendo da aprovação oficial.</p>
+ <p class="small">Os indicadores não alteram saldos nem concedem créditos. O crédito continua sendo feito exclusivamente pela aprovação oficial da tarefa.</p>
 </section>
 
 <section class="card" id="profilePersonalization"><div class="row"><h2>🧑‍🚀 MEU AVATAR</h2><span class="pill">PERSONALIZE SEU PERFIL</span></div><div class="row" style="justify-content:flex-start"><div id="myAvatarPreview" class="avatar">🎮</div><div style="flex:1;min-width:180px"><b id="avatarOwnerName">Meu perfil</b><p class="small">Escolha um personagem ou envie uma foto sua pelo celular.</p></div></div><div class="avatar-options" id="avatarChoices"><button type="button" class="avatar-choice" data-avatar="preset:controller" aria-label="Controle">🎮</button><button type="button" class="avatar-choice" data-avatar="preset:robot" aria-label="Robô">🤖</button><button type="button" class="avatar-choice" data-avatar="preset:star" aria-label="Estrela">⭐</button><button type="button" class="avatar-choice" data-avatar="preset:rocket" aria-label="Foguete">🚀</button><button type="button" class="avatar-choice" data-avatar="preset:gamepad" aria-label="Gamepad">🕹️</button><button type="button" class="avatar-choice" data-avatar="preset:crown" aria-label="Coroa">👑</button></div><label for="avatarFile">Ou carregar foto da câmera/galeria</label><input id="avatarFile" type="file" accept="image/*"><p class="upload-note">Imagem JPG, PNG ou WEBP, até 5 MB. Visível apenas para a família conectada.</p><button id="saveAvatarBtn">Salvar meu avatar</button></section>

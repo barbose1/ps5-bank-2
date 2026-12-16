@@ -1,11 +1,18 @@
-PS5 BANK 8.1 — ETAPA 1: TELA INÍCIO
+PS5 BANK 8.1 — PACOTE DE INSTALAÇÃO
 
-Este pacote contém a primeira etapa visual integrada ao HTML funcional recebido.
+CONTEÚDO
+- index.html: aplicativo web e integração Supabase já existente.
+- manifest.webmanifest, sw.js e icons/: suporte PWA.
 
-Arquivos: index.html, manifest.webmanifest, sw.js e ícones PWA.
+INSTALAÇÃO / HOMOLOGAÇÃO
+1. Publique este conteúdo em um ambiente HTTPS de HOMOLOGAÇÃO (não substitua a produção 8.0).
+2. Abra o endereço HTTPS no Chrome do celular.
+3. Entre com uma conta existente do PS5 BANK.
+4. Teste as seis áreas: Início, Tarefas, Aprovações, Semana, PS5 e Família.
 
-Escopo desta etapa: identidade visual escura com acentos verde/ciano, cabeçalho da área Início e painel inteligente com indicadores já ligados aos IDs de dados existentes.
-
-Preservação: nenhuma migração SQL foi incluída ou executada; nenhuma regra de saldo, tarefa, aprovação, sessão PS5, login ou banco foi intencionalmente alterada. Valores permanecem carregados pela aplicação/Supabase.
-
-Validação: arquivo HTML e estrutura JS verificados estaticamente. A integração com o Supabase e os fluxos autenticados precisam ser testados no ambiente de homologação. Não publicar em produção nem substituir main sem autorização explícita.
+IMPORTANTE
+- Este pacote não executa migrações SQL nem altera dados no Supabase.
+- Não contém chave service_role.
+- A autenticação e as operações de dados dependem do Supabase e de conexão HTTPS.
+- Não publique na branch main nem no domínio de produção sem autorização expressa.
+- Antes de uso familiar, valide login, permissões, aprovação, recorrência, semana domingo-sábado e sessões PS5 no ambiente de homologação.
