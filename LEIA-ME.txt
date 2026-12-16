@@ -1,16 +1,36 @@
-PS5 BANK 8.1 — PACOTE FINAL RECONSTRUÍDO
+PS5 BANK 8.1 — RECONSTRUÇÃO DA INTERFACE
 
-Esta versão reorganiza a interface em seis áreas independentes: Início, Tarefas, Aprovações, Semana, PS5 e Família. Os módulos originais são movidos para as novas áreas sem duplicar identificadores, mantendo as chamadas existentes ao Supabase no código-base.
+CONTEÚDO
+- index.html: aplicativo e interface reconstruída.
+- manifest.webmanifest: configuração de instalação PWA.
+- sw.js: suporte de cache e funcionamento básico do PWA.
+- icons/: ícones do aplicativo.
+
+AS SEIS ÁREAS
+1. Início — painel familiar, indicadores e gráficos baseados nos dados carregados.
+2. Tarefas — cadastro, catálogo, responsáveis, recompensas, recorrência e comprovantes.
+3. Aprovações — área dos responsáveis, comprovantes e decisões.
+4. Semana — calendário semanal, domingo a sábado.
+5. PS5 — saldo, limite e controle de sessão com cronômetro.
+6. Família — integrantes, notificações e conquistas (quando os dados/módulos estiverem disponíveis).
+
+REGRAS PRESERVADAS NO CÓDIGO
+- Conversão: R$ 1,00 = 1 minuto de PS5.
+- Semana: domingo a sábado.
+- Mantidas as seis abas originais.
+- As operações existentes continuam chamando as tabelas e funções Supabase do projeto.
+- Não há migração SQL neste pacote: a reconstrução de interface não exige alteração do banco.
 
 INSTALAÇÃO / HOMOLOGAÇÃO
-1. Extraia todo o conteúdo do ZIP mantendo a pasta icons.
-2. Publique os arquivos em um ambiente de homologação com HTTPS (não substitua a produção).
-3. Abra o endereço no Chrome Android, entre com uma conta de teste e valide as seis abas.
-4. Para instalar, use o menu do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”.
+1. Extraia o ZIP.
+2. Publique os arquivos em uma hospedagem HTTPS de teste (por exemplo, uma prévia da Vercel), sem substituir a produção.
+3. Confira se as variáveis/credenciais públicas do projeto Supabase correspondem ao ambiente de homologação.
+4. Entre com uma conta de teste e percorra as seis abas.
+5. Teste cadastro, envio de comprovante, aprovação/rejeição, calendário e início/encerramento de sessão.
+6. No Android, abra o endereço HTTPS no Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”.
 
-IMPORTANTE
-- Nenhuma alteração foi feita no GitHub, Vercel de produção ou Supabase.
-- Nenhuma migração SQL é necessária para a reconstrução visual.
-- A integração e as permissões continuam dependendo das configurações existentes no Supabase.
-- Não foi possível executar testes autenticados contra o seu projeto Supabase nesta etapa; valide login, permissões, upload de comprovantes, aprovações e sessões no ambiente de homologação antes de liberar para a família.
-- O cronômetro visual reflete a sessão retornada pelo banco; o encerramento e a contabilização continuam sob responsabilidade das funções existentes no banco.
+LIMITES DE VALIDAÇÃO
+- O pacote foi inspecionado localmente e os scripts JavaScript foram submetidos à verificação de sintaxe.
+- Não foi realizado login autenticado contra o Supabase nem teste real de escrita/leitura no banco nesta geração.
+- Não foi publicado no GitHub nem na Vercel e nenhuma alteração foi executada no Supabase.
+- Antes de substituir qualquer ambiente, faça homologação com uma conta de teste e confirme os fluxos de ponta a ponta.
