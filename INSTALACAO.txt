@@ -1,2 +1,1 @@
-PS5 BANK 8.1.14 — Tarefas
-Substitua os arquivos na raiz do repositorio. Sem SQL adicional.
+PS5 BANK 8.1.15 — Família. Extraia e envie todos os arquivos ao repositório. Sem SQL adicional. Convites ainda não implementados.
