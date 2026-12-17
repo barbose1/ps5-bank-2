@@ -18,3 +18,7 @@ Observacao: a referencia visual e uma imagem estaticamente aprovada; os valores 
 
 REVISÃO 8.1.2.1 — FUNDO AMBIENTE
 Ajuste de fundo global com gradientes radiais ciano/azul/violeta inspirados na referência aprovada do controle. Mantidos estrutura, seis abas, dados e imagem do controle. Cache PWA atualizado.
+
+
+REVISAO VISUAL: PS5 BANK 8.1 — HOME FIEL À IMAGEM APROVADA
+A página inicial recebeu uma camada visual final baseada diretamente na referência enviada. IDs, consultas, RPCs, regras e as demais cinco abas foram preservados.
