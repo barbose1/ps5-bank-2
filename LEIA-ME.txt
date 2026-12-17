@@ -1,24 +1,18 @@
-PS5 BANK 8.1.1 — HOMOLOGAÇÃO VISUAL E PWA
+PS5 BANK 8.1 — REVISÃO VISUAL R2 (PÁGINA INICIAL)
 
-Esta revisão corrige o posicionamento do controle com a ilustração recortada diretamente da referência visual aprovada, reforça a paleta neon azul/ciano/violeta e inclui ajustes específicos para Android instalado (display-mode: standalone), safe areas e navegação inferior.
+Esta entrega aplica a comparação visual solicitada com a imagem aprovada como referência: fundo azul-marinho profundo com iluminação ciano/azul/violeta em toda a página; cabeçalho e resumo familiar destacados; cartão de boas-vindas com a imagem real do controle incorporada no próprio HTML, sem sobreposição ou dependência de caminho externo; cards com bordas neon, ícones destacados, medalhas e gráfico circular; navegação inferior com seis abas.
 
-IMPORTANTE:
-- O pacote não foi publicado no GitHub nem no Vercel.
-- A tela usa os dados retornados pelo Supabase; os valores da imagem de referência não são inseridos como dados.
-- Não execute migrações SQL por causa desta revisão visual.
-- Após substituir os arquivos no hosting, atualize o PWA: feche o app instalado, abra a URL no Chrome, recarregue e abra novamente pelo ícone. Se continuar antigo, remova o PWA e instale novamente para limpar a versão anterior em cache.
-- Homologação real de autenticação, permissões, consultas e Storage depende do Supabase do projeto.
+Também inclui ajustes específicos para telas estreitas e para PWA instalado (display-mode: standalone), com respeito às áreas seguras do Android e nova chave de cache do Service Worker.
 
+PRESERVAÇÃO
+- Mantidos IDs, consultas, funções/RPCs, autenticação, dados e regras de negócio existentes.
+- Mantidas as seis abas de navegação.
+- Não foram inseridos saldos, recompensas ou conquistas fictícias: os valores continuam sendo carregados do Supabase.
+- Não há migração SQL necessária para esta revisão visual.
+- Nada foi publicado no GitHub, Vercel ou Supabase.
 
-REVISAO 8.1.2 — RECONSTRUCAO DA PAGINA INICIAL
-Ajustes de proporcao, paleta neon, cabeçalho, resumo familiar, cartao de saudacao, imagem do controle e paineis conforme a referencia visual aprovada. A imagem do controle permanece incorporada no HTML para evitar falha de caminho. O Service Worker recebeu novo identificador de cache para atualizar a PWA instalada.
+PUBLICAÇÃO E TESTE
+Substitua os arquivos deste pacote no projeto de hospedagem. Para atualizar o PWA Android: feche o app instalado, abra a URL no Chrome e atualize; depois abra novamente pelo ícone. Se a versão antiga persistir, remova o atalho instalado e instale novamente pelo Chrome.
 
-Observacao: a referencia visual e uma imagem estaticamente aprovada; os valores exibidos na aplicacao continuam provenientes das consultas existentes ao Supabase. Homologar no Vercel e no dispositivo antes de considerar concluido.
-
-
-REVISÃO 8.1.2.1 — FUNDO AMBIENTE
-Ajuste de fundo global com gradientes radiais ciano/azul/violeta inspirados na referência aprovada do controle. Mantidos estrutura, seis abas, dados e imagem do controle. Cache PWA atualizado.
-
-
-REVISAO VISUAL: PS5 BANK 8.1 — HOME FIEL À IMAGEM APROVADA
-A página inicial recebeu uma camada visual final baseada diretamente na referência enviada. IDs, consultas, RPCs, regras e as demais cinco abas foram preservados.
+LIMITAÇÃO DE HOMOLOGAÇÃO
+Foram feitas verificações estáticas do pacote. Não foi possível testar a sessão autenticada no Supabase nem a instalação real no aparelho. A validação final de login, permissões, dados e funções depende do ambiente conectado.
