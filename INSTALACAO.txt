@@ -1,7 +1,6 @@
-PS5 BANK 8.1.5 — Página Início recriada com HTML/CSS a partir da imagem aprovada.
+PS5 BANK 8.1.6 — Correção visual da tela inicial no celular.
 
-Extraia o ZIP e envie os ARQUIVOS de dentro da pasta para a raiz do repositório GitHub/Vercel. Mantenha a estrutura de icons e os arquivos manifest.webmanifest, sw.js e controller-approved.webp.
-
-Não altera banco Supabase, saldos, funções nem as outras cinco abas. Os números são preenchidos pelas consultas existentes.
-
-Verificações: sintaxe JavaScript, referências locais e integridade do ZIP. A autenticação Supabase e renderização em dispositivo real precisam de teste no ambiente publicado.
+Envie todos os arquivos e a pasta icons para a RAIZ do repositório na branch de teste. O controller-approved.webp fica ao lado do index.html.
+Não altere o Supabase. Teste a versão na Vercel de pré-visualização antes de autorizar publicação.
+Os números do painel são obtidos do Supabase, não são os números ilustrativos da referência.
+Se houver versão antiga instalada, feche e reabra o aplicativo após a atualização do cache.
