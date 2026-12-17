@@ -1,2 +1,2 @@
-PS5 BANK 8.1.13 — Aprovações
-Extraia e envie todos os arquivos à raiz do repositório. Não requer SQL.
+PS5 BANK 8.1.14 — Tarefas
+Substitua os arquivos na raiz do repositorio. Sem SQL adicional.
