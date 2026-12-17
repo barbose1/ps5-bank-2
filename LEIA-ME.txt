@@ -1,23 +1,25 @@
-PS5 BANK 8.1 — PACOTE FINAL DA TELA INICIAL
+PS5 BANK 8.1 — PACOTE DE INSTALAÇÃO
+Página inicial reconstruída conforme a referência visual aprovada.
 
-Conteúdo:
-- index.html: aplicativo com a página inicial ajustada à referência aprovada.
-- A arte exata do controle está incorporada dentro do index.html, evitando erro 404 por caminho/pasta ausente.
-- manifest.webmanifest, sw.js e icons/: suporte PWA.
+CONTEÚDO
+- index.html: aplicação e página inicial com elementos HTML/CSS.
+- manifest.webmanifest: configuração de instalação PWA.
+- sw.js: cache e atualização do aplicativo.
+- icons/: ícones do aplicativo.
+- images/: imagem auxiliar do controle PlayStation.
 
-INSTALAÇÃO/ATUALIZAÇÃO
-1. Faça backup da versão publicada.
-2. Envie/substitua todos os arquivos e pastas deste pacote mantendo a estrutura.
-3. Não envie apenas o index.html: ícones, manifest e service worker precisam acompanhar. A imagem do controle já está incorporada no HTML.
-4. Depois da publicação, abra o endereço no navegador, atualize a página e, se necessário, remova o app instalado antigo e instale novamente para atualizar o cache PWA.
+INSTALAÇÃO / ATUALIZAÇÃO
+1. Faça backup dos arquivos atualmente publicados.
+2. Extraia este ZIP.
+3. Envie o conteúdo da pasta PS5_BANK_8.1 para a raiz do projeto Vercel, substituindo os arquivos correspondentes.
+4. Faça o deploy pelo fluxo que você já utiliza.
+5. No Android, abra o site no Chrome, atualize a página e abra novamente o aplicativo instalado. Se o Chrome mantiver uma versão antiga, remova o atalho/app antigo e instale novamente.
 
-A página inicial preserva as seis abas e os identificadores/ações existentes. O layout usa a imagem de controle fornecida e mantém a mesma composição em navegador e modo instalado, com adaptação apenas para o tamanho da tela e áreas seguras do aparelho.
-
-IMPORTANTE: este pacote não foi publicado no GitHub, Vercel ou Supabase. Nenhum dado ou banco remoto foi alterado. A validação realizada é estática; a autenticação e as operações reais precisam ser confirmadas no Supabase do projeto após a publicação.
-
-
-ATUALIZAÇÃO VISUAL 8.1.3
-- Página inicial preserva os seis acessos e os componentes funcionais existentes.
-- Imagem do controle PlayStation corrigida para carregar do arquivo local images/controller-reference.png.
-- Fundo global reforçado com atmosfera azul/ciano/violeta inspirada na referência aprovada.
-- Service worker atualizado para renovar o cache e armazenar a imagem do controle para uso offline.
+IMPORTANTE
+- Mantém os seis acessos: Início, Tarefas, Aprovações, Semana, PS5 e Família.
+- A interface usa HTML/CSS; a imagem do controle é um recurso separado, não um print da tela usado como fundo.
+- Os indicadores são ligados às consultas já existentes do Supabase; nenhum saldo ou recompensa foi preenchido artificialmente.
+- Não inclui migração SQL porque esta entrega é visual/PWA e não solicita alteração de banco.
+- Nenhuma publicação foi feita no GitHub, Vercel ou Supabase.
+- Verificação estática: sintaxe do JavaScript inline validada e estrutura dos seis acessos conferida.
+- Limitação: não foi possível validar login, permissões e consultas no Supabase autenticado nem instalar no aparelho real a partir deste ambiente.
