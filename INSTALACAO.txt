@@ -1,8 +1,5 @@
-PS5 BANK 8.1.7 — CORREÇÃO RESPONSIVA PWA / CELULAR
-
-Enviar os arquivos mantendo todos na raiz e icons/ como subpasta.
-Testar em uma branch de homologação antes de publicar.
-O visual foi corrigido com CSS para viewport estreito e modo standalone.
-Dados permanecem conectados às chamadas existentes do Supabase; não foram modificados.
-Para testar nova versão PWA, fechar e reabrir o aplicativo; se necessário, atualizar cache do site.
-Não altera banco de dados.
+PS5 BANK 8.1.8 — proporções mobile
+Envie todos os arquivos à raiz da branch de teste, preservando icons/.
+Abra a implantação, atualize a página e feche/reabra o PWA.
+Se persistir versão antiga, limpe os dados do site (isso encerra a sessão) e entre novamente.
+Nenhuma alteração SQL necessária para este ajuste visual.
