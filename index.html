@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><meta name="description" content="PS5 BANK — sistema familiar de tarefas, recompensas e tempo de jogo."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>PS5 BANK 8.0 — Future Family System</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#080817;--panel:#11112a;--line:#34346b;--muted:#a6a6cb;--text:#f7f5ff;--cyan:#61eaff;--blue:#6f8cff;--violet:#a56bff;--pink:#e45cff;--gold:#ffd477;--red:#ff718e;--green:#62f2c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -5%,#34306d 0,transparent 38%),radial-gradient(ellipse at 92% 8%,#34206b 0,transparent 34%),radial-gradient(ellipse at 50% 85%,#111b4b 0,transparent 48%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:18px 14px 100px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:18px;position:sticky;top:0;z-index:10;padding:10px 0;background:#09091beF;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#100b28;font-weight:1000;font-size:22px;background:linear-gradient(135deg,var(--cyan),var(--blue) 48%,var(--violet));box-shadow:0 0 28px #8b65ff88}.brand b{letter-spacing:2px;font-size:18px}.brand small{display:block;color:#aaa6dc;font-size:10px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#1b1a3df2,#101027f5 65%,#171331f5);border:1px solid #49417f;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 0 28px #815cff20,0 16px 42px #0008;position:relative;overflow:hidden;backdrop-filter:blur(16px)}.hero{background:linear-gradient(115deg,#202d66,#272052 56%,#351b5c);border-color:#7163d6;box-shadow:0 0 38px #735bff42}.hero:after{content:"✦";position:absolute;right:7%;bottom:-35px;font-size:150px;color:#b2a2ff;opacity:.13;pointer-events:none}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2.2px}h1{font-size:clamp(27px,5vw,41px);line-height:1.08;margin:8px 0}h2{font-size:17px;margin:0 0 13px}p{color:var(--muted);line-height:1.5;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.stat,.member{padding:17px;border:1px solid #464078;border-radius:19px;background:linear-gradient(145deg,#201e46,#11152f);box-shadow:inset 0 1px #ffffff0c,0 8px 24px #0004}.stat span,.member small{display:block;color:var(--muted);font-size:11px}.stat strong,.member strong{display:block;font-size:clamp(21px,4vw,28px);margin-top:7px;overflow-wrap:anywhere}.stat em{display:block;color:var(--cyan);font-size:11px;font-style:normal;margin-top:5px}
+button{border:1px solid #8a7aff55;border-radius:14px;padding:12px 17px;font:750 14px system-ui;cursor:pointer;background:linear-gradient(105deg,#4d8fff,#9b62ff);color:#fff;margin:4px 5px 4px 0;box-shadow:0 5px 18px #765cff35}button.secondary{background:linear-gradient(110deg,#24234a,#29204b);color:#e9e5ff;border:1px solid #625b9b;box-shadow:none}button.danger{background:linear-gradient(110deg,#7e294f,#54264f);color:#ffe5ee;border:1px solid #b34e7b}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #4c477e;border-radius:14px;background:#0d1026;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #61eaff18}label{font-size:12px;color:#d0cbed;font-weight:700}.pill{border:1px solid #7165a9;border-radius:99px;padding:5px 10px;font-size:10px;color:#e0d9ff;letter-spacing:.7px;background:#342b6244}.cyan{color:var(--cyan)}.hidden{display:none!important}.login{max-width:450px;margin:7vh auto;background:linear-gradient(145deg,#252052f5,#11112bf7);border-color:#7163d6;box-shadow:0 0 42px #845cff30,0 20px 60px #0008}.login .logo{margin:0 auto 18px;width:64px;height:64px}.login h1,.login>p{text-align:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{padding:15px 0;border-top:1px solid #38345f}.item:first-child{border-top:0}.small{font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}#message{display:none;position:sticky;top:76px;z-index:11;padding:13px 15px;border-radius:15px;background:#24214c;border:1px solid #7163b9;margin-bottom:12px;box-shadow:0 8px 24px #0008}.footer{text-align:center;color:#8985b8;font-size:10px;letter-spacing:1.2px;padding:22px}.password-wrap{display:flex;align-items:center;gap:8px}.password-wrap input{flex:1;min-width:0}.eye-btn{flex:0 0 52px;height:46px;padding:8px;margin:7px 0 13px;font-size:18px}
+.avatar{width:76px;height:76px;border-radius:23px;object-fit:cover;border:2px solid var(--cyan);background:#211d48;display:grid;place-items:center;font-size:38px;box-shadow:0 0 24px #61eaff44}.avatar-sm{width:42px;height:42px;border-radius:15px;object-fit:cover;border:1px solid #8274c7;vertical-align:middle;margin-right:9px;background:#211d48}.media-thumb{width:100%;max-height:190px;object-fit:cover;border-radius:17px;border:1px solid #6558a0;margin:8px 0}.avatar-options{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.avatar-choice{width:54px;height:54px;padding:0;margin:0;border-radius:17px;font-size:27px;background:#201d43;border:1px solid #58518c;box-shadow:none}.avatar-choice.selected{outline:2px solid var(--cyan);box-shadow:0 0 18px #61eaff55}.upload-note{font-size:11px;color:var(--muted);margin-top:-5px;margin-bottom:10px}
+.family-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0b0a20ed;border-top:1px solid #51458a;backdrop-filter:blur(20px)}.family-nav a{color:#b7b1dc;text-decoration:none;font-size:10px;text-align:center;flex:1;max-width:130px;padding:6px 2px;border-radius:12px}.family-nav a span{display:block;font-size:20px;margin-bottom:2px}.family-nav a:active,.family-nav a:hover{color:var(--cyan);background:#3b347055}
+.weekday-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.weekday-grid label{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #4c477e;border-radius:12px;background:#11132d}
+.weekday-grid input{width:auto;margin:0;accent-color:#8b6cff}
+.task-section-title{font-size:11px;letter-spacing:1.2px;color:var(--cyan);font-weight:900;margin:16px 0 5px}
+.family-nav a{min-width:0}
+@media(max-width:560px){.family-nav{gap:2px;padding-left:4px;padding-right:4px}.family-nav a{font-size:8px;padding:6px 0}.family-nav a span{font-size:18px}}
+
+.timer-panel{display:none;margin:14px 0;padding:18px;border:1px solid #61eaff88;border-radius:20px;background:linear-gradient(120deg,#142b4a,#241747);box-shadow:0 0 28px #61eaff22;text-align:center}.timer-panel.active{display:block}.timer-label{font-size:11px;letter-spacing:1.5px;color:var(--cyan);font-weight:800}.timer-value{font-size:clamp(38px,10vw,58px);font-weight:900;letter-spacing:2px;line-height:1.2;margin:8px 0;color:#fff;font-variant-numeric:tabular-nums}.timer-owner{font-size:13px;color:#c9c5e8}.timer-panel.finished{border-color:var(--gold);background:linear-gradient(120deg,#49351b,#302044)}.timer-panel.finished .timer-label{color:var(--gold)}
+@media(max-width:560px){.wrap{padding:12px 10px 105px}.card{padding:16px;border-radius:21px}.formgrid{grid-template-columns:1fr}.top{margin-bottom:12px}.hero:after{font-size:105px;right:2%}.family-nav a{font-size:9px}.stat{padding:15px}}
+
+/* PS5 BANK 8.0 — Ultimate Family System */
+.v6-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v6-kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900}
+.v6-title{font-size:clamp(22px,4vw,30px);margin:5px 0 2px}
+.v6-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.v6-metric{padding:15px;border:1px solid #49417f;border-radius:18px;background:linear-gradient(145deg,#24204c,#11152e);min-width:0}
+.v6-metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:.5px}
+.v6-metric strong{display:block;font-size:clamp(20px,4vw,28px);margin:8px 0 3px;overflow-wrap:anywhere}
+.v6-metric em{font-size:10px;color:var(--cyan);font-style:normal}
+.v6-chart{display:flex;align-items:end;gap:10px;height:150px;padding:14px 4px 24px;border-bottom:1px solid #464078}
+.v6-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px;min-width:0}
+.v6-bar{width:min(42px,75%);min-height:4px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--cyan),var(--violet));box-shadow:0 0 16px #7c65ff55}
+.v6-bar-label{font-size:9px;color:var(--muted);text-align:center;white-space:nowrap}
+.v6-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:10px}
+.v6-progress{height:9px;border-radius:99px;background:#292747;overflow:hidden;margin:8px 0}
+.v6-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
+.v6-notice{border:1px solid #49417f;background:#171632;border-radius:15px;padding:12px;margin:9px 0}
+.v6-notice small{color:var(--muted)}
+.v6-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.v6-evidence img{width:100%;height:150px;object-fit:cover;border-radius:13px;border:1px solid #5c5394}
+.v6-evidence figcaption{font-size:10px;color:var(--muted);margin-top:4px}
+.v6-nav-badge{display:inline-block;min-width:17px;padding:2px 5px;border-radius:99px;background:#7e5cff;color:#fff;font-size:9px}
+.v6-empty{padding:16px;border:1px dashed #514982;border-radius:14px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v6-evidence img{height:115px}}
+
+
+
+/* FUTURE FAMILY SYSTEM 7.0 — visual layer only; business logic retained */
+:root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:#1d4057;--muted:#91aabd;--text:#eaf8ff;--cyan:#36e6ff;--blue:#328cff;--violet:#8b78ff;--pink:#e75dce;--gold:#ffc96b;--red:#ff6d83;--green:#55f0b5}
+html{scroll-padding-top:100px}body{background:radial-gradient(ellipse at 8% 0%,#06344a88 0,transparent 34%),radial-gradient(ellipse at 92% 12%,#172b6480 0,transparent 34%),radial-gradient(ellipse at 50% 100%,#073b3580 0,transparent 38%),#050b14;color:var(--text)}
+.wrap{max-width:1160px;padding:16px 16px 112px}.top{background:#050b14eF;border-bottom:1px solid #1c5268;padding:12px 4px;box-shadow:0 10px 30px #0005}.brand{gap:13px}.logo{border-radius:15px;background:linear-gradient(145deg,#40f0ff,#2785ff 65%,#55efc1);color:#04121c;box-shadow:0 0 26px #25dfff66;font-weight:1000}.brand b{letter-spacing:2.8px}.brand small{color:#71cfe2;letter-spacing:2px}.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.install-btn{background:linear-gradient(110deg,#13b9cf,#267dff);color:#03111b;border:1px solid #6ceeff;box-shadow:0 0 22px #16d9ff44}
+.card{background:linear-gradient(145deg,#102538ed,#0a1422f5 72%,#101d31f5);border:1px solid #20506a;border-radius:22px;box-shadow:inset 0 1px #b8f4ff0b,0 14px 38px #0007,0 0 22px #0b9fc018}.hero{background:linear-gradient(115deg,#0c4054,#12365b 54%,#182a51);border-color:#2d9db5;box-shadow:0 0 34px #0bbbd52b,0 18px 42px #0008}.hero:after{color:#65f2ff;opacity:.11}.eyebrow,.v6-kicker{color:var(--cyan)}.stat,.member,.v6-metric{background:linear-gradient(145deg,#102b3d,#0a1727 78%);border:1px solid #24516a;box-shadow:inset 0 1px #d7faff0c,0 9px 25px #0005}.stat strong,.member strong,.v6-metric strong{color:#f0fcff}.stat em,.v6-metric em{color:#57e9f5}
+button{background:linear-gradient(110deg,#147fbd,#416dff 68%,#7863ed);border:1px solid #55d9ff88;box-shadow:0 5px 18px #167ac044;color:#fff}button.secondary{background:linear-gradient(110deg,#142c40,#17233b);border:1px solid #315c72;color:#dff8ff}button.danger{background:linear-gradient(110deg,#87334d,#592849);border-color:#b94e75}input,select,textarea{background:#071321;border:1px solid #28516a;color:#eafaff}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36e6ff20}.pill{background:#0c2d40;border-color:#28647b;color:#b8f5ff}.login{background:linear-gradient(145deg,#102f45,#0a1527);border-color:#2a91a9;box-shadow:0 0 42px #12c7e52a,0 20px 60px #0009}.family-nav{background:#050d18f2;border-top:1px solid #1e536c;box-shadow:0 -10px 28px #0007}.family-nav a{color:#9ab9ca}.family-nav a:active,.family-nav a:hover{color:var(--cyan);background:#0c496055}.timer-panel{background:linear-gradient(120deg,#0b3449,#142c50);border-color:#31d9ee;box-shadow:0 0 30px #13cde533}.timer-panel.finished{background:linear-gradient(120deg,#49351b,#302044)}.v6-bar{background:linear-gradient(180deg,#48f0ff,#357fff 65%,#8c6bff);box-shadow:0 0 16px #2adfff55}.v6-progress{background:#173247}.v6-progress span{background:linear-gradient(90deg,#36e6ff,#328cff,#55f0b5)}.v6-notice{background:#0c2234;border-color:#24536b}.v6-empty{border-color:#28556a}.footer{color:#6f91a4}
+#message{background:#0d2a3c;border-color:#287d98;box-shadow:0 8px 24px #0008}.avatar{border-color:var(--cyan);background:#0c2538}.avatar-sm{border-color:#3986a2}.media-thumb,.v6-evidence img{border-color:#28647b}
+@media(max-width:700px){.wrap{padding:10px 10px 110px}.top{gap:8px}.brand b{font-size:16px}.brand small{font-size:9px}.head-actions{gap:4px}.head-actions button{padding:10px 11px;font-size:12px}.card{padding:16px;border-radius:19px}.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family-nav{gap:2px;padding-left:4px;padding-right:4px}.family-nav a{font-size:9px}.family-nav a span{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.card,.stat,.v6-metric{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}.card:hover{border-color:#347f9d}.stat:hover,.v6-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0006,0 0 20px #20c9e51a}}
+
+
+/* FINAL VISUAL UPGRADE — CYBER PLAYSTATION */
+:root{--bg:#050b14;--panel:#0b1a2b;--line:#174b69;--muted:#9ab6c8;--text:#effaff;--cyan:#37eaff;--blue:#167dff;--violet:#765bff;--pink:#d45bff;--gold:#ffd477;--red:#ff718e;--green:#55f0b5}
+body{background:radial-gradient(ellipse at 8% 0%,#063b62 0,transparent 34%),radial-gradient(ellipse at 92% 5%,#172a66 0,transparent 31%),radial-gradient(ellipse at 50% 100%,#071d36 0,transparent 45%),#050b14}
+.card,.stat{background:linear-gradient(145deg,#10283dF2,#0a1728F7 66%,#111b38F5);border-color:#1b5875;box-shadow:0 0 24px #0b9dd51c,0 16px 42px #0008}
+.hero{background:linear-gradient(115deg,#073b59,#12366b 55%,#25245d);border-color:#28cde9;box-shadow:0 0 34px #14c9ed28,0 18px 44px #0008}
+.v6-metric{background:linear-gradient(145deg,#102b41,#0a1728);border-color:#22546d}
+button{background:linear-gradient(110deg,#078fbd,#176fff 68%,#725bff);border-color:#45dfff;box-shadow:0 6px 22px #087ec455}
+button.secondary{background:linear-gradient(110deg,#102d43,#172b48);border-color:#2b637e}
+.pill{background:#092b40;border-color:#1b6680;color:#baf5ff}
+.family-nav{background:#040c16f5;border-top:1px solid #1c607b;box-shadow:0 -10px 28px #0009}
+.family-nav a:hover,.family-nav a:focus{color:#47eaff;background:#0c496055}
+.timer-panel{background:linear-gradient(120deg,#07384b,#102d59);border-color:#2dd9ef;box-shadow:0 0 30px #13cde533}
+.weekday-grid label{background:#0b2134;border-color:#23536e}
+#dashboardV6 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.wrap{max-width:1320px;padding-left:24px;padding-right:24px}#dashboardV6 .v6-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ps5,#weeklyCalendarCard{display:inline-block;vertical-align:top;width:calc(50% - 10px)}#ps5{margin-right:12px}#weeklyCalendarCard{margin-left:0}#tasksCard,#approvalCard,#familyCard{width:100%}}
+@media(max-width:560px){#dashboardV6 .grid{grid-template-columns:1fr}}
+
+
+/* FUTURE UI refinement — mantém a identidade PS5 BANK e os seis módulos existentes. */
+:root{--bg:#050b16;--panel:#0b1727;--line:#1c5269;--muted:#91adbf;--text:#effaff;--cyan:#35eaff;--blue:#328cff;--violet:#8265ff;--pink:#d45cff;--gold:#ffd477;--red:#ff718e;--green:#55efc0}
+body{background:radial-gradient(ellipse at 8% 0%,#07344b 0,transparent 34%),radial-gradient(ellipse at 96% 12%,#21164b 0,transparent 32%),radial-gradient(ellipse at 50% 100%,#0a2340 0,transparent 48%),#050b16;letter-spacing:.01em}
+.top{background:#050d18eF;border-bottom:1px solid #17465b;box-shadow:0 8px 30px #0005}
+.logo{background:linear-gradient(135deg,#48f5ff,#348dff 55%,#8d68ff);box-shadow:0 0 28px #35eaff66, inset 0 1px #fff8}
+.card{background:linear-gradient(145deg,#10283bed,#091525f7 68%,#101a31f5);border:1px solid #20516b;box-shadow:inset 0 1px #d5faff0c,0 16px 42px #0008,0 0 24px #13c9ed12}
+.hero{background:linear-gradient(115deg,#073d54,#10365d 53%,#24204f);border-color:#29cbe8;box-shadow:0 0 36px #14c9ed2c,0 18px 44px #0009}
+.hero:after{content:'✧';color:#63f2ff;text-shadow:0 0 30px #35eaff;opacity:.16}
+.stat,.member,.v6-metric{background:linear-gradient(145deg,#102c40,#091726 80%);border-color:#24536b;box-shadow:inset 0 1px #d7faff0d,0 10px 28px #0006}
+.stat strong,.member strong,.v6-metric strong{ text-shadow:0 0 18px #35eaff18 }
+button{background:linear-gradient(110deg,#087fae,#246bdb 58%,#7254db);border:1px solid #47eaff99;box-shadow:0 6px 22px #087fae38;color:#fff}
+button.secondary{background:linear-gradient(110deg,#102a3d,#17233c);border:1px solid #315e75;color:#e5faff}
+input,select,textarea{background:#061321;border-color:#28546b;color:#effaff}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35eaff22,0 0 18px #35eaff18}
+.pill{background:#0b3044;border-color:#28677e;color:#baf7ff}
+.family-nav{background:#040c16f5;border-top:1px solid #1c607b;box-shadow:0 -10px 30px #000a}
+.family-nav a{color:#a4c5d5}
+.family-nav a:hover,.family-nav a:focus{color:#47eaff;background:#0c496055;text-shadow:0 0 12px #35eaff}
+.timer-panel{background:linear-gradient(125deg,#082f43,#12294d);border-color:#35eaff;box-shadow:0 0 32px #13cde544,inset 0 0 30px #0c8caa18}
+#message{background:#0b2638;border-color:#28647b}
+@media(prefers-reduced-motion:no-preference){button,.card,.stat,.member{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.985)}.card:focus-within{border-color:#35eaff88}}
+
+
+/* PS5 BANK 8.1 — TELA 1 INÍCIO | composição premium verde neon */
+:root{--bg:#050a08;--panel:#0b1510;--line:#23432d;--muted:#9bb2a0;--text:#f1f8f1;--cyan:#9cff35;--green:#9cff35}
+body{background:radial-gradient(ellipse at 8% 0%,#19351a 0,transparent 34%),radial-gradient(ellipse at 95% 15%,#102b24 0,transparent 32%),#050a08;color:var(--text)}
+.top{background:#050b08ed;border-bottom:1px solid #29452b}.logo{background:linear-gradient(135deg,#d5ff9c,#7fe52b 60%,#398c20);color:#071006;box-shadow:0 0 28px #9cff3540}
+.home-hero{position:relative;overflow:hidden;margin:18px 0 16px;padding:24px 24px 18px;border:1px solid #4d7b32;border-radius:26px;background:radial-gradient(circle at 82% 42%,#3a702522,transparent 31%),linear-gradient(115deg,#142719,#0b1710 58%,#102018);box-shadow:inset 0 1px #ffffff12,0 18px 44px #0009,0 0 32px #9cff3510;min-height:205px}
+.home-hero:after{content:"";position:absolute;inset:auto -50px -110px auto;width:260px;height:260px;border:1px solid #9cff3520;border-radius:50%;box-shadow:0 0 0 24px #9cff3508,0 0 0 50px #9cff3505;pointer-events:none}
+.home-hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}.home-kicker,.v6-kicker{font-size:10px;letter-spacing:.18em;font-weight:800;color:#b7e98a}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9cff35;box-shadow:0 0 12px #9cff35;margin-right:7px}.home-hero h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:16px 0 7px;letter-spacing:-.04em}.home-hero p{margin:0;color:#b8cbb8;font-size:14px}.home-emblem{position:relative;flex:0 0 142px;width:142px;height:142px;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #9cff3566;border-radius:50%;inset:5px;box-shadow:0 0 20px #9cff3512}.orbit-a{transform:rotate(-28deg) scaleX(.72)}.orbit-b{inset:16px;transform:rotate(48deg) scaleX(.72);border-color:#68dca766}.emblem-core{width:72px;height:72px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#caff8c,#6ecb2a);color:#0a1707;font-weight:1000;font-size:25px;box-shadow:0 0 32px #9cff3555,inset 0 2px #fff9}.orbit-star{position:absolute;right:10px;top:18px;color:#d5ff9c;text-shadow:0 0 14px #9cff35}.home-hero-bottom{position:relative;z-index:1;margin-top:22px;padding-top:13px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:9px;letter-spacing:.14em;font-weight:800;color:#8fa88e}.home-secure{color:#b8e994}
+.home-overview{margin:0 0 18px;padding:20px;border:1px solid #28452d;border-radius:25px;background:linear-gradient(145deg,#101c13f5,#09110cf8 72%,#101a12f5);box-shadow:inset 0 1px #ffffff0b,0 16px 42px #0008}.home-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.home-section-head h2{font-size:22px;letter-spacing:-.03em;margin:5px 0}.home-section-head p{margin:0}.home-live-pill{white-space:nowrap;border:1px solid #436b31;border-radius:30px;padding:7px 10px;font-size:9px;letter-spacing:.08em;color:#c7f3a3;background:#172719}.home-live-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9cff35;margin-right:5px;box-shadow:0 0 8px #9cff35}
+.home-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.home-metric{position:relative;min-width:0;padding:15px;border:1px solid #29442e;border-radius:18px;background:linear-gradient(145deg,#17251a,#0b140e);box-shadow:inset 0 1px #ffffff0a}.home-metric-primary{border-color:#648f3b;background:linear-gradient(145deg,#20351b,#0e1a10)}.metric-icon{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#9cff3519;color:#baff7a;font-weight:900;margin-bottom:13px}.home-metric small{display:block;color:#9db29b;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.4;min-height:25px}.home-metric strong{display:block;margin:7px 0 3px;color:#f5fff0;font-size:clamp(21px,3vw,29px);letter-spacing:-.04em;overflow-wrap:anywhere}.home-metric em{display:block;font-size:10px;color:#91a58f;font-style:normal}.metric-track{height:3px;background:#344b31;border-radius:5px;margin-top:13px;overflow:hidden}.metric-track span{display:block;height:100%;background:#9cff35;box-shadow:0 0 10px #9cff35}
+.home-analytics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.home-panel{min-width:0;padding:17px;border:1px solid #29442e;border-radius:19px;background:linear-gradient(145deg,#142117,#0a130d)}.home-panel-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}.home-panel-title small{font-size:9px;letter-spacing:.13em;color:#a6ce83;font-weight:800}.home-panel-title h3{font-size:16px;margin:5px 0 0}.panel-mark{font-size:11px;color:#77936f;border:1px solid #355333;border-radius:8px;padding:5px 7px}.home-chart-panel .v6-chart{min-height:110px}.home-overview .v6-legend{display:flex;flex-wrap:wrap;gap:7px 12px;font-size:9px;color:#9eb29c}.home-overview .v6-legend span:first-child{color:#b7f477}.home-overview .v6-empty{color:#91a58f;border-color:#2a432d}.home-overview .v6-bar{background:linear-gradient(180deg,#caff8c,#6fc52a 70%,#367b20);box-shadow:0 0 14px #9cff3530}.home-overview .v6-progress{background:#203321}.home-overview .v6-progress span{background:linear-gradient(90deg,#6dc72c,#baff78)}.home-footnote{display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:12px 13px;border:1px solid #304b2c;border-radius:13px;background:#142116;color:#a8bba4;font-size:10px;line-height:1.5}.home-footnote span{color:#baff78;font-size:16px}
+.card,.stat,.member,.v6-metric{background:linear-gradient(145deg,#132017,#0a120d 78%);border-color:#29442e}.pill{background:#172719;border-color:#466b32;color:#c7f3a3}button{background:linear-gradient(110deg,#75c92c,#a5ef48);border-color:#c2ff83;color:#0b1607;box-shadow:0 6px 20px #72bd2933}button.secondary{background:linear-gradient(110deg,#142318,#1b2b1d);border-color:#3b5b36;color:#eaf5e7}input,select,textarea{background:#07100a;border-color:#304d32;color:#f1f8ef}input:focus,select:focus,textarea:focus{border-color:#9cff35;box-shadow:0 0 0 3px #9cff351e}.family-nav{background:#050b08f5;border-top:1px solid #29472d}.family-nav a:hover,.family-nav a:focus{color:#baff78;background:#9cff3510}.footer{color:#789074}
+@media(max-width:700px){.home-hero{padding:19px 18px 15px;min-height:178px;border-radius:22px}.home-emblem{flex-basis:105px;width:105px;height:105px}.emblem-core{width:58px;height:58px;border-radius:18px;font-size:21px}.home-overview{padding:16px;border-radius:21px}.home-section-head{flex-direction:column}.home-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-metric{padding:13px}.home-analytics{grid-template-columns:1fr}.home-metric strong{font-size:24px}.home-hero h1{font-size:30px}}
+@media(max-width:380px){.home-emblem{flex-basis:84px;width:84px;height:84px}.home-hero{padding:16px}.home-kicker{font-size:8px}.home-metric small{font-size:8px}}
+
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 BANK</b><small>FUTURE FAMILY SYSTEM · 8.1</small></div></div><div class="head-actions"><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button><button id="logout" class="secondary hidden">Sair</button></div></header>
+<div id="message" role="status" aria-live="polite"></div>
+<section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
+<main id="app" class="hidden">
+<section class="home-hero" id="inicio">
+ <div class="home-hero-top"><div><div class="home-kicker"><span class="live-dot"></span> CENTRAL DA FAMÍLIA · 01 / 06</div><h1 id="hello">Olá!</h1><p id="roleText">Sua conta PS5 BANK</p></div><div class="home-emblem" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="emblem-core">P5</div><span class="orbit-star">✦</span></div></div>
+ <div class="home-hero-bottom"><span>UM TIME. MUITAS CONQUISTAS.</span><span class="home-secure">● AMBIENTE FAMILIAR</span></div>
+</section>
+
+<section class="home-overview" id="dashboardV6">
+ <div class="home-section-head"><div><div class="v6-kicker">VISÃO GERAL</div><h2>Seu painel de conquistas</h2><p class="small">Acompanhe a evolução da família em um só lugar.</p></div><span class="home-live-pill"><i></i> DADOS DA CONTA</span></div>
+ <div class="home-metrics">
+  <article class="home-metric home-metric-primary"><div class="metric-icon">✦</div><small>TAREFAS CONCLUÍDAS</small><strong id="v6Done">—</strong><em id="v6DoneSub">Aprovadas</em><div class="metric-track"><span style="width:72%"></span></div></article>
+  <article class="home-metric"><div class="metric-icon">◷</div><small>EM APROVAÇÃO</small><strong id="v6Waiting">—</strong><em>Precisam de análise</em></article>
+  <article class="home-metric"><div class="metric-icon">R$</div><small>RECOMPENSAS APROVADAS</small><strong id="v6Rewards">—</strong><em>Créditos confirmados</em></article>
+  <article class="home-metric"><div class="metric-icon">🎮</div><small>TEMPO PS5 ATIVO</small><strong id="v6Playtime">—</strong><em>Sessões registradas</em></article>
+ </div>
+ <div class="home-analytics">
+  <article class="home-panel home-chart-panel"><div class="home-panel-title"><div><small>ACOMPANHAMENTO</small><h3>Ritmo das tarefas</h3></div><span class="panel-mark">01</span></div><div id="v6StatusChart" class="v6-chart"><div class="v6-empty">Carregando indicadores…</div></div><div class="v6-legend"><span>● Aprovadas</span><span>● Em andamento</span><span>● Em aprovação</span><span>● Rejeitadas</span></div></article>
+  <article class="home-panel"><div class="home-panel-title"><div><small>TIME DA CASA</small><h3>Desempenho por integrante</h3></div><span class="panel-mark">02</span></div><div id="v6MemberStats"><div class="v6-empty">Carregando desempenho…</div></div></article>
+ </div>
+ <div class="home-footnote"><span>✧</span> Os indicadores são informativos. Recompensas só são creditadas após a aprovação oficial da tarefa.</div>
+</section>
+
+<section class="card" id="profilePersonalization"><div class="row"><h2>🧑‍🚀 MEU AVATAR</h2><span class="pill">PERSONALIZE SEU PERFIL</span></div><div class="row" style="justify-content:flex-start"><div id="myAvatarPreview" class="avatar">🎮</div><div style="flex:1;min-width:180px"><b id="avatarOwnerName">Meu perfil</b><p class="small">Escolha um personagem ou envie uma foto sua pelo celular.</p></div></div><div class="avatar-options" id="avatarChoices"><button type="button" class="avatar-choice" data-avatar="preset:controller" aria-label="Controle">🎮</button><button type="button" class="avatar-choice" data-avatar="preset:robot" aria-label="Robô">🤖</button><button type="button" class="avatar-choice" data-avatar="preset:star" aria-label="Estrela">⭐</button><button type="button" class="avatar-choice" data-avatar="preset:rocket" aria-label="Foguete">🚀</button><button type="button" class="avatar-choice" data-avatar="preset:gamepad" aria-label="Gamepad">🕹️</button><button type="button" class="avatar-choice" data-avatar="preset:crown" aria-label="Coroa">👑</button></div><label for="avatarFile">Ou carregar foto da câmera/galeria</label><input id="avatarFile" type="file" accept="image/*"><p class="upload-note">Imagem JPG, PNG ou WEBP, até 5 MB. Visível apenas para a família conectada.</p><button id="saveAvatarBtn">Salvar meu avatar</button></section>
+<section class="grid"><div class="stat"><span>MEU SALDO</span><strong id="balance">R$ 0,00</strong><em>Carteira de recompensas</em></div><div class="stat"><span>TEMPO CONVERTIDO</span><strong id="gameBalance">—</strong><em>R$ 1,00 = 1 minuto</em></div><div class="stat"><span>LIMITE FAMILIAR HOJE</span><strong id="dailyCap">—</strong><em>Compartilhado entre todos</em></div></section>
+<section class="card" id="ps5"><div class="row"><h2>🎮 CENTRAL PS5</h2><span class="pill">TEMPO COMPARTILHADO</span></div><p>Inicie e encerre a sessão pelo aplicativo. O banco controla o tempo autorizado.</p><div class="grid"><div class="stat"><span>MEU SALDO DE JOGO</span><strong id="gameBalance2">—</strong></div><div class="stat"><span>LIMITE DO DIA</span><strong id="dayLimit">—</strong></div></div><div class="actions"><button id="startSession">▶ Iniciar sessão</button><button id="stopSession" class="danger">■ Encerrar sessão</button></div><p class="small" id="sessionInfo">Nenhuma informação de sessão carregada.</p><div id="sessionTimer" class="timer-panel" aria-live="polite"><div class="timer-label" id="timerLabel">SESSÃO PS5 EM ANDAMENTO</div><div class="timer-value" id="timerValue">--:--</div><div class="timer-owner" id="timerOwner"></div></div></section>
+<section class="card" id="weeklyCalendarCard"><div class="row"><h2>📅 CALENDÁRIO SEMANAL</h2><span class="pill" id="weekLabel">SEMANA ATUAL</span></div><p class="small">Tarefas programadas de domingo a sábado. As semanas anteriores permanecem no histórico.</p><div id="weeklyCalendar"><p>Carregando calendário...</p></div><div id="archiveWeekArea" class="hidden"><button id="archiveWeekBtn" class="secondary">Arquivar semana concluída</button></div></section>
+<section class="card" id="tasksCard"><div class="row"><h2>▣ TAREFAS & RECOMPENSAS</h2><span class="pill">CRÉDITOS APÓS APROVAÇÃO</span></div><div id="createTask" class="hidden"><h2 class="cyan">Nova tarefa · Responsáveis</h2><label for="taskCatalogSelect">Escolher tarefa pronta do catálogo</label><select id="taskCatalogSelect"><option value="">＋ Criar tarefa personalizada</option></select><p class="upload-note">Escolha um modelo para preencher título, descrição e recompensa. Todos os campos continuam editáveis.</p><label>Nome da tarefa</label><input id="taskTitle" maxlength="100" placeholder="Ex.: Organizar a sala"><label>Descrição</label><textarea id="taskDesc" rows="2" maxlength="500" placeholder="O que precisa ser feito?"></textarea><div class="formgrid"><div><label>Integrante responsável</label><select id="taskMember"></select></div><div><label>Recompensa (R$)</label><input id="taskReward" type="number" min="0.01" max="30" step="0.01" placeholder="Ex.: 2.00"></div></div><label for="taskImageFile">Imagem da tarefa (opcional)</label><input id="taskImageFile" type="file" accept="image/*"><p class="upload-note">Envie uma foto real da casa ou deixe sem imagem para usar a ilustração padrão.</p><label style="display:flex;align-items:center;gap:9px;margin:5px 0 10px"><input id="repeatWeekly" type="checkbox" style="width:auto;margin:0"> Repetir esta tarefa toda semana</label><div id="weeklyDayArea" class="hidden">
+<label>Selecione um ou mais dias (domingo a sábado)</label>
+<div class="weekday-grid">
+<label><input class="weekly-day" type="checkbox" value="1"> Domingo</label>
+<label><input class="weekly-day" type="checkbox" value="2"> Segunda</label>
+<label><input class="weekly-day" type="checkbox" value="3"> Terça</label>
+<label><input class="weekly-day" type="checkbox" value="4"> Quarta</label>
+<label><input class="weekly-day" type="checkbox" value="5"> Quinta</label>
+<label><input class="weekly-day" type="checkbox" value="6"> Sexta</label>
+<label><input class="weekly-day" type="checkbox" value="7"> Sábado</label>
+</div>
+<p class="small">A mesma programação será repetida em todos os dias selecionados, de domingo a sábado.</p></div><button id="createTaskBtn">＋ Cadastrar tarefa</button></div><div id="taskList"><p>Carregando tarefas...</p></div>
+<details class="v6-notice"><summary>Histórico recente de tarefas aprovadas</summary><div id="taskHistoryList"></div></details>
+</section>
+<section id="approvalCard" class="card hidden"><h2>🛡️ APROVAÇÕES DOS RESPONSÁVEIS</h2><div id="approvalList"></div></section>
+<section id="childEmailCard" class="card hidden"><h2>✉️ GERENCIAR E-MAIL DAS CRIANÇAS</h2><p>Atualize o e-mail de uma criança sem criar outra conta. O histórico e o saldo permanecem vinculados ao mesmo usuário.</p><label for="childEmailMember">Criança</label><select id="childEmailMember"></select><label for="childNewEmail">Novo e-mail</label><input id="childNewEmail" type="email" autocomplete="email" placeholder="novoemail@exemplo.com"><button id="saveChildEmailBtn">Salvar novo e-mail</button><p class="small">Somente responsáveis podem usar esta função. O Supabase verifica se o e-mail já está em uso.</p></section>
+
+<section class="card" id="notificationsV6">
+ <div class="v6-head"><h2>🔔 CENTRAL DE NOTIFICAÇÕES</h2><span class="pill">FAMÍLIA</span></div>
+ <div id="v6Notifications"><div class="v6-empty">As notificações serão exibidas aqui quando o módulo estiver configurado no banco.</div></div>
+ <p class="small">Esta versão prepara a central visual. Alertas persistentes e push exigem aplicar a migração SQL e configurar o serviço de envio.</p>
+</section>
+<section class="card" id="goalsV6">
+ <div class="v6-head"><h2>🏆 METAS & CONQUISTAS</h2><span class="pill">GAMIFICAÇÃO</span></div>
+ <div class="grid">
+  <div class="stat"><span>DESAFIO DA SEMANA</span><strong>Em preparação</strong><em>Metas configuráveis na próxima etapa</em></div>
+  <div class="stat"><span>CONQUISTAS</span><strong>Histórico preservado</strong><em>Nenhuma medalha fictícia será atribuída</em></div>
+ </div>
+</section>
+
+<section class="card" id="familyCard"><div class="row"><h2>👨‍👩‍👧‍👦 CONTAS DA FAMÍLIA</h2><span class="pill">VISÃO GERAL</span></div><div id="familyList" class="grid"></div></section>
+<nav class="family-nav" id="familyNav"><a href="#inicio"><span>⌂</span>Início</a><a href="#tasksCard"><span>✦</span>Tarefas</a><a href="#approvalCard" data-parent-only="true"><span>🛡️</span>Aprovações</a><a href="#weeklyCalendarCard"><span>▦</span>Semana</a><a href="#ps5"><span>🎮</span>PS5</a><a href="#familyCard"><span>♛</span>Família</a></nav>
+</main><div class="footer">PS5 BANK 8.1 · TELA 1 — INÍCIO · FAMÍLIA BARBOSA</div></div>
+<script>
+// PWA install support (requires HTTPS hosting).
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installApp');if(b)b.classList.remove('hidden');});
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installApp');if(b)b.classList.add('hidden');deferredInstallPrompt=null;});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA indisponível:',err)));});
+const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let user=null,profile=null,profiles=[],tasks=[],isParent=false,loadVersion=0,selectedAvatar="preset:controller",activeSession=null,sessionPollHandle=null,countdownHandle=null,lastSessionAlertId=null;
+const $=id=>document.getElementById(id);
+const money=c=>(Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function minsFromCents(c){let sec=Math.floor(Math.max(0,Number(c||0))*60/100),m=Math.floor(sec/60),r=sec%60;return r?`${m} min ${r} s`:`${m} min`;}
+let taskCatalog=[];
+async function loadTaskCatalog(){
+ if(!isParent)return;
+ const select=$('taskCatalogSelect');
+ const {data,error}=await db.from('household_task_catalog').select('id,category,title,description,reward_cents,suggested_frequency,image_path').eq('active',true).order('category').order('title');
+ if(error)throw new Error('Não foi possível carregar o catálogo de tarefas: '+error.message);
+ taskCatalog=data||[];
+ const groups={};taskCatalog.forEach(t=>(groups[t.category]??=[]).push(t));
+ select.innerHTML='<option value="">＋ Criar tarefa personalizada</option>'+Object.entries(groups).map(([category,items])=>`<optgroup label="${esc(category)}">${items.map(t=>`<option value="${esc(t.id)}">${esc(t.title)} · ${money(t.reward_cents)}</option>`).join('')}</optgroup>`).join('');
+}
+function applyCatalogTask(id){
+ const item=taskCatalog.find(t=>t.id===id);if(!item)return;
+ $('taskTitle').value=item.title||'';$('taskDesc').value=item.description||'';$('taskReward').value=(Number(item.reward_cents||0)/100).toFixed(2);
+ // O modelo fornece uma sugestão; a imagem da tarefa pode ser substituída no cadastro.
+ if(item.image_path){msg('Modelo carregado. A imagem de referência já está vinculada ao catálogo; você pode substituí-la ao cadastrar.');}
+}
+function msg(t,bad=false){let e=$('message');e.textContent=t;e.style.display='block';e.style.borderColor=bad?'#a34b5a':'#486184';window.scrollTo({top:0,behavior:'smooth'});}
+function busy(b,v,label){b.disabled=v;if(label)b.textContent=v?'Aguarde…':label;}
+function weekStartLocal(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return d.toISOString().slice(0,10);}
+function dateLabel(value){return new Date(value+'T12:00:00').toLocaleDateString('pt-BR');}
+const presetEmoji={'preset:controller':'🎮','preset:robot':'🤖','preset:star':'⭐','preset:rocket':'🚀','preset:gamepad':'🕹️','preset:crown':'👑'};
+async function signedMedia(path){if(!path||path.startsWith('preset:'))return null;const {data,error}=await db.storage.from('ps5-bank-media').createSignedUrl(path,3600);if(error)throw error;return data?.signedUrl||null;}
+async function uploadMedia(file,folder){if(!file)return null;if(!file.type.startsWith('image/'))throw new Error('Escolha um arquivo de imagem.');if(file.size>5*1024*1024)throw new Error('A imagem deve ter no máximo 5 MB.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path=`${folder}/${user.id}/${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('ps5-bank-media').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;return path;}
+async function renderAvatar(path,element){if(!element)return;if(!path||path.startsWith('preset:')){element.textContent=presetEmoji[path]||'🎮';element.style.backgroundImage='';return;}try{const url=await signedMedia(path);element.innerHTML=`<img src="${esc(url)}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;}catch(e){element.textContent='🎮';}}
+async function renderTaskImage(path){if(!path)return '';try{const url=await signedMedia(path);return url?`<img class="media-thumb" src="${esc(url)}" alt="Imagem da tarefa">`:'';}catch(e){return '';}}
+async function loadWeeklyCalendar(){
+ const start=weekStartLocal();
+ const end=new Date(start+'T12:00:00');end.setDate(end.getDate()+6);const endStr=end.toISOString().slice(0,10);
+ $('weekLabel').textContent=dateLabel(start)+' a '+dateLabel(endStr);
+ const {data:week,error:weekError}=await db.from('task_weeks').select('id,status,week_start,week_end').eq('week_start',start).maybeSingle();
+ if(weekError)throw weekError;
+ if(!week){$('weeklyCalendar').innerHTML='<p>Nenhuma semana foi gerada ainda. Entre com uma conta de responsável para iniciar a programação.</p>';return;}
+ const {data:rows,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,status,scheduled_for').eq('week_id',week.id).order('scheduled_for').order('created_at');
+ if(error)throw error;
+ const days=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+ $('weeklyCalendar').innerHTML=days.map((day,i)=>{const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+i);const key=date.toISOString().slice(0,10);const items=(rows||[]).filter(t=>t.scheduled_for===key);return `<div class="item"><div class="row"><b>${day}</b><span class="pill">${dateLabel(key)}</span></div>${items.length?items.map(t=>{const who=profiles.find(p=>p.id===t.assigned_to)?.display_name||'Disponível para todos';const st={pending:'Pendente',available:'Disponível',submitted:'Aguardando aprovação',approved:'Aprovada',rejected:'Rejeitada'}[t.status]||t.status;return `<p>• ${esc(t.title)} — ${esc(who)} · ${money(t.reward_cents)} · ${st}</p>`;}).join(''):'<p class="small">Nenhuma tarefa programada.</p>'}</div>`;}).join('');
+ $('archiveWeekArea').classList.toggle('hidden',!isParent||week.status==='archived');
+ $('archiveWeekBtn').disabled=week.status==='archived';
+ $('archiveWeekBtn').textContent=week.status==='archived'?'Semana arquivada':'Arquivar semana concluída';
+}
+function formatCountdown(seconds){const s=Math.max(0,Math.ceil(seconds));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;return h?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;}
+function paintSessionTimer(){const panel=$('sessionTimer');if(!panel)return;if(!activeSession){panel.classList.remove('active','finished');return;}panel.classList.add('active');const endAt=new Date(activeSession.started_at).getTime()+Number(activeSession.max_seconds)*1000;const remaining=Math.max(0,(endAt-Date.now())/1000);$('timerValue').textContent=formatCountdown(remaining);const owner=profiles.find(p=>p.id===activeSession.profile_id)?.display_name||'Integrante';$('timerOwner').textContent=`Sessão de ${owner}`;if(remaining<=0){panel.classList.add('finished');$('timerLabel').textContent='TEMPO ESGOTADO · AGUARDANDO CONFIRMAÇÃO DO BANCO';}else{panel.classList.remove('finished');$('timerLabel').textContent='TEMPO RESTANTE DA SESSÃO';}}
+async function refreshActiveSession(){if(!user)return;const previous=activeSession;const {data,error}=await db.from('ps5_sessions').select('profile_id,started_at,max_seconds,status').eq('status','active').order('started_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;activeSession=data||null;if(activeSession){lastSessionAlertId=`${activeSession.profile_id}:${activeSession.started_at}`;paintSessionTimer();}else{if(previous){$('sessionInfo').textContent='Sessão encerrada automaticamente pelo banco. Tempo contabilizado.';if(lastSessionAlertId){msg('O tempo da sessão terminou. O Supabase confirmou o encerramento e contabilizou o tempo.');if('vibrate' in navigator)navigator.vibrate([250,120,250]);lastSessionAlertId=null;}}paintSessionTimer();}}
+function startSessionDisplay(){if(countdownHandle)clearInterval(countdownHandle);if(sessionPollHandle)clearInterval(sessionPollHandle);countdownHandle=setInterval(paintSessionTimer,1000);sessionPollHandle=setInterval(()=>refreshActiveSession().catch(e=>console.error('Falha ao atualizar sessão PS5:',e)),15000);}
+function stopSessionDisplay(){if(countdownHandle)clearInterval(countdownHandle);if(sessionPollHandle)clearInterval(sessionPollHandle);countdownHandle=null;sessionPollHandle=null;activeSession=null;paintSessionTimer();}
+
+async function uploadTaskEvidence(file,taskId){
+ // A foto é opcional: ausência de arquivo não deve bloquear a conclusão.
+ if(!file)return {uploaded:false,path:null};
+ if(!file.type||!file.type.startsWith('image/'))throw new Error('Escolha um arquivo de imagem válido.');
+ if(file.size>5*1024*1024)throw new Error('A foto deve ter no máximo 5 MB.');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+ const path=`evidence/${user.id}/${taskId}/${crypto.randomUUID()}.${ext}`;
+ const {error:uploadError}=await db.storage.from('ps5-bank-media').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(uploadError)throw uploadError;
+ const {error:rowError}=await db.from('task_evidence').insert({id:crypto.randomUUID(),task_id:taskId,submitted_by:user.id,storage_path:path});
+ if(rowError)throw rowError;
+ return {uploaded:true,path};
+}
+async function loadV6Dashboard(){
+ if(!user)return;
+ const mineTasks=tasks.filter(t=>isParent||t.assigned_to===user.id||t.status==='available');
+ const approved=mineTasks.filter(t=>t.status==='approved');
+ const waiting=mineTasks.filter(t=>t.status==='submitted');
+ const rejected=mineTasks.filter(t=>t.status==='rejected');
+ const pending=mineTasks.filter(t=>t.status==='pending'||t.status==='available');
+ $('v6Done').textContent=String(approved.length);
+ $('v6Waiting').textContent=String(waiting.length);
+ $('v6Rewards').textContent=money(approved.reduce((s,t)=>s+Number(t.reward_cents||0),0));
+ const {data:sessions,error:sErr}=await db.from('ps5_sessions').select('seconds_used,status').limit(500);
+ let used=0;
+ if(!sErr&&Array.isArray(sessions))used=sessions.reduce((s,x)=>s+Number(x.seconds_used||0),0);
+ $('v6Playtime').textContent=sErr?'—':`${Math.floor(used/60)} min`;
+ const chart=[{label:'Aprov.',n:approved.length},{label:'Andam.',n:pending.length},{label:'Aprov.',n:waiting.length},{label:'Rejeit.',n:rejected.length}];
+ const max=Math.max(1,...chart.map(x=>x.n));
+ $('v6StatusChart').innerHTML=chart.map((x,i)=>`<div class="v6-bar-wrap"><b class="small">${x.n}</b><div class="v6-bar" style="height:${Math.max(4,x.n/max*100)}%"></div><span class="v6-bar-label">${x.label}</span></div>`).join('');
+ const people=profiles.map(p=>({name:p.display_name,done:tasks.filter(t=>t.assigned_to===p.id&&t.status==='approved').length,all:tasks.filter(t=>t.assigned_to===p.id).length})).filter(p=>isParent||p.name===profile.display_name);
+ $('v6MemberStats').innerHTML=people.length?people.map(p=>`<div style="margin:10px 0"><div class="row"><b>${esc(p.name)}</b><span class="small">${p.done}/${p.all} aprovadas</span></div><div class="v6-progress"><span style="width:${p.all?Math.round(p.done/p.all*100):0}%"></span></div></div>`).join(''):'<div class="v6-empty">Sem tarefas atribuídas neste período.</div>';
+}
+async function loadV6Notifications(){
+ const host=$('v6Notifications');if(!host||!user)return;
+ const {data,error}=await db.from('family_notifications').select('id,title,body,created_at,read_at').order('created_at',{ascending:false}).limit(20);
+ if(error){host.innerHTML='<div class="v6-empty">Central preparada. Aplique a migração SQL 6.0 para ativar as notificações persistentes.</div>';return;}
+ host.innerHTML=data?.length?data.map(n=>`<div class="v6-notice"><b>${esc(n.title)}</b><p>${esc(n.body||'')}</p><small>${dateLabel(String(n.created_at).slice(0,10))} · ${n.read_at?'Lida':'Nova'}</small></div>`).join(''):'<div class="v6-empty">Nenhuma notificação no momento.</div>';
+}
+
+async function load(){
+ const version=++loadVersion;
+ try{
+  const {data:au,error:ae}=await db.auth.getUser();if(ae)throw ae;if(version!==loadVersion)return;user=au.user;
+  if(!user){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');return;}
+  const currentUserId=user.id;
+  const {data:p,error:pe}=await db.from('profiles').select('id,display_name,role,avatar_path').order('display_name');if(pe)throw pe;if(version!==loadVersion)return;profiles=p||[];
+  profile=profiles.find(x=>x.id===currentUserId);if(!profile)throw new Error('Perfil não encontrado em public.profiles para esta conta.');
+  isParent=profile.role==='parent';const approvalNav=document.querySelector('[data-parent-only="true"]');if(approvalNav)approvalNav.classList.toggle('hidden',!isParent);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
+  if(isParent){const start=weekStartLocal();const {data:existingWeek,error:existingWeekError}=await db.from('task_weeks').select('status').eq('week_start',start).maybeSingle();if(existingWeekError)throw existingWeekError;if(version!==loadVersion)return;if(!existingWeek||existingWeek.status!=='archived'){const {error:weekGenError}=await db.rpc('generate_weekly_tasks_v71');if(weekGenError)throw weekGenError;if(version!==loadVersion)return;}}
+  $('childEmailCard').classList.toggle('hidden',!isParent);
+  if(isParent){const children=profiles.filter(x=>x.role==='child');$('childEmailMember').innerHTML=children.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');}
+  $('hello').textContent='Olá, '+profile.display_name+'!';$('roleText').textContent=isParent?'Acesso de responsável':'Acesso de integrante';$('avatarOwnerName').textContent=profile.display_name;$('myAvatarPreview').innerHTML='';await renderAvatar(profile.avatar_path,$('myAvatarPreview'));if(version!==loadVersion)return;selectedAvatar=profile.avatar_path||'preset:controller';document.querySelectorAll('[data-avatar]').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===selectedAvatar));
+  $('createTask').classList.toggle('hidden',!isParent);$('approvalCard').classList.toggle('hidden',!isParent);
+  $('taskMember').innerHTML='<option value="">Disponível para todos</option>'+profiles.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join('');
+  if(isParent)await loadTaskCatalog();
+  const [br,sr]=await Promise.all([db.from('family_account_balances').select('id,display_name,role,balance_cents'),db.from('family_settings').select('*').eq('id',true).single()]);
+  if(br.error)throw br.error;if(sr.error)throw sr.error;if(version!==loadVersion)return;const balances=br.data||[],mine=balances.find(x=>x.id===user.id),cents=Number(mine?.balance_cents||0),game=minsFromCents(cents);
+  $('balance').textContent=money(cents);$('gameBalance').textContent=game;$('gameBalance2').textContent=game;
+  const cap=[0,6].includes(new Date().getDay())?sr.data.weekend_ps5_minutes:sr.data.weekday_ps5_minutes;
+  $('dailyCap').textContent=cap+' min';$('dayLimit').textContent=cap+' min';
+  await refreshActiveSession();startSessionDisplay();
+  $('familyList').innerHTML=await Promise.all(balances.map(async x=>{const memberProfile=profiles.find(p=>p.id===x.id);let avatar='🎮';if(memberProfile?.avatar_path?.startsWith('preset:'))avatar=presetEmoji[memberProfile.avatar_path]||'🎮';else if(memberProfile?.avatar_path){try{const u=await signedMedia(memberProfile.avatar_path);avatar=`<img class="avatar-sm" src="${esc(u)}" alt="">`;}catch(e){avatar='🎮';}}return `<div class="member"><small>${avatar}${esc(x.display_name)} · ${x.role==='parent'?'Responsável':'Integrante'}</small><strong>${money(x.balance_cents)}</strong><small>${minsFromCents(x.balance_cents)} em tempo de jogo</small></div>`;})).then(a=>a.join(''));
+  if(version!==loadVersion)return;
+  await loadTasks();if(version!==loadVersion)return;
+  await loadWeeklyCalendar();if(version!==loadVersion)return;
+  await loadV6Dashboard();await loadV6Notifications();
+ }catch(e){if(version===loadVersion)throw e;}
+}
+async function loadTasks(){
+ const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path').order('created_at',{ascending:false}).limit(150);
+ if(error)throw error;tasks=data||[];
+ const visible=tasks.filter(t=>(isParent||t.assigned_to===user.id||t.status==='available') && !['submitted','approved'].includes(t.status));
+ const sections=[
+  {key:'pending',title:'EM ANDAMENTO',rows:visible.filter(t=>t.status==='pending')},
+  {key:'rejected',title:'PRECISAM SER REFEITAS',rows:visible.filter(t=>t.status==='rejected')},
+  {key:'available',title:'DISPONÍVEIS',rows:visible.filter(t=>t.status==='available')}
+ ];
+ $('taskList').innerHTML=visible.length?(await Promise.all(sections.map(async section=>{
+  if(!section.rows.length)return '';
+  const cards=await Promise.all(section.rows.map(async t=>{
+   const who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Disponível para todos';
+   const status={available:'Disponível',pending:'Em andamento',rejected:'Rejeitada'}[t.status]||t.status;
+   const submit=['pending','rejected'].includes(t.status)&&t.assigned_to===user.id;
+   const claim=!isParent&&t.status==='available'&&!t.assigned_to;
+   const minutes=(Number(t.reward_cents||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
+   const imageHtml=await renderTaskImage(t.image_path);
+   const retryNote=t.status==='rejected'?'<p class="small" style="color:var(--gold)">A tarefa continua com você. Corrija o que foi solicitado e envie novamente; não será criada outra tarefa.</p>':'';
+   return `<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">${status}</span></div>${imageHtml}<p>${esc(t.description||'')}</p><p class="small">${isParent?'Para: '+esc(who)+' · ':''}${money(t.reward_cents)} · ${minutes} min de PS5</p>${t.status==='rejected'&&t.rejection_reason?`<p class="small" style="color:var(--red)">Motivo da rejeição: ${esc(t.rejection_reason)}</p>`:''}${retryNote}${claim?`<button class="secondary" onclick="claimTask('${t.id}')">Escolher esta tarefa</button>`:''}${submit?`<label for="evidence-${t.id}">Foto de comprovação (opcional)</label><input id="evidence-${t.id}" type="file" accept="image/*" capture="environment"><p class="upload-note">Você pode tirar uma foto, escolher uma imagem da galeria ou enviar sem foto.</p><button class="secondary" onclick="submitTask('${t.id}')">${t.status==='rejected'?'↻ Refazer tarefa e enviar':'✓ Concluir tarefa e enviar para aprovação'}</button>`:''}</div>`;
+  }));
+  return `<div class="task-section-title">${section.title} (${section.rows.length})</div>${cards.join('')}`;
+ }))).join(''):'<p>Nenhuma tarefa ativa encontrada para esta conta.</p>';
+ const history=tasks.filter(t=>['approved'].includes(t.status));
+ let historyHtml=history.length?history.slice(0,30).map(t=>`<div class="item"><div class="row"><b>${esc(t.title)}</b><span class="pill">Aprovada</span></div><p class="small">${money(t.reward_cents)} · ${dateLabel(String(t.created_at).slice(0,10))}</p></div>`).join(''):'<p class="small">Nenhuma tarefa aprovada neste recorte.</p>';
+ const historyNode=$('taskHistoryList');if(historyNode)historyNode.innerHTML=historyHtml;
+ if(isParent){
+  const pending=tasks.filter(t=>t.status==='submitted');
+  $('approvalList').innerHTML=pending.length?await Promise.all(pending.map(async t=>{
+   let who=profiles.find(x=>x.id===t.assigned_to)?.display_name||'Integrante';
+   let reference=t.image_path?await signedMedia(t.image_path):null,proofRows=[];
+   const {data:evidence}=await db.from('task_evidence').select('storage_path,created_at').eq('task_id',t.id).order('created_at',{ascending:false}).limit(5);
+   for(const ev of (evidence||[])){try{proofRows.push(await signedMedia(ev.storage_path));}catch(e){}}
+   return `<div class="item"><b>${esc(t.title)}</b><p>${esc(who)} · ${money(t.reward_cents)}</p><div class="v6-evidence">${reference?`<figure><img src="${esc(reference)}" alt="Referência da tarefa"><figcaption>PADRÃO / REFERÊNCIA</figcaption></figure>`:'<div class="v6-empty">Sem imagem de referência</div>'}${proofRows.length?proofRows.map(u=>`<figure><img src="${esc(u)}" alt="Foto de comprovação"><figcaption>COMPROVAÇÃO ENVIADA</figcaption></figure>`).join(''):'<div class="v6-empty">Nenhuma foto anexada (permitido)</div>'}</div><button onclick="approveTask('${t.id}')">Aprovar e creditar</button><button class="danger" onclick="rejectTask('${t.id}')">Rejeitar</button></div>`;
+  })).then(a=>a.join('')):'<p>Nenhuma tarefa aguardando aprovação.</p>';
+  const navApproval=document.querySelector('[data-parent-only="true"]');if(navApproval)navApproval.classList.remove('hidden');
+ }else{
+  const navApproval=document.querySelector('[data-parent-only="true"]');if(navApproval)navApproval.classList.add('hidden');
+ }
+}
+window.claimTask=async id=>{try{let {error}=await db.rpc('claim_task',{p_task_id:id});if(error)throw error;msg('Tarefa reservada para você!');await loadTasks();await loadWeeklyCalendar();}catch(e){msg(e.message,true);}};
+window.submitTask=async id=>{
+ try{
+  const currentTask=tasks.find(t=>t.id===id);
+  if(!currentTask)throw new Error('Tarefa não encontrada. Atualize a tela e tente novamente.');
+  // A política de Storage permite upload de evidência quando a tarefa está pending.
+  // Em caso de rejeição, a RPC devolve a MESMA tarefa para pending antes do upload.
+  if(currentTask.status==='rejected'){
+   const {error:retryError}=await db.rpc('resubmit_task_v71',{p_task_id:id});
+   if(retryError)throw retryError;
+  }
+  const file=$(`evidence-${id}`)?.files?.[0]||null;
+  let photoResult={uploaded:false,path:null},photoWarning='';
+  if(file){
+   try{photoResult=await uploadTaskEvidence(file,id);}
+   catch(photoError){photoWarning=photoError?.message||'Não foi possível enviar a foto.';}
+  }
+  const {error}=await db.rpc('submit_task',{p_task_id:id});
+  if(error)throw error;
+  if(photoResult.uploaded)msg('Foto enviada e tarefa encaminhada para aprovação!');
+  else if(photoWarning)msg('Tarefa enviada para aprovação, mas a foto não foi anexada: '+photoWarning,true);
+  else msg('Tarefa enviada para aprovação sem foto!');
+  await loadTasks();await loadV6Dashboard();
+ }catch(e){msg(e.message,true);}
+};
+window.approveTask=async id=>{try{let {error}=await db.rpc('approve_task',{p_task_id:id});if(error)throw error;msg('Tarefa aprovada e crédito lançado!');await load();}catch(e){msg(e.message,true);}};
+window.rejectTask=async id=>{try{let reason=prompt('Motivo da rejeição (opcional):')||null;let {error}=await db.rpc('reject_task',{p_task_id:id,p_reason:reason});if(error)throw error;msg('Tarefa rejeitada.');await loadTasks();}catch(e){msg(e.message,true);}};
+$('loginBtn').onclick=async()=>{
+ let b=$('loginBtn');busy(b,true);
+ try{
+  const identifier=$('identifier').value.trim();
+  const password=$('password').value;
+  if(!identifier||!password)throw new Error('Informe seu e-mail ou usuário e sua senha.');
+  if(identifier.includes('@')){
+   const {data,error}=await db.auth.signInWithPassword({email:identifier,password});
+   if(error)throw error;
+   user=data.user;
+  }else{
+   const response=await fetch(`${SUPABASE_URL}/functions/v1/smart-action`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY},
+    body:JSON.stringify({username:identifier.toLowerCase(),password})
+   });
+   const result=await response.json();
+   if(!response.ok||!result.session)throw new Error(result.error||'Não foi possível autenticar pelo nome de usuário.');
+   const {data,error}=await db.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});
+   if(error)throw error;
+   user=data.user||result.user;
+  }
+  await load();
+  msg('Login realizado com sucesso!');
+ }catch(e){msg(e.message||'Não foi possível entrar.',true);}
+ finally{busy(b,false,'Entrar na minha conta');}
+};
+$('togglePassword').onclick=()=>{
+ const field=$('password'),show=field.type==='password';
+ field.type=show?'text':'password';
+ $('togglePassword').textContent=show?'◎':'◉';
+ $('togglePassword').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
+ $('togglePassword').title=show?'Ocultar senha':'Mostrar senha';
+};
+$('recoverBtn').onclick=async()=>{
+ const email=$('identifier').value.trim();
+ if(!email||!email.includes('@')){msg('Digite o e-mail cadastrado no campo acima para receber o link de recuperação.',true);$('identifier').focus();return;}
+ const b=$('recoverBtn');busy(b,true);
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+  if(error)throw error;
+  msg('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação. Verifique também o spam.');
+ }catch(e){msg(e.message||'Não foi possível solicitar a recuperação.',true);}
+ finally{busy(b,false,'Recuperar senha');}
+};
+$('saveChildEmailBtn').onclick=async()=>{
+ const b=$('saveChildEmailBtn');busy(b,true);
+ try{
+  if(!isParent)throw new Error('Somente responsáveis podem alterar e-mails.');
+  const childUserId=$('childEmailMember').value,newEmail=$('childNewEmail').value.trim().toLowerCase();
+  if(!childUserId)throw new Error('Selecione uma criança.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail))throw new Error('Digite um e-mail válido.');
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session?.access_token)throw new Error('Sua sessão expirou. Entre novamente.');
+  const response=await fetch(`${SUPABASE_URL}/functions/v1/family-admin`,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${session.access_token}`},
+   body:JSON.stringify({action:'change_child_email',child_user_id:childUserId,new_email:newEmail})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.error||'Não foi possível atualizar o e-mail.');
+  $('childNewEmail').value='';
+  msg('E-mail atualizado. O ID da conta foi preservado; saldos, tarefas e histórico continuam vinculados à criança.');
+ }catch(e){msg(e.message||'Falha ao atualizar o e-mail.',true);}
+ finally{busy(b,false,'Salvar novo e-mail');}
+};
+document.querySelectorAll('[data-avatar]').forEach(btn=>btn.onclick=()=>{selectedAvatar=btn.dataset.avatar;$('avatarFile').value='';document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.toggle('selected',x===btn));$('myAvatarPreview').textContent=presetEmoji[selectedAvatar]||'🎮';});
+$('avatarFile').onchange=()=>{const file=$('avatarFile').files?.[0];if(!file)return;selectedAvatar='';document.querySelectorAll('[data-avatar]').forEach(x=>x.classList.remove('selected'));const reader=new FileReader();reader.onload=()=>{$('myAvatarPreview').innerHTML=`<img src="${reader.result}" alt="Prévia da foto" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;};reader.readAsDataURL(file);};
+$('saveAvatarBtn').onclick=async()=>{const b=$('saveAvatarBtn');busy(b,true);try{let path=selectedAvatar;const file=$('avatarFile').files?.[0];if(file)path=await uploadMedia(file,'avatars');if(!path)throw new Error('Escolha um avatar ou uma foto.');const {error}=await db.rpc('set_my_avatar_path',{p_path:path});if(error)throw error;profile.avatar_path=path;profiles=profiles.map(p=>p.id===user.id?{...p,avatar_path:path}:p);$('avatarFile').value='';await renderAvatar(path,$('myAvatarPreview'));msg('Avatar atualizado com sucesso!');}catch(e){msg(e.message,true);}finally{busy(b,false,'Salvar meu avatar');}};
+$('logout').onclick=async()=>{let {error}=await db.auth.signOut();if(error){msg(error.message,true);return;}stopSessionDisplay();user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');msg('Você saiu da sua conta.');};
+$('taskCatalogSelect').onchange=()=>applyCatalogTask($('taskCatalogSelect').value);
+$('createTaskBtn').onclick=async()=>{
+ let b=$('createTaskBtn');busy(b,true);
+ try{
+  const {data:authData,error:authError}=await db.auth.getUser();if(authError)throw authError;
+  const authenticatedUser=authData.user;if(!authenticatedUser)throw new Error('Sua sessão expirou. Entre novamente.');
+  const title=$('taskTitle').value.trim(),description=$('taskDesc').value.trim(),assigned_to=$('taskMember').value;
+  const raw=String($('taskReward').value).trim().replace(',','.'),reward=Number(raw),reward_cents=Math.round(reward*100);
+  if(!title||!Number.isFinite(reward)||reward_cents<1)throw new Error('Informe o nome da tarefa e um valor válido.');
+  if(!isParent)throw new Error('Somente responsáveis podem cadastrar tarefas.');
+  const uploadedTaskImagePath=await uploadMedia($('taskImageFile').files?.[0],'tasks');
+  const selectedCatalogTask=taskCatalog.find(t=>t.id===$('taskCatalogSelect').value);
+  const taskImagePath=uploadedTaskImagePath||selectedCatalogTask?.image_path||null;
+  if($('repeatWeekly').checked){
+   const weekdays=[...document.querySelectorAll('.weekly-day:checked')].map(x=>Number(x.value)).sort((a,b)=>a-b);
+   if(!weekdays.length)throw new Error('Selecione pelo menos um dia da semana.');
+   const weekday=((weekdays[0]+5)%7)+1; // mantém a coluna legada ISO: segunda=1...domingo=7
+   const {error:templateError}=await db.from('weekly_task_templates').insert({title,description,assigned_to:assigned_to||null,reward_cents,weekday,weekdays,active:true,created_by:authenticatedUser.id,image_path:taskImagePath});
+   if(templateError)throw templateError;
+   const {error:generateError}=await db.rpc('generate_weekly_tasks_v71');
+   if(generateError)throw generateError;
+   msg('Tarefa recorrente cadastrada e programação semanal atualizada!');
+  }else{
+   const {error}=await db.from('tasks').insert({title,description,assigned_to:assigned_to||null,reward_cents,created_by:authenticatedUser.id,image_path:taskImagePath});if(error)throw error;
+   msg('Tarefa cadastrada com sucesso!');
+  }
+  $('taskCatalogSelect').value='';$('taskTitle').value='';$('taskDesc').value='';$('taskReward').value='';$('taskImageFile').value='';$('repeatWeekly').checked=false;document.querySelectorAll('.weekly-day').forEach(x=>x.checked=false);$('weeklyDayArea').classList.add('hidden');await loadTasks();await loadWeeklyCalendar();
+ }catch(e){msg(e.message,true);}finally{busy(b,false,'＋ Cadastrar tarefa');}
+};
+$('repeatWeekly').onchange=()=>{$('weeklyDayArea').classList.toggle('hidden',!$('repeatWeekly').checked);};
+$('archiveWeekBtn').onclick=async()=>{const b=$('archiveWeekBtn');if(!confirm('Arquivar a semana atual? Isso só será permitido se todas as tarefas estiverem aprovadas.'))return;busy(b,true);try{const {error}=await db.rpc('archive_completed_task_week',{p_week_start:weekStartLocal()});if(error)throw error;msg('Semana arquivada com sucesso. O histórico foi preservado.');await loadWeeklyCalendar();}catch(e){msg(e.message,true);}finally{busy(b,false,'Arquivar semana concluída');}};
+$('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;await refreshActiveSession();startSessionDisplay();msg('Sessão PS5 iniciada! O contador regressivo está ativo.');}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
+$('stopSession').onclick=async()=>{let b=$('stopSession');busy(b,true);try{const {data,error}=await db.rpc('stop_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão encerrada. Tempo contabilizado pelo banco.';if(typeof data==='number')$('sessionInfo').textContent+=` Tempo cobrado: ${Math.floor(data/60)} min ${data%60} s.`;activeSession=null;paintSessionTimer();msg('Sessão encerrada e tempo contabilizado.');await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'■ Encerrar sessão');}};
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){loadVersion++;user=null;profile=null;profiles=[];tasks=[];$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}else if(event==='SIGNED_IN'){setTimeout(()=>load().catch(e=>msg(e.message||'Não foi possível carregar a conta.',true)),0);}});
+(async()=>{try{await load();}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true);}})();
+</script></body></html>

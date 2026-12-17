@@ -1,0 +1,22 @@
+PS5 BANK 8.1 — TELA 1: INÍCIO
+
+Esta entrega implementa a primeira das seis telas aprovadas: o painel Início, com identidade visual escura e verde neon, indicadores da família, acompanhamento de tarefas e desempenho por integrante.
+
+CONTEÚDO
+- index.html: aplicativo e tela Início redesenhada.
+- manifest.webmanifest, sw.js e icons/: suporte PWA.
+
+PRESERVAÇÃO
+- As demais cinco áreas e suas funções foram mantidas a partir da base 8.0.
+- Não há migração SQL nesta entrega.
+- Nenhuma alteração foi feita no banco Supabase.
+- Não contém chave service_role.
+
+HOMOLOGAÇÃO
+1. Publique somente na branch/ambiente de homologação 8.1.
+2. Teste login com conta existente.
+3. Confira os indicadores e navegação nas seis áreas.
+4. Verifique permissões e dados reais antes de uso familiar.
+
+IMPORTANTE
+Não publicar na branch main nem no Vercel Production sem autorização expressa.
