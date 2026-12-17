@@ -8,3 +8,9 @@ IMPORTANTE:
 - Não execute migrações SQL por causa desta revisão visual.
 - Após substituir os arquivos no hosting, atualize o PWA: feche o app instalado, abra a URL no Chrome, recarregue e abra novamente pelo ícone. Se continuar antigo, remova o PWA e instale novamente para limpar a versão anterior em cache.
 - Homologação real de autenticação, permissões, consultas e Storage depende do Supabase do projeto.
+
+
+REVISAO 8.1.2 — RECONSTRUCAO DA PAGINA INICIAL
+Ajustes de proporcao, paleta neon, cabeçalho, resumo familiar, cartao de saudacao, imagem do controle e paineis conforme a referencia visual aprovada. A imagem do controle permanece incorporada no HTML para evitar falha de caminho. O Service Worker recebeu novo identificador de cache para atualizar a PWA instalada.
+
+Observacao: a referencia visual e uma imagem estaticamente aprovada; os valores exibidos na aplicacao continuam provenientes das consultas existentes ao Supabase. Homologar no Vercel e no dispositivo antes de considerar concluido.
