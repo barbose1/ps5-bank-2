@@ -1,23 +1,10 @@
-PS5 BANK 8.1 — TELA APROVADA — PACOTE DE HOMOLOGAÇÃO
+PS5 BANK 8.1.1 — HOMOLOGAÇÃO VISUAL E PWA
 
-Este pacote aplica ao aplicativo a identidade visual da tela de referência aprovada: azul profundo, ciano e violeta, cabeçalho de início, resumo familiar, painel de conquistas, indicadores e desempenho mensal. Mantém as seis abas de navegação.
+Esta revisão corrige o posicionamento do controle com a ilustração recortada diretamente da referência visual aprovada, reforça a paleta neon azul/ciano/violeta e inclui ajustes específicos para Android instalado (display-mode: standalone), safe areas e navegação inferior.
 
-ARQUIVOS
-- index.html: aplicação com a tela inicial atualizada.
-- manifest.webmanifest, sw.js e icons/: suporte PWA.
-
-DADOS E REGRAS
-- Indicadores são calculados com dados consultados no Supabase; os valores ilustrados na imagem de referência não são gravados como dados reais.
-- A consulta de sessões usa started_at, conforme a estrutura conhecida de ps5_sessions.
-- Regra de conversão preservada: R$ 1,00 = 1 minuto (60 segundos).
-- Semana de domingo a sábado.
-- Não há migração SQL neste pacote e nenhum dado do banco é alterado por ele.
-
-HOMOLOGAÇÃO
-1. Envie o conteúdo para uma branch separada de homologação, nunca diretamente para main.
-2. Use um Preview, sem publicar em Production.
-3. Entre com uma conta existente e confira os números contra o Supabase.
-4. Teste as seis abas e os fluxos de tarefas, aprovações, calendário, PS5 e família.
-
-LIMITAÇÕES
-A validação feita aqui é estática. Não houve acesso autenticado ao Supabase, não foram testadas permissões/RLS, Storage, Edge Functions nem sessões reais. Não publicar em Production, fazer merge em main ou executar SQL sem autorização expressa.
+IMPORTANTE:
+- O pacote não foi publicado no GitHub nem no Vercel.
+- A tela usa os dados retornados pelo Supabase; os valores da imagem de referência não são inseridos como dados.
+- Não execute migrações SQL por causa desta revisão visual.
+- Após substituir os arquivos no hosting, atualize o PWA: feche o app instalado, abra a URL no Chrome, recarregue e abra novamente pelo ícone. Se continuar antigo, remova o PWA e instale novamente para limpar a versão anterior em cache.
+- Homologação real de autenticação, permissões, consultas e Storage depende do Supabase do projeto.

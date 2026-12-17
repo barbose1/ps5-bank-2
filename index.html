@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111f"><meta name="description" content="PS5 BANK — sistema familiar de tarefas, recompensas e tempo de jogo."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>PS5 BANK 8.1 — Tela aprovada · Homologação</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+document.addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('familyNav');if(nav){const links=[...nav.querySelectorAll('a')];const setActive=()=>{const hash=location.hash||'#inicio';links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===hash));};links.forEach(a=>a.addEventListener('click',()=>{setTimeout(setActive,0);}));window.addEventListener('hashchange',setActive);setActive();}});
+</script>
 <style>
 :root{color-scheme:dark;--bg:#080817;--panel:#11112a;--line:#34346b;--muted:#a6a6cb;--text:#f7f5ff;--cyan:#61eaff;--blue:#6f8cff;--violet:#a56bff;--pink:#e45cff;--gold:#ffd477;--red:#ff718e;--green:#62f2c2}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -5%,#34306d 0,transparent 38%),radial-gradient(ellipse at 92% 8%,#34206b 0,transparent 34%),radial-gradient(ellipse at 50% 85%,#111b4b 0,transparent 48%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -134,9 +136,80 @@ body{background:radial-gradient(ellipse at 8% 0%,#063e68 0,transparent 34%),radi
 .brand-bank{color:#19eaff}.head-actions{display:flex;align-items:center;gap:12px}.header-icon{width:48px;height:48px;padding:0;margin:0;border-radius:50%;font-size:25px;background:#07182d;border:2px solid #20dfff;color:#f4fbff;box-shadow:0 0 18px #00bfff44}.home-headline{padding:16px;background:transparent;border:0;box-shadow:none;overflow:visible}.home-section-title{margin:0 0 16px}.home-section-title .home-section-icon{font-size:42px}.home-section-title h1{font-size:clamp(32px,7vw,46px)}.home-section-title .pill{display:none}.home-summary{border-radius:24px;min-height:86px;box-shadow:0 0 24px #00dfff44,0 0 34px #8b38ff33}.home-summary>div{padding:12px 8px}.home-summary span{font-size:28px;text-shadow:0 0 12px currentColor}.home-summary small{font-size:11px}.home-summary strong{font-size:clamp(17px,4vw,25px)}.hero.home-hero{min-height:235px;border-radius:25px;padding:26px 28px;background:radial-gradient(ellipse at 78% 52%,#123c76 0,transparent 42%),linear-gradient(110deg,#061c35,#07152b 55%,#190b3d);border:1px solid #2ccfff;box-shadow:0 0 30px #00bfff45, inset 0 0 28px #1a8dff18}.home-hero-content{max-width:58%}.home-hero h1{font-size:clamp(38px,8vw,58px);font-weight:850}.home-hero h1::first-letter{color:#fff}.home-controller{right:3%;top:8%;width:min(48%,390px);height:190px;filter:drop-shadow(0 0 16px #08cfff);font-size:0}.home-controller svg{width:100%;height:100%;overflow:visible}.home-tagline{font-size:11px;letter-spacing:1.2px}.home-tagline span{font-size:11px}.home-metrics .v6-metric{min-height:145px;padding:19px 20px;border-radius:24px;box-shadow:0 0 20px #008dff30,inset 0 0 18px #0b4a7733}.home-metrics .v6-metric.purple{box-shadow:0 0 20px #a044ff30,inset 0 0 18px #48116b33}.home-metrics .v6-metric small{font-size:12px}.home-metrics .v6-metric strong{font-size:clamp(27px,6vw,38px)}.home-metrics .v6-metric em{font-size:13px}.home-panel{padding:18px;border-radius:24px;min-height:190px}.home-panel h2{font-size:clamp(17px,3.5vw,22px)}.home-badges b{width:68px;height:68px;border-radius:22px;font-size:36px;box-shadow:0 0 22px currentColor}.home-badges strong{font-size:12px}.home-badges small{font-size:11px}.home-ring{width:128px;height:128px;flex-basis:128px}.home-ring:before{inset:13px}.home-ring strong{font-size:28px}.home-performance-list div{font-size:12px;padding:8px 0}.family-nav{border-top:1px solid #176fa5;box-shadow:0 -8px 28px #0008}.family-nav a{font-size:12px;padding:9px 2px}.family-nav a span{font-size:27px;margin-bottom:5px}.family-nav a:first-child{color:#16eaff;background:linear-gradient(145deg,#063b63,#28115b);box-shadow:0 0 18px #00cfff66;border:1px solid #18dcff}
 @media(max-width:560px){.home-headline{padding:12px 2px}.home-section-title h1{font-size:36px}.home-section-title .home-section-icon{font-size:42px}.home-summary>div{padding:10px 4px}.home-summary span{font-size:23px}.home-summary small{font-size:9px}.home-summary strong{font-size:17px}.hero.home-hero{min-height:218px;padding:20px 17px}.home-hero-content{max-width:66%}.home-controller{right:0;top:15%;width:48%;height:155px}.home-hero h1{font-size:clamp(34px,8vw,44px)}.home-tagline{font-size:8px}.home-tagline span{font-size:8px}.home-metrics .v6-metric{min-height:132px;padding:14px 12px}.home-metrics .v6-metric small{font-size:9px}.home-metrics .v6-metric strong{font-size:clamp(23px,6vw,31px)}.home-metrics .v6-metric em{font-size:10px}.home-lower-grid{grid-template-columns:1fr 1fr;gap:8px}.home-panel{padding:12px;min-height:185px}.home-panel h2{font-size:14px}.home-badges b{width:54px;height:54px;font-size:28px}.home-badges strong{font-size:9px}.home-badges small{font-size:8px}.home-performance{gap:7px}.home-ring{width:88px;height:88px;flex-basis:88px}.home-ring:before{inset:9px}.home-ring strong{font-size:20px}.home-performance-list div{font-size:9px;padding:5px 0}.family-nav a{font-size:9px}.family-nav a span{font-size:22px}.header-icon{width:42px;height:42px;font-size:21px}}
 
+
+/* 8.1.1 — fidelidade da referência + correções PWA/standalone Android */
+html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(82px + env(safe-area-inset-top))}
+body{width:100%;min-width:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background-color:#020914}
+#app,.wrap{width:100%;max-width:1080px;min-width:0;margin-left:auto;margin-right:auto}
+.wrap{padding-left:clamp(12px,2.5vw,24px);padding-right:clamp(12px,2.5vw,24px);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.top{top:env(safe-area-inset-top);min-height:86px;padding:12px 14px;background:linear-gradient(100deg,#020b18f7,#071329f5);border-bottom:1px solid #18cfff;box-shadow:0 5px 24px #00aaff22}
+.header-icon{width:54px;height:54px;min-width:54px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:25px;background:#031326;border:2px solid #25dcff;box-shadow:0 0 16px #18cfff33}
+.home-headline{padding:16px!important;background:linear-gradient(145deg,#031326 0%,#06172c 62%,#100b2b 100%)!important;border:1.5px solid #158fe0!important;box-shadow:0 0 24px #00baff26,0 14px 34px #0009!important}
+.home-section-title{min-height:68px;margin-bottom:14px}
+.home-section-icon{font-size:42px;text-shadow:0 0 20px #28eaff}
+.home-section-title h1{font-size:clamp(30px,6vw,48px);line-height:1.04}
+.home-section-title p{font-size:clamp(12px,2.2vw,17px);color:#d5eaff}
+.home-summary{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:108px;margin:0 0 14px;border:1.5px solid #16bfff;border-radius:24px;background:linear-gradient(100deg,#052b43 0%,#06172d 57%,#1b0d3b 100%);box-shadow:0 0 22px #00cfff44,inset 0 0 18px #1d8cff20;overflow:hidden}
+.home-summary>div{padding:12px 7px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid #2874a0;min-width:0}
+.home-summary>div:last-child{border-right:0}
+.home-summary span{font-size:clamp(20px,4vw,31px);line-height:1.1;color:#22eaff;text-shadow:0 0 14px #1ddfff}
+.home-summary small{font-size:clamp(8px,1.8vw,13px);text-align:center;line-height:1.2;color:#e3f6ff;margin-top:5px}
+.home-summary strong{font-size:clamp(14px,3.5vw,24px);line-height:1.15;color:#fff;margin-top:5px;white-space:normal}
+.hero.home-hero{position:relative!important;isolation:isolate;display:block;overflow:hidden;min-height:236px!important;padding:25px 28px!important;margin:14px 0!important;border:1.5px solid #20caff!important;border-radius:28px!important;background:linear-gradient(112deg,#062b50 0%,#071b36 52%,#210b45 100%)!important;box-shadow:0 0 30px #078fff3b,inset 0 0 36px #11cfff12!important}
+.home-hero-content{position:relative;z-index:3;width:100%;max-width:57%!important}
+.home-label{font-size:clamp(10px,1.8vw,13px);letter-spacing:2.4px;color:#55efff;margin-top:8px}
+.home-hero h1{font-size:clamp(34px,7vw,54px)!important;line-height:1.04;letter-spacing:-1.3px;color:#fff}
+.home-hero h1 .accent{color:#20eaff}
+.home-hero p{font-size:clamp(15px,2.5vw,21px);color:#e0efff}
+.home-controller{position:absolute!important;z-index:2;right:1.5%!important;top:1%!important;width:46%!important;height:77%!important;max-width:470px;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 0 15px #1aafff55)}
+.home-controller img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;max-width:none;border:0;mix-blend-mode:screen}
+.home-tagline{position:absolute;z-index:4;left:25px;right:25px;bottom:15px;margin:0!important;padding-top:10px;border-top:1px solid #2675a2;color:#f0fbff;font-size:clamp(8px,1.6vw,12px);letter-spacing:1.1px}
+.home-tagline span{color:#22edff}
+#dashboardV6{margin-top:16px!important;padding:22px!important;background:linear-gradient(145deg,#06172d 0%,#071326 70%,#100b2b 100%)!important;border:1.5px solid #168bd4!important;box-shadow:0 0 25px #008dff26,0 15px 38px #0009!important}
+.home-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.home-metrics .v6-metric{min-height:145px;padding:19px!important;border-radius:24px!important;border:1.5px solid #13aaff!important;background:linear-gradient(145deg,#07365a,#07172c 72%,#0b1c38)!important;box-shadow:0 0 18px #00aaff35,inset 0 0 18px #1ccfff0b!important}
+.home-metrics .v6-metric.purple{border-color:#a044ff!important;background:linear-gradient(145deg,#351064,#15102e 78%)!important;box-shadow:0 0 20px #a044ff40,inset 0 0 18px #d35aff12!important}
+.home-metrics .v6-metric small{font-size:clamp(9px,1.7vw,12px);color:#d5edff;letter-spacing:.4px}
+.home-metrics .v6-metric strong{font-size:clamp(25px,5vw,37px)!important;color:#fff;text-shadow:0 0 16px #d4f8ff22}
+.home-metrics .v6-metric em{font-size:clamp(10px,1.7vw,13px);color:#68efff}
+.home-lower-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.home-panel{padding:18px;border-radius:23px;background:linear-gradient(145deg,#062b48,#07162c 75%,#180c36);border:1.5px solid #159de4;box-shadow:0 0 18px #008cff28}
+.home-panel:nth-child(2){border-color:#a044ff;box-shadow:0 0 20px #9b4cff30}
+.home-panel h2{font-size:clamp(14px,2.4vw,19px);color:#f5fbff}
+.home-badges b{width:64px;height:64px;border-radius:19px;font-size:34px;box-shadow:0 0 20px #00cfff66}
+.home-badges strong{font-size:clamp(10px,1.8vw,14px)}
+.home-badges small{font-size:10px}
+.home-ring{width:118px;height:118px;flex-basis:118px;background:conic-gradient(var(--cyan) var(--completion-angle,0deg),var(--violet) var(--completion-angle,0deg),#17314a 0)}
+.home-ring:before{inset:11px;background:#07172c}
+.home-ring strong{font-size:25px}
+.family-nav{padding:10px 10px calc(10px + env(safe-area-inset-bottom));min-height:82px;background:#020b18f7;border-top:1.5px solid #1a9bd0;box-shadow:0 -8px 28px #000b}
+.family-nav a{font-size:clamp(9px,1.6vw,12px);padding:7px 2px;max-width:160px}
+.family-nav a span{font-size:clamp(20px,3vw,27px);margin-bottom:4px}
+.family-nav a.active{color:#25eaff;background:linear-gradient(145deg,#082c4c,#17113b);border:1px solid #20dfff;box-shadow:0 0 20px #16bfff55,inset 0 0 18px #2c72ff22}
+.footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:560px){
+ .wrap{padding:8px 10px calc(106px + env(safe-area-inset-bottom))}
+ .top{padding:9px 7px;min-height:72px;gap:6px}
+ .brand{gap:8px}.logo{width:48px;height:48px;flex:0 0 48px}.brand b{font-size:15px}.brand small{font-size:8px;letter-spacing:1.3px}
+ .head-actions{display:flex;align-items:center;gap:6px}.header-icon{width:42px;height:42px;min-width:42px;font-size:21px}.install-btn{font-size:11px;padding:10px 11px}
+ .home-headline{padding:12px!important}.home-section-title{min-height:58px;gap:6px}.home-section-title>div{gap:8px}.home-section-icon{font-size:32px}.home-section-title h1{font-size:30px}.home-section-title p{font-size:11px}.home-section-title>.pill{font-size:8px;padding:5px 7px}
+ .home-summary{min-height:90px;border-radius:19px}.home-summary>div{padding:8px 3px}.home-summary span{font-size:20px}.home-summary small{font-size:8px}.home-summary strong{font-size:clamp(12px,3.1vw,17px)}
+ .hero.home-hero{min-height:188px!important;padding:18px 17px!important;border-radius:24px!important}.home-hero-content{max-width:58%!important}.home-label{font-size:9px;letter-spacing:1.5px}.home-hero h1{font-size:clamp(31px,8vw,42px)!important}.home-hero p{font-size:14px}.home-controller{right:-1%!important;top:5%!important;width:48%!important;height:68%!important}.home-tagline{left:17px;right:17px;bottom:12px;font-size:8px;padding-top:8px}.home-tagline span{float:none;display:block;margin-top:5px}
+ #dashboardV6{padding:16px!important}.v6-head{align-items:flex-start}.v6-head>.pill{display:none}.v6-title{font-size:22px}.home-metrics{gap:9px!important}.home-metrics .v6-metric{min-height:116px;padding:13px!important;border-radius:19px!important}.home-metrics .v6-metric strong{font-size:clamp(21px,5.4vw,28px)!important}.home-metrics .v6-metric small{font-size:8px}.home-metrics .v6-metric em{font-size:9px}
+ .home-lower-grid{gap:9px}.home-panel{padding:11px;border-radius:18px}.home-panel h2{font-size:12px}.home-badges b{width:46px;height:46px;border-radius:14px;font-size:25px}.home-badges strong{font-size:8px}.home-badges small{font-size:8px}.home-performance{gap:6px}.home-ring{width:76px;height:76px;flex-basis:76px}.home-ring:before{inset:8px}.home-ring strong{font-size:18px}.home-performance-list div{font-size:8px;padding:5px 0}
+ .family-nav{min-height:74px;gap:1px;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.family-nav a{font-size:8px;padding:5px 0}.family-nav a span{font-size:19px}
+}
+@media(display-mode:standalone),(display-mode:fullscreen){
+ html,body{min-height:100%;min-height:100dvh}
+ .top{position:sticky;top:0;z-index:30;padding-top:calc(9px + env(safe-area-inset-top));}
+ .family-nav{position:fixed;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+ .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:520px){.family-nav{position:sticky;bottom:auto}.home-controller{width:38%!important}.hero.home-hero{min-height:170px!important}}
+
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 <span class="brand-bank">BANK</span></b><small>EXPERIÊNCIA FAMILIAR · 8.1</small></div></div><div class="head-actions"><button id="notificationShortcut" class="header-icon" type="button" aria-label="Notificações" title="Notificações">♧</button><button id="profileShortcut" class="header-icon" type="button" aria-label="Meu perfil" title="Meu perfil">●</button><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button></div></header>
+<header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 <span class="brand-bank">BANK</span></b><small>EXPERIÊNCIA FAMILIAR · 8.1</small></div></div><div class="head-actions"><button id="notificationShortcut" class="header-icon" type="button" aria-label="Notificações" title="Notificações">♧</button><button id="profileShortcut" class="header-icon" type="button" aria-label="Meu perfil" title="Meu perfil">♙</button><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button></div></header>
 <div id="message" role="status" aria-live="polite"></div>
 <section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
@@ -148,7 +221,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#063e68 0,transparent 34%),radi
   <div><span>▦</span><small>Membros</small><strong id="homeMemberCount">—</strong></div>
   <div><span>🏆</span><small>Conquistas</small><strong id="homeAchievements">—</strong></div>
  </div>
- <div class="hero home-hero"><div class="home-hero-content"><div class="home-label">CENTRAL DA FAMÍLIA · 01 / 06</div><h1 id="hello">Olá!</h1><p id="roleText">Acesso familiar</p><div class="home-tagline">♛ &nbsp; UM TIME. MUITAS CONQUISTAS. <span>● AMBIENTE FAMILIAR</span></div></div><div class="home-controller" aria-hidden="true"><svg viewBox="0 0 420 230" role="img" aria-label="Controle de videogame"><defs><linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0eeaff"/><stop offset=".52" stop-color="#315cff"/><stop offset="1" stop-color="#b22cff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M92 70 Q115 40 158 58 L260 58 Q305 40 330 72 L385 160 Q398 190 374 199 Q351 208 324 181 L285 150 L136 150 L98 181 Q67 208 45 192 Q24 176 39 148Z" fill="#07162e" stroke="url(#pad)" stroke-width="9" filter="url(#glow)"/><path d="M104 94h62m-31-31v62" stroke="#51eaff" stroke-width="12" stroke-linecap="round"/><circle cx="300" cy="82" r="12" fill="#21f5e7"/><circle cx="332" cy="108" r="12" fill="#ffdc35"/><circle cx="270" cy="112" r="12" fill="#a66cff"/><circle cx="302" cy="138" r="12" fill="#ff4ea6"/><rect x="184" y="77" width="54" height="28" rx="12" fill="#102e55" stroke="#55dfff" stroke-width="3"/><path d="M174 164q36 24 72 0" fill="none" stroke="#426cff" stroke-width="5"/></svg></div></div>
+ <div class="hero home-hero"><div class="home-hero-content"><div class="home-label">CENTRAL DA FAMÍLIA · 01 / 06</div><h1 id="hello">Olá!</h1><p id="roleText">Acesso familiar</p><div class="home-tagline">♛ &nbsp; UM TIME. MUITAS CONQUISTAS. <span>● AMBIENTE FAMILIAR</span></div></div><div class="home-controller" aria-hidden="true"><img src="./images/controller-reference.png" alt="" width="430" height="195"></div></div>
 </section>
 <section class="card" id="dashboardV6">
  <div class="v6-head"><div><div class="v6-kicker">VISÃO GERAL</div><h2 class="v6-title">Seu painel de conquistas</h2><p class="small">Acompanhe a evolução da família em um só lugar.</p></div><span class="pill">DADOS DA CONTA</span></div>
@@ -210,7 +283,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#063e68 0,transparent 34%),radi
 let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installApp');if(b)b.classList.remove('hidden');});
 window.addEventListener('appinstalled',()=>{const b=document.getElementById('installApp');if(b)b.classList.add('hidden');deferredInstallPrompt=null;});
-document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA indisponível:',err)));});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));});
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
