@@ -1,5 +1,2 @@
-PS5 BANK 8.1.8 — proporções mobile
-Envie todos os arquivos à raiz da branch de teste, preservando icons/.
-Abra a implantação, atualize a página e feche/reabra o PWA.
-Se persistir versão antiga, limpe os dados do site (isso encerra a sessão) e entre novamente.
-Nenhuma alteração SQL necessária para este ajuste visual.
+PS5 BANK 8.1.12 — Semana
+Envie todos os arquivos à raiz da branch de teste, mantendo icons/. Atualize a implantação e reabra o app. Nenhuma alteração SQL necessária para este ajuste visual. Meta financeira permanece não definida quando não configurada.
