@@ -1,23 +1,31 @@
-PS5 BANK 8.1 — TELA 1 (INÍCIO) — PACOTE DE HOMOLOGAÇÃO
+PS5 BANK 8.1 — PACOTE CONSOLIDADO PARA HOMOLOGAÇÃO
 
-Este pacote contém a Tela 1 aprovada com identidade azul, ciano e violeta.
+BASE VISUAL
+- Baseado no arquivo index (8).html enviado em 17/12/2026.
+- Preserva a tela, organização e as seis abas da versão recebida.
+- Ajustes limitados aos rótulos de versão e empacotamento PWA.
 
 CONTEÚDO
-- index.html: aplicação e Tela 1 atualizada.
-- manifest.webmanifest, sw.js e ícones: suporte PWA.
+- index.html: aplicação web.
+- manifest.webmanifest, sw.js e icons/: suporte de instalação PWA.
+- REFERENCIA_MIGRACAO_8.0_NAO_EXECUTAR_SEM_AUDITORIA.sql: cópia de referência da migração fornecida anteriormente; não é uma migração nova nem foi validada contra o banco atual.
 
-PRESERVAÇÃO
-- As demais áreas e fluxos existentes foram mantidos como base.
-- Indicadores novos são calculados a partir de tarefas, saldos, configurações, perfis e sessões existentes.
-- Não inclui migração SQL e não altera o banco por si só.
-- Não contém chave service_role.
+ATENÇÃO — HOMOLOGAÇÃO NECESSÁRIA
+Este pacote não foi conectado ao seu Supabase, não foi publicado e não altera dados. A execução real depende de login e teste no seu ambiente. Não execute o SQL incluído sem conferir previamente as tabelas, colunas, funções, políticas RLS e índices existentes; ele foi incluído apenas para consulta.
 
-TESTES
-1. Publique somente na branch de homologação (homologacao-8.1) e em ambiente Preview, nunca em Production.
-2. Abra por HTTPS e entre com uma conta existente.
-3. Confira saldo familiar, orçamento, membros, tarefas aprovadas/em aprovação/rejeitadas e tempo PS5.
-4. Compare com os dados reais do Supabase. Se algum indicador aparecer como traço (—), verifique permissão/RLS ou disponibilidade da tabela consultada.
-5. Teste as outras cinco abas para confirmar os fluxos existentes.
+PONTOS A VALIDAR NO SUPABASE
+- household_task_catalog e family_notifications: existência e colunas consultadas pelo app.
+- task_evidence: colunas id, task_id, submitted_by, storage_path e created_at, além do bucket ps5-bank-media e suas políticas.
+- task_attempt_history: a consulta do app também solicita recovered_without_original_time; confirmar se essa coluna existe, pois ela não consta na migração de referência 8.0.
+- weekly_task_templates: weekday/weekdays, active, image_path e permissões necessárias.
+- RPCs de tarefas, avatar, sessão PS5 e geração/arquivamento semanal.
 
-IMPORTANTE
-Este pacote não foi conectado nem publicado por este processo. Não faça merge em main, deploy Production ou migração SQL sem autorização expressa. A homologação real depende de teste autenticado no seu ambiente.
+REGRAS PRESERVADAS
+- Conversão: R$ 1,00 = 1 minuto de PS5 (60 segundos).
+- Semana: domingo a sábado.
+- Nenhuma publicação em GitHub/main ou Vercel foi realizada.
+
+TESTES REALIZADOS NESTE PACOTE
+- Verificação de sintaxe dos scripts JavaScript embutidos.
+- Conferência de estrutura dos arquivos PWA e presença das seis abas de navegação.
+- Não foi possível validar autenticação, RLS, Storage, RPCs ou comportamento conectado ao Supabase sem acesso autenticado ao seu ambiente.
