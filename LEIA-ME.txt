@@ -1,18 +1,16 @@
-PS5 BANK 8.1 — REVISÃO VISUAL R2 (PÁGINA INICIAL)
+PS5 BANK 8.1 — PACOTE FINAL DA TELA INICIAL
 
-Esta entrega aplica a comparação visual solicitada com a imagem aprovada como referência: fundo azul-marinho profundo com iluminação ciano/azul/violeta em toda a página; cabeçalho e resumo familiar destacados; cartão de boas-vindas com a imagem real do controle incorporada no próprio HTML, sem sobreposição ou dependência de caminho externo; cards com bordas neon, ícones destacados, medalhas e gráfico circular; navegação inferior com seis abas.
+Conteúdo:
+- index.html: aplicativo com a página inicial ajustada à referência aprovada.
+- images/controller-reference.png: arte exata do controle fornecida no projeto.
+- manifest.webmanifest, sw.js e icons/: suporte PWA.
 
-Também inclui ajustes específicos para telas estreitas e para PWA instalado (display-mode: standalone), com respeito às áreas seguras do Android e nova chave de cache do Service Worker.
+INSTALAÇÃO/ATUALIZAÇÃO
+1. Faça backup da versão publicada.
+2. Envie/substitua todos os arquivos e pastas deste pacote mantendo a estrutura.
+3. Não envie apenas o index.html: imagens, ícones, manifest e service worker precisam acompanhar.
+4. Depois da publicação, abra o endereço no navegador, atualize a página e, se necessário, remova o app instalado antigo e instale novamente para atualizar o cache PWA.
 
-PRESERVAÇÃO
-- Mantidos IDs, consultas, funções/RPCs, autenticação, dados e regras de negócio existentes.
-- Mantidas as seis abas de navegação.
-- Não foram inseridos saldos, recompensas ou conquistas fictícias: os valores continuam sendo carregados do Supabase.
-- Não há migração SQL necessária para esta revisão visual.
-- Nada foi publicado no GitHub, Vercel ou Supabase.
+A página inicial preserva as seis abas e os identificadores/ações existentes. O layout usa a imagem de controle fornecida e mantém a mesma composição em navegador e modo instalado, com adaptação apenas para o tamanho da tela e áreas seguras do aparelho.
 
-PUBLICAÇÃO E TESTE
-Substitua os arquivos deste pacote no projeto de hospedagem. Para atualizar o PWA Android: feche o app instalado, abra a URL no Chrome e atualize; depois abra novamente pelo ícone. Se a versão antiga persistir, remova o atalho instalado e instale novamente pelo Chrome.
-
-LIMITAÇÃO DE HOMOLOGAÇÃO
-Foram feitas verificações estáticas do pacote. Não foi possível testar a sessão autenticada no Supabase nem a instalação real no aparelho. A validação final de login, permissões, dados e funções depende do ambiente conectado.
+IMPORTANTE: este pacote não foi publicado no GitHub, Vercel ou Supabase. Nenhum dado ou banco remoto foi alterado. A validação realizada é estática; a autenticação e as operações reais precisam ser confirmadas no Supabase do projeto após a publicação.
