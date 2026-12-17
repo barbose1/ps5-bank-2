@@ -1,0 +1,23 @@
+PS5 BANK 8.1 — TELA 1 (INÍCIO) — PACOTE DE HOMOLOGAÇÃO
+
+Este pacote contém a Tela 1 aprovada com identidade azul, ciano e violeta.
+
+CONTEÚDO
+- index.html: aplicação e Tela 1 atualizada.
+- manifest.webmanifest, sw.js e ícones: suporte PWA.
+
+PRESERVAÇÃO
+- As demais áreas e fluxos existentes foram mantidos como base.
+- Indicadores novos são calculados a partir de tarefas, saldos, configurações, perfis e sessões existentes.
+- Não inclui migração SQL e não altera o banco por si só.
+- Não contém chave service_role.
+
+TESTES
+1. Publique somente na branch de homologação (homologacao-8.1) e em ambiente Preview, nunca em Production.
+2. Abra por HTTPS e entre com uma conta existente.
+3. Confira saldo familiar, orçamento, membros, tarefas aprovadas/em aprovação/rejeitadas e tempo PS5.
+4. Compare com os dados reais do Supabase. Se algum indicador aparecer como traço (—), verifique permissão/RLS ou disponibilidade da tabela consultada.
+5. Teste as outras cinco abas para confirmar os fluxos existentes.
+
+IMPORTANTE
+Este pacote não foi conectado nem publicado por este processo. Não faça merge em main, deploy Production ou migração SQL sem autorização expressa. A homologação real depende de teste autenticado no seu ambiente.
