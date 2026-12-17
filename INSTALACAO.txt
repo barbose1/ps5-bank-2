@@ -1,2 +1,2 @@
-PS5 BANK 8.1.12 — Semana
-Envie todos os arquivos à raiz da branch de teste, mantendo icons/. Atualize a implantação e reabra o app. Nenhuma alteração SQL necessária para este ajuste visual. Meta financeira permanece não definida quando não configurada.
+PS5 BANK 8.1.13 — Aprovações
+Extraia e envie todos os arquivos à raiz do repositório. Não requer SQL.
