@@ -1,0 +1,9 @@
+ROTEIRO DE HOMOLOGAÇÃO — usar tarefa de teste de baixo valor, sem alterar dados históricos.
+1. Início: comparar saldo, orçamento e conquistas com Família.
+2. Tarefas: criar tarefa de teste, atribuir, enviar com foto.
+3. Aprovações: rejeitar com motivo, reenviar, aprovar uma única vez; verificar crédito e ausência de duplicação.
+4. Semana: conferir domingo a sábado, status atualizado e recorrência em múltiplos dias.
+5. PS5: com saldo disponível, iniciar, fechar/reabrir app, conferir contador, encerrar e verificar desconto; R$1 = 60 segundos. Verificar limite compartilhado. Pausa ainda indisponível.
+6. Família: conferir saldos e permissões de responsável e integrante; verificar avatar e limites. Convites ainda não implementados.
+7. Notificações: verificar acesso e atualização.
+Não considerar aprovado um teste não executado. Nenhum teste autenticado foi realizado nesta entrega.

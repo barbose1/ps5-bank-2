@@ -735,7 +735,7 @@ async function loadV6Dashboard(){
  $('v6Done').textContent=String(approved.length);
  $('v6Waiting').textContent=String(waiting.length);
  $('v6Rewards').textContent=money(approved.reduce((s,t)=>s+Number(t.reward_cents||0),0));
- const {data:sessions,error:sErr}=await db.from('ps5_sessions').select('seconds_used,status,started_at').limit(500);
+ let sessions=[],sErr=null;try{sessions=await fAll(()=>db.from('ps5_sessions').select('seconds_used,status,started_at').order('started_at').order('id'));}catch(e){sErr=e;}
  let used=0;
  if(!sErr&&Array.isArray(sessions))used=sessions.reduce((s,x)=>s+Number(x.seconds_used||0),0);
  $('v6Playtime').textContent=sErr?'—':`${Math.floor(used/60)} min`;
@@ -753,7 +753,8 @@ async function loadV6Dashboard(){
  setText('homeFamilyBalance',balancesResult.error?'—':money((balancesResult.data||[]).reduce((a,x)=>a+Number(x.balance_cents||0),0)));
  setText('homeDailyBudget',settingsResult.error||!settingsResult.data?'—':money(settingsResult.data.daily_budget_cents));
  setText('homeMemberCount',String(profiles.length));
- setText('homeAchievements',String(approvedAll.length));
+ const achievementResult=await db.from('family_achievements').select('id',{count:'exact',head:true});
+ setText('homeAchievements',achievementResult.error?'—':String(achievementResult.count??0));
  const prog=$('homeDoneProgress');if(prog)prog.style.width=rate+'%';
  setText('homeOrgCount',approvedAll.length+' aprovadas');
  setText('homeDiscipline',rate+'% de conclusão');
@@ -770,7 +771,7 @@ async function loadV6Dashboard(){
 async function loadV6Notifications(){
  const host=$('v6Notifications');if(!host||!user)return;
  const {data,error}=await db.from('family_notifications').select('id,title,body,created_at,read_at').order('created_at',{ascending:false}).limit(20);
- if(error){host.innerHTML='<div class="v6-empty">Central preparada. Aplique a migração SQL 6.0 para ativar as notificações persistentes.</div>';return;}
+ if(error){host.innerHTML='<div class="v6-empty">Notificações indisponíveis. Verifique a configuração e as permissões no Supabase.</div>';return;}
  host.innerHTML=data?.length?data.map(n=>`<div class="v6-notice"><b>${esc(n.title)}</b><p>${esc(n.body||'')}</p><small>${dateLabel(String(n.created_at).slice(0,10))} · ${n.read_at?'Lida':'Nova'}</small></div>`).join(''):'<div class="v6-empty">Nenhuma notificação no momento.</div>';
 }
 
@@ -804,8 +805,7 @@ async function load(){
  }catch(e){if(version===loadVersion)throw e;}
 }
 async function loadTasks(){
- const {data,error}=await db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path').order('created_at',{ascending:false}).limit(150);
- if(error)throw error;tasks=data||[];
+ tasks=await fAll(()=>db.from('tasks').select('id,title,description,reward_cents,assigned_to,created_at,status,rejection_reason,image_path').order('created_at',{ascending:false}).order('id'));
  const visible=tasks.filter(t=>(isParent||t.assigned_to===user.id||t.status==='available') && !['submitted','approved'].includes(t.status));
  const sections=[
   {key:'pending',title:'EM ANDAMENTO',rows:visible.filter(t=>t.status==='pending')},
