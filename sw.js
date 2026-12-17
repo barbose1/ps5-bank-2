@@ -1,5 +1,5 @@
-const CACHE="ps5-bank-819-screen2";
-const CORE=["./","./index.html","./manifest.webmanifest","./controller-approved.webp","./icons/icon-192.png","./icons/icon-512.png"];
+const CACHE="ps5-bank-8110-screen2";
+const CORE=["./","./index.html","./manifest.webmanifest","./controller-approved.webp","./ps5-console.webp","./ps5-logo.webp","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting();});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("ps5-bank-")&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener("message",event=>{if(event.data==="SKIP_WAITING")self.skipWaiting();});
