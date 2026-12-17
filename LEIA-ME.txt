@@ -14,3 +14,7 @@ REVISAO 8.1.2 — RECONSTRUCAO DA PAGINA INICIAL
 Ajustes de proporcao, paleta neon, cabeçalho, resumo familiar, cartao de saudacao, imagem do controle e paineis conforme a referencia visual aprovada. A imagem do controle permanece incorporada no HTML para evitar falha de caminho. O Service Worker recebeu novo identificador de cache para atualizar a PWA instalada.
 
 Observacao: a referencia visual e uma imagem estaticamente aprovada; os valores exibidos na aplicacao continuam provenientes das consultas existentes ao Supabase. Homologar no Vercel e no dispositivo antes de considerar concluido.
+
+
+REVISÃO 8.1.2.1 — FUNDO AMBIENTE
+Ajuste de fundo global com gradientes radiais ciano/azul/violeta inspirados na referência aprovada do controle. Mantidos estrutura, seis abas, dados e imagem do controle. Cache PWA atualizado.
