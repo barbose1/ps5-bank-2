@@ -2,15 +2,22 @@ PS5 BANK 8.1 — PACOTE FINAL DA TELA INICIAL
 
 Conteúdo:
 - index.html: aplicativo com a página inicial ajustada à referência aprovada.
-- images/controller-reference.png: arte exata do controle fornecida no projeto.
+- A arte exata do controle está incorporada dentro do index.html, evitando erro 404 por caminho/pasta ausente.
 - manifest.webmanifest, sw.js e icons/: suporte PWA.
 
 INSTALAÇÃO/ATUALIZAÇÃO
 1. Faça backup da versão publicada.
 2. Envie/substitua todos os arquivos e pastas deste pacote mantendo a estrutura.
-3. Não envie apenas o index.html: imagens, ícones, manifest e service worker precisam acompanhar.
+3. Não envie apenas o index.html: ícones, manifest e service worker precisam acompanhar. A imagem do controle já está incorporada no HTML.
 4. Depois da publicação, abra o endereço no navegador, atualize a página e, se necessário, remova o app instalado antigo e instale novamente para atualizar o cache PWA.
 
 A página inicial preserva as seis abas e os identificadores/ações existentes. O layout usa a imagem de controle fornecida e mantém a mesma composição em navegador e modo instalado, com adaptação apenas para o tamanho da tela e áreas seguras do aparelho.
 
 IMPORTANTE: este pacote não foi publicado no GitHub, Vercel ou Supabase. Nenhum dado ou banco remoto foi alterado. A validação realizada é estática; a autenticação e as operações reais precisam ser confirmadas no Supabase do projeto após a publicação.
+
+
+ATUALIZAÇÃO VISUAL 8.1.3
+- Página inicial preserva os seis acessos e os componentes funcionais existentes.
+- Imagem do controle PlayStation corrigida para carregar do arquivo local images/controller-reference.png.
+- Fundo global reforçado com atmosfera azul/ciano/violeta inspirada na referência aprovada.
+- Service worker atualizado para renovar o cache e armazenar a imagem do controle para uso offline.
