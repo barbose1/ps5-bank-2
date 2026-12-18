@@ -1,3 +1,1 @@
-PS5 BANK 8.1.17 — Correções de tarefas e saldo PS5
-Extraia e envie todos os arquivos ao repositório de homologação. Não exige SQL novo. Reabra o app após o deploy.
-Teste selecionar tarefa disponível como responsável e integrante, enviar evidência e conferir saldo pessoal na tela PS5. A RPC existente pode recusar responsáveis conforme permissões do banco; nesse caso registre a mensagem.
+8.1.18 — Execute MIGRACAO_8.1.18.sql no SQL Editor do Supabase antes de publicar os arquivos web na branch de homologação. Não envie o SQL ao site. A migração adiciona uma tabela de imagens por título e RPC exclusiva de responsáveis. Não altera tarefas ou saldos. Imagens padrão são por categoria, não fotografias individuais. Fotos reais usam o bucket existente e suas políticas; testar com responsável e integrante. Restaurar remove a substituição por título, mantendo imagens anteriores cadastradas na tarefa. Testar tarefas, semana e aprovações. Não publicar na main antes de validar.
