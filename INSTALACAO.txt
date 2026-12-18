@@ -1,4 +1,3 @@
-PS5 BANK 8.1.16 — Homologação funcional
-Base: 8.1.15. Layouts preservados. Extraia o ZIP e envie todos os arquivos à raiz do repositório de homologação, mantendo icons/. Nenhum SQL adicional necessário para estas correções. Não altere o banco. Após o deploy, feche e reabra o aplicativo.
-Correções: paginação de tarefas e sessões no painel inicial; contagem real de conquistas conforme permissões; mensagem de erro de notificações.
-Pendências: pausa, convites, notificações e demais funções dependentes do banco precisam de validação autenticada.
+PS5 BANK 8.1.17 — Correções de tarefas e saldo PS5
+Extraia e envie todos os arquivos ao repositório de homologação. Não exige SQL novo. Reabra o app após o deploy.
+Teste selecionar tarefa disponível como responsável e integrante, enviar evidência e conferir saldo pessoal na tela PS5. A RPC existente pode recusar responsáveis conforme permissões do banco; nesse caso registre a mensagem.
