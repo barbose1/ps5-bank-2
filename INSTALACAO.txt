@@ -1,1 +1,4 @@
-8.1.18 — Execute MIGRACAO_8.1.18.sql no SQL Editor do Supabase antes de publicar os arquivos web na branch de homologação. Não envie o SQL ao site. A migração adiciona uma tabela de imagens por título e RPC exclusiva de responsáveis. Não altera tarefas ou saldos. Imagens padrão são por categoria, não fotografias individuais. Fotos reais usam o bucket existente e suas políticas; testar com responsável e integrante. Restaurar remove a substituição por título, mantendo imagens anteriores cadastradas na tarefa. Testar tarefas, semana e aprovações. Não publicar na main antes de validar.
+1. Execute MIGRACAO_8.1.19.sql no Supabase.
+2. Atualize os arquivos web na branch de homologação, incluindo avatars/. Não publique main.
+3. Teste perfil, foto, avatar, tarefa vencida e arquivamento. Exclusão é lógica.
+Avatares são ilustrações SVG, não renderizações 3D. Testes autenticados pendentes.
