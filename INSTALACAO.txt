@@ -1,3 +1,28 @@
-8.1.21 — homologação parcial
-Execute MIGRACAO_8.1.21.sql no Supabase após confirmar que 8.1.19 já foi aplicada. Publique os arquivos web na branch de homologação. Não publique os SQL no site.
-Limitações: avatares 3D, limite semanal independente, verificação das RPCs de saldo e limites, animação no destinatário remoto e políticas RLS para tarefas rejeitadas ainda pendentes. Áudio depende do navegador ativo.
+PS5 BANK 8.1.22 — AJUSTE DE PERFIL E AVATARES
+Base: 8.1.21. As seis telas e a navegação continuam com o layout existente.
+
+INSTALAÇÃO
+1. Extraia este ZIP. No GitHub, atualize os arquivos web na mesma branch de homologação já utilizada.
+   Mantenha os nomes e caminhos existentes (incluindo icons/).
+2. Os 20 avatares estão incorporados ao index.html: NÃO existe uma pasta de avatares para subir.
+3. NÃO é necessário executar uma nova migração no Supabase para esta correção.
+   As migrações 8.1.19 e 8.1.21 estão incluídas apenas como registro da base.
+   Se já foram aplicadas, NÃO as execute novamente. Não publique SQL nem arquivos de instruções no site.
+   Se a função set_avatar_8119 ainda não estiver instalada, o salvamento do perfil não funcionará:
+   confirme antes de alterar o banco.
+4. Depois do deploy, feche e reabra o app conectado à internet para atualizar o cache PWA.
+   Não é necessário apagar dados, contas, saldos ou histórico. Não substitua a branch main sem autorização.
+
+TESTE NO APP
+- Abra Meu perfil no canto superior direito.
+- Escolha um avatar 3D ou uma foto (câmera/galeria, até 5 MB).
+- Toque em Salvar perfil. O código confirma a alteração no banco antes de fechar.
+- Confira o mesmo avatar no cabeçalho, na lista Família e em tarefas atribuídas quando o perfil estiver acessível.
+- Saia e entre na conta novamente. Confira se o avatar permanece salvo.
+- Teste remover foto ou avatar.
+
+ESCOPO
+Cinco retratos extraídos diretamente da imagem de referência aprovada (incluindo Camila); 15 novas opções 3D.
+Os identificadores anteriores foram mantidos; usuários com preset 8119 verão o personagem correspondente novo.
+O sistema respeita as permissões existentes do Supabase. A visibilidade dos avatares de outras contas depende das políticas RLS/Storage existentes.
+As demais correções da 8.1.21 foram conservadas; não houve alteração das funções de saldo, limites ou sessões no banco.

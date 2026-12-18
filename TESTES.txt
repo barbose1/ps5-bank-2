@@ -1,1 +1,8 @@
-Sintaxe JavaScript validada com node --check. SQL e integração não executados no Supabase.
+PS5 BANK 8.1.22 — RELATÓRIO DE VERIFICAÇÃO
+- 20 imagens WebP únicas, embutidas, todas decodificadas: OK.
+- Cinco imagens recortadas da referência aprovada; 15 opções novas 3D: conferência visual da galeria OK.
+- Sintaxe dos scripts inline e sw.js (Node --check): OK.
+- Seis telas presentes, navegação byte a byte igual à 8.1.21: OK.
+- Simulação automatizada da lógica de perfil (DOM e Supabase simulados): avatar antigo (coroa), seleção, salvamento, leitura de confirmação, falha de RPC, alteração não confirmada, remoção, foto da galeria, sincronização de superfícies, saída e novo login: OK.
+- Cache PWA: versão atualizada.
+- Teste visual em navegador real/PWA Android e conexão ao Supabase de produção: NÃO executados neste ambiente. Necessária homologação no aparelho e permissões reais.
