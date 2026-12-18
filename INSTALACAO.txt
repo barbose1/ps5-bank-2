@@ -1,2 +1,3 @@
-PS5 BANK 8.1.20 — correção de avatares
-Substitua os arquivos da aplicação na branch de homologação, mantendo a pasta icons/. Os 20 avatares estão incorporados ao index.html. Não é necessário subir pasta avatars/. Se a migração 8.1.19 já foi aplicada, não execute novamente. Caso contrário, revise a migração incluída antes de aplicar. Atualize a página após o deploy.
+8.1.21 — homologação parcial
+Execute MIGRACAO_8.1.21.sql no Supabase após confirmar que 8.1.19 já foi aplicada. Publique os arquivos web na branch de homologação. Não publique os SQL no site.
+Limitações: avatares 3D, limite semanal independente, verificação das RPCs de saldo e limites, animação no destinatário remoto e políticas RLS para tarefas rejeitadas ainda pendentes. Áudio depende do navegador ativo.

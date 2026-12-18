@@ -1,1 +1,1 @@
-20 SVGs validados como XML e incorporados; scripts HTML verificados com node --check. Sem teste autenticado no Supabase ou Vercel.
+Sintaxe JavaScript validada com node --check. SQL e integração não executados no Supabase.
