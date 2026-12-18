@@ -1,4 +1,2 @@
-1. Execute MIGRACAO_8.1.19.sql no Supabase.
-2. Atualize os arquivos web na branch de homologação, incluindo avatars/. Não publique main.
-3. Teste perfil, foto, avatar, tarefa vencida e arquivamento. Exclusão é lógica.
-Avatares são ilustrações SVG, não renderizações 3D. Testes autenticados pendentes.
+PS5 BANK 8.1.20 — correção de avatares
+Substitua os arquivos da aplicação na branch de homologação, mantendo a pasta icons/. Os 20 avatares estão incorporados ao index.html. Não é necessário subir pasta avatars/. Se a migração 8.1.19 já foi aplicada, não execute novamente. Caso contrário, revise a migração incluída antes de aplicar. Atualize a página após o deploy.

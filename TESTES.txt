@@ -1,1 +1,1 @@
-Validação estática: node --check. Testes reais pendentes.
+20 SVGs validados como XML e incorporados; scripts HTML verificados com node --check. Sem teste autenticado no Supabase ou Vercel.
