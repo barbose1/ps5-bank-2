@@ -631,11 +631,23 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #passwordDialog823 #passwordStatus823[data-error="true"]{color:#ffcea2}
 #passwordDialog823 #passwordStatus823:empty{display:none}
 #passwordDialog823 #passwordSave823,#passwordDialog823 #passwordSend823{background:#0b513e!important;border:1px solid #6bdf9c!important;color:#f0fff7!important;box-shadow:none!important}
+</style><style id="installation8124">
+/* 8.1.24 — instalação PWA, somente login, perfil e diálogo próprio. */
+#login #installLogin824,#profile819 #installProfile824{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;min-height:44px!important;padding:10px 12px!important;box-sizing:border-box;color:#b5faff!important;background:linear-gradient(110deg,#0a3444,#13304c)!important;border:1px solid #45bddc!important;border-radius:14px!important;box-shadow:none!important;font-weight:700;cursor:pointer;}
+#login #installLogin824{margin:8px 0 0!important;}
+#profile819 #installProfile824{margin:0 0 12px!important;font-size:14px!important;}
+#login #installLogin824[hidden],#profile819 #installProfile824[hidden]{display:none!important;}
+#installDialog824{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,440px)!important;max-width:calc(100vw - 24px)!important;max-height:85vh!important;max-height:85dvh!important;overflow:auto!important;box-sizing:border-box;padding:24px!important;background:linear-gradient(145deg,#10283b,#11192e)!important;border:1px solid #45bddc!important;border-radius:22px!important;box-shadow:0 0 28px #16d9ff44!important;color:#f0fbff!important;text-align:left!important;font-size:16px!important;}
+#installDialog824:not([open]){display:none!important;}
+#installDialog824::backdrop{background:#020914cf;backdrop-filter:blur(5px);}
+#installDialog824 h2{margin:0 0 12px;font-size:22px;line-height:1.2;color:#e9faff;}
+#installDialog824 p{margin:0 0 12px;line-height:1.45;color:#c9e8f2;}
+#installDialog824 button{width:100%;min-height:44px;margin:4px 0 0;}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 <span class="brand-bank">BANK</span></b><small>EXPERIÊNCIA FAMILIAR · 8.1</small></div></div><div class="head-actions"><button id="notificationShortcut" class="header-icon" type="button" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button id="profileShortcut" class="header-icon" type="button" aria-label="Meu perfil" title="Meu perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button></div></header>
 <div id="message" role="status" aria-live="polite"></div>
-<section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
+<section id="login" class="card login"><div class="logo">P5</div><div class="eyebrow" style="text-align:center">ACESSO FAMILIAR SEGURO</div><h1>Seu jogo.<br><span class="cyan">Suas conquistas.</span></h1><p>Entre com sua conta familiar.</p><label>E-mail ou usuário</label><input id="identifier" type="text" autocomplete="username" placeholder="Seu e-mail ou usuário"><label>Senha</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="togglePassword" class="secondary eye-btn" aria-label="Mostrar senha" title="Mostrar senha">◉</button></div><button id="loginBtn" style="width:100%">Entrar na minha conta</button><button type="button" id="recoverBtn" class="secondary" style="width:100%">Recuperar senha</button><button id="installLogin824" type="button" class="secondary"><span aria-hidden="true">↓</span> Instalar PS5 BANK</button><p class="small">Crianças: use o nome de usuário. Responsáveis: use o e-mail cadastrado.</p></section>
 <main id="app" class="hidden">
 <section class="card home-headline" id="inicio">
  <div class="home-section-title"><div><div class="home-section-icon"><svg viewBox="0 0 48 48"><path d="M5 22 24 6l19 16v21H29V29H19v14H5z"/></svg></div><div><h1>Início</h1><p>Visão geral da família e suas conquistas</p></div></div><a class="home-manage-family" href="#familyCard">♧ &nbsp; Gerenciar família</a></div>
@@ -702,7 +714,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section class="card" id="profilePersonalization"><div class="row"><h2>🧑‍🚀 MEU AVATAR</h2><span class="pill">PERSONALIZE SEU PERFIL</span></div><div class="row" style="justify-content:flex-start"><div id="myAvatarPreview" class="avatar">🎮</div><div style="flex:1;min-width:180px"><b id="avatarOwnerName">Meu perfil</b><p class="small">Escolha um personagem ou envie uma foto sua pelo celular.</p></div></div><button type="button" id="openProfileLegacy8122">Escolher foto ou avatar</button><div hidden><div class="avatar-options" id="avatarChoices"><button type="button" class="avatar-choice" data-avatar="preset:controller" aria-label="Controle">🎮</button><button type="button" class="avatar-choice" data-avatar="preset:robot" aria-label="Robô">🤖</button><button type="button" class="avatar-choice" data-avatar="preset:star" aria-label="Estrela">⭐</button><button type="button" class="avatar-choice" data-avatar="preset:rocket" aria-label="Foguete">🚀</button><button type="button" class="avatar-choice" data-avatar="preset:gamepad" aria-label="Gamepad">🕹️</button><button type="button" class="avatar-choice" data-avatar="preset:crown" aria-label="Coroa">👑</button></div><label for="avatarFile">Ou carregar foto da câmera/galeria</label><input id="avatarFile" type="file" accept="image/*"><p class="upload-note">Imagem JPG, PNG ou WEBP, até 5 MB. Visível apenas para a família conectada.</p><button id="saveAvatarBtn">Salvar meu avatar</button></div></section>
 <nav class="family-nav" id="familyNav"><a href="#inicio"><span><svg viewBox="0 0 48 48"><path d="M5 22 24 6l19 16v21H29V29H19v14H5z"/></svg></span>Início</a><a href="#tasksCard"><span><svg viewBox="0 0 48 48"><path d="M24 3 30 18 45 24 30 30 24 45 18 30 3 24 18 18z"/></svg></span>Tarefas</a><a href="#approvalCard" data-parent-only="true"><span><svg viewBox="0 0 48 48"><path d="m24 4 17 7v12c0 11-7 18-17 22C14 41 7 34 7 23V11z"/><path d="m15 24 6 6 13-14"/></svg></span>Aprovações</a><a href="#weeklyCalendarCard"><span><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M15 4v10m18-10v10M6 19h36M14 26h5m5 0h5m5 0h3M14 34h5m5 0h5"/></svg></span>Semana</a><a href="#ps5"><span><svg viewBox="0 0 48 48"><path d="M14 15h20c7 0 10 6 11 16 .5 5-4 8-8 5l-7-6H18l-7 6c-4 3-9 0-8-5 1-10 4-16 11-16z"/><path d="M14 21v10m-5-5h10m12-2h.1m6 6h.1"/></svg></span>PS5</a><a href="#familyCard"><span><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="7"/><circle cx="9" cy="20" r="5"/><circle cx="39" cy="20" r="5"/><path d="M10 42v-4c0-8 6-13 14-13s14 5 14 13v4M2 41v-4c0-5 3-8 8-8m36 12v-4c0-5-3-8-8-8"/></svg></span>Família</a></nav>
 </main><div class="footer">PS5 BANK 8.1 · EXPERIÊNCIA FAMILIAR · HOMOLOGAÇÃO</div></div>
-<dialog id="profile819" aria-labelledby="profileTitle8122"><div class="profile-title8122"><h2 id="profileTitle8122"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8.5" r="3"/><path d="M5.5 19a7 7 0 0 1 13 0"/></svg>Meu perfil</h2><button id="close819" type="button" aria-label="Fechar perfil">×</button></div><div id="preview819" class="avatar" aria-label="Prévia do avatar"></div><h2 id="name819"></h2><p id="role819"></p><button type="button" id="changePassword823">Alterar senha</button><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>Tirar foto<input id="camera819" type="file" accept="image/*" capture="user"></label><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 18 6-6 4 4 4-5 4 5"/></svg>Escolher foto da galeria<input id="gallery819" type="file" accept="image/*"></label><h3>Escolher avatar</h3><div id="avatars819" role="group" aria-label="Avatares disponíveis"></div><button id="remove819" type="button">Remover foto ou avatar</button><div class="profile-footer8122"><button id="save819" type="button">Salvar perfil</button><p id="err819" role="status" aria-live="polite"></p></div></dialog>
+<dialog id="profile819" aria-labelledby="profileTitle8122"><div class="profile-title8122"><h2 id="profileTitle8122"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8.5" r="3"/><path d="M5.5 19a7 7 0 0 1 13 0"/></svg>Meu perfil</h2><button id="close819" type="button" aria-label="Fechar perfil">×</button></div><div id="preview819" class="avatar" aria-label="Prévia do avatar"></div><h2 id="name819"></h2><p id="role819"></p><button type="button" id="changePassword823">Alterar senha</button><button id="installProfile824" type="button" class="secondary"><span aria-hidden="true">↓</span> Instalar PS5 BANK</button><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>Tirar foto<input id="camera819" type="file" accept="image/*" capture="user"></label><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 18 6-6 4 4 4-5 4 5"/></svg>Escolher foto da galeria<input id="gallery819" type="file" accept="image/*"></label><h3>Escolher avatar</h3><div id="avatars819" role="group" aria-label="Avatares disponíveis"></div><button id="remove819" type="button">Remover foto ou avatar</button><div class="profile-footer8122"><button id="save819" type="button">Salvar perfil</button><p id="err819" role="status" aria-live="polite"></p></div></dialog>
 <dialog id="passwordDialog823" aria-labelledby="passwordTitle823">
   <h2 id="passwordTitle823">Segurança da conta</h2>
   <p id="passwordIntro823" class="small"></p>
@@ -733,12 +745,63 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <p id="passwordStatus823" role="status" aria-live="polite"></p>
   <button id="passwordClose823" type="button" class="secondary">Voltar</button>
 </dialog>
+<dialog id="installDialog824" aria-labelledby="installTitle824" aria-describedby="installHelp824">
+  <h2 id="installTitle824">Instalar PS5 BANK</h2>
+  <p id="installHelp824">Abra o menu do navegador e procure a opção de instalar o aplicativo.</p>
+  <p>Se já estiver instalado, procure o ícone PS5 BANK na tela inicial do dispositivo.</p>
+  <button id="installClose824" type="button" class="secondary">Entendi</button>
+</dialog>
 <script>
 // PWA install support (requires HTTPS hosting).
 let deferredInstallPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installApp');if(b)b.classList.remove('hidden');});
-window.addEventListener('appinstalled',()=>{const b=document.getElementById('installApp');if(b)b.classList.add('hidden');deferredInstallPrompt=null;});
-document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=8123',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));});
+let installing824=false,installed824=false;
+const installedMode824=window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay), (display-mode: fullscreen)');
+const installButtons824=()=>['installLogin824','installProfile824'].map(id=>document.getElementById(id)).filter(Boolean);
+function syncInstall824(){
+ const hidden=installed824||installedMode824.matches||navigator.standalone===true;
+ for(const button of installButtons824()){button.hidden=hidden;button.disabled=installing824;}
+}
+function showInstallHelp824(){
+ const dialog=document.getElementById('installDialog824');
+ const help=document.getElementById('installHelp824');
+ const ua=navigator.userAgent||'';
+ const ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ help.textContent=ios
+  ?'No iPhone ou iPad: abra este site no Safari, toque em Compartilhar, escolha “Adicionar à Tela de Início” e confirme.'
+  :/Android/i.test(ua)
+  ?'No Chrome para Android: toque nos três pontos (⋮), escolha “Instalar app” ou “Adicionar à tela inicial” e confirme. Se estiver em outro navegador, abra este site no Chrome.'
+  :'Abra o menu do navegador ou procure o ícone de instalação na barra de endereço. Escolha “Instalar aplicativo”, se disponível. No Chrome ou Edge, você também pode procurar a opção de instalar no menu.';
+ if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}
+ else window.alert(help.textContent);
+}
+async function install824(){
+ if(installing824||installed824||installedMode824.matches||navigator.standalone===true)return;
+ const prompt=deferredInstallPrompt;
+ if(!prompt){showInstallHelp824();return;}
+ deferredInstallPrompt=null;installing824=true;syncInstall824();
+ try{
+  await prompt.prompt();
+  const choice=await prompt.userChoice;
+  if(choice&&choice.outcome==='accepted')installed824=true;
+ }catch(error){if(!installed824)showInstallHelp824();}
+ finally{installing824=false;syncInstall824();}
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ syncInstall824();
+});
+window.addEventListener('appinstalled',()=>{
+ installed824=true;deferredInstallPrompt=null;syncInstall824();
+});
+if(typeof installedMode824.addEventListener==='function')installedMode824.addEventListener('change',syncInstall824);
+else if(typeof installedMode824.addListener==='function')installedMode824.addListener(syncInstall824);
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const button of installButtons824())button.addEventListener('click',install824);
+ document.getElementById('installClose824').addEventListener('click',()=>document.getElementById('installDialog824').close());
+ syncInstall824();
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=8124',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));
+});
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
 const passwordBootUrl823=new URL(location.href),passwordBootHash823=new URLSearchParams(passwordBootUrl823.hash.slice(1));
