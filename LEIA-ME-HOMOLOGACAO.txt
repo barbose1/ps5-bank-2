@@ -1,0 +1,22 @@
+PS5 BANK 8.1 — PACOTE DE HOMOLOGAÇÃO DA TELA INÍCIO
+
+OBJETIVO
+Testar a primeira tela com a nova identidade visual: azul profundo, ciano, azul elétrico e roxo neon. As demais áreas permanecem com a estrutura funcional anterior e não são consideradas aprovadas visualmente nesta entrega.
+
+CONTEÚDO
+- index.html: aplicativo com a tela Início redesenhada por estilos, mantendo os identificadores e integrações existentes.
+- manifest.webmanifest, sw.js e ícones: suporte PWA para ambiente HTTPS.
+
+TESTE
+1. Faça upload dos arquivos mantendo a estrutura de pastas.
+2. Publique somente em uma prévia/ambiente de homologação, nunca em produção.
+3. Abra pelo HTTPS e entre com uma conta já existente.
+4. Confira os dados reais, navegação, carregamento, tarefas, aprovações e sessão PS5.
+5. Teste visualmente a tela Início em celular.
+
+SEGURANÇA E LIMITES
+- Não contém migração SQL.
+- Não altera tabelas, saldos, tarefas, sessões, permissões ou políticas do Supabase.
+- Não publicar na branch main nem no Vercel Production sem autorização expressa.
+- A conexão Supabase existente no index.html foi mantida; use somente a chave pública já configurada no projeto.
+- A validação feita neste pacote é estática; login, operações ao vivo e instalação PWA precisam ser testados no ambiente HTTPS.

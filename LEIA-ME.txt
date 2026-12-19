@@ -1,25 +1,25 @@
-PS5 BANK 8.0 — FUTURISTA FINAL (PACOTE PWA)
+PS5 BANK 8.1 — PACOTE DE INSTALAÇÃO
+Página inicial reconstruída conforme a referência visual aprovada.
 
 CONTEÚDO
-- index.html: aplicação PS5 BANK, preservando a estrutura funcional e os seis módulos.
-- manifest.webmanifest, sw.js e icons/: instalação como aplicativo (PWA).
-- PS5_BANK_8.0_MIGRACAO_ADITIVA.sql: migração opcional do Supabase.
+- index.html: aplicação e página inicial com elementos HTML/CSS.
+- manifest.webmanifest: configuração de instalação PWA.
+- sw.js: cache e atualização do aplicativo.
+- icons/: ícones do aplicativo.
+- images/: imagem auxiliar do controle PlayStation.
 
-VISUAL
-A interface recebeu acabamento futurista neon azul/ciano com acentos violeta, cartões escuros, brilho controlado e navegação mobile. As imagens enviadas foram tratadas como referências de estilo; telas de outros produtos não foram copiadas como funcionalidades.
+INSTALAÇÃO / ATUALIZAÇÃO
+1. Faça backup dos arquivos atualmente publicados.
+2. Extraia este ZIP.
+3. Envie o conteúdo da pasta PS5_BANK_8.1 para a raiz do projeto Vercel, substituindo os arquivos correspondentes.
+4. Faça o deploy pelo fluxo que você já utiliza.
+5. No Android, abra o site no Chrome, atualize a página e abra novamente o aplicativo instalado. Se o Chrome mantiver uma versão antiga, remova o atalho/app antigo e instale novamente.
 
-REGRAS PRESERVADAS NO CÓDIGO-BASE
-- Seis abas: Início, Tarefas, Aprovações, Semana, PS5 e Família.
-- Conversão R$ 1,00 = 1 minuto de PS5.
-- Semana de domingo a sábado.
-- Evidência fotográfica opcional e fluxo de refazer tarefa rejeitada.
-
-INSTALAÇÃO
-1. Publique os arquivos da raiz deste pacote em hospedagem HTTPS (Vercel serve).
-2. Abra o domínio no Chrome/Android.
-3. Use “Instalar app” na interface ou menu do Chrome > Instalar app/Adicionar à tela inicial.
-
-ATENÇÃO — NÃO É UMA HOMOLOGAÇÃO DE PRODUÇÃO
-Este pacote é instalável como PWA, mas não certifica a integração com o banco real. A migração SQL NÃO foi executada nem validada contra o Supabase ao vivo. Faça backup, revise a migração em ambiente de teste e valide login, permissões/RLS, tarefas, aprovações/créditos, recorrência, evidências e sessões PS5 antes de liberar à família. Não execute SQL às cegas.
-
-A publicação Production mostrada no Vercel deve ser conferida no domínio final após substituir os arquivos. Este pacote, por si só, não altera GitHub, Vercel ou Supabase.
+IMPORTANTE
+- Mantém os seis acessos: Início, Tarefas, Aprovações, Semana, PS5 e Família.
+- A interface usa HTML/CSS; a imagem do controle é um recurso separado, não um print da tela usado como fundo.
+- Os indicadores são ligados às consultas já existentes do Supabase; nenhum saldo ou recompensa foi preenchido artificialmente.
+- Não inclui migração SQL porque esta entrega é visual/PWA e não solicita alteração de banco.
+- Nenhuma publicação foi feita no GitHub, Vercel ou Supabase.
+- Verificação estática: sintaxe do JavaScript inline validada e estrutura dos seis acessos conferida.
+- Limitação: não foi possível validar login, permissões e consultas no Supabase autenticado nem instalar no aparelho real a partir deste ambiente.
