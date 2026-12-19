@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111f"><meta name="description" content="PS5 BANK — sistema familiar de tarefas, recompensas e tempo de jogo."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>PS5 BANK 8.1 — Página inicial reconstruída</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('familyNav');if(nav){const links=[...nav.querySelectorAll('a')];const setActive=()=>{const hash=location.hash||'#inicio';links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===hash));};links.forEach(a=>a.addEventListener('click',()=>{setTimeout(setActive,0);}));window.addEventListener('hashchange',setActive);setActive();}});
 </script>
@@ -615,7 +615,23 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #tScreen .trow .task-avatar8122,#approvalScreen .arow .task-avatar8122{display:inline-grid!important;place-items:center;vertical-align:middle;border-radius:50%;width:1.45em!important;height:1.45em!important;overflow:hidden;flex:none;line-height:1;padding:0!important;margin:0!important}
 #tScreen .trow .task-avatar8122 img,#approvalScreen .arow .task-avatar8122 img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;border:0!important;margin:0!important;padding:0!important;display:block!important}
 #tScreen .trow .task-avatar8122 svg,#approvalScreen .arow .task-avatar8122 svg{width:100%!important;height:100%!important}
-#profilePersonalization>div[hidden]{display:none!important}</style></head>
+#profilePersonalization>div[hidden]{display:none!important}</style><style id="authentication8123">/* 8.1.23 - autenticação; não modifica as seis telas homologadas. */
+#profile819 #changePassword823{display:block!important;width:100%!important;min-height:42px!important;margin:10px 0 12px!important;padding:10px!important;color:#5bdae6!important;background:#071f26!important;border:1px solid #49c8d1!important;border-radius:12px!important;font-size:14px!important;box-shadow:none!important}
+#passwordDialog823{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,440px)!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 30px)!important;overflow:auto!important;box-sizing:border-box!important;background:#061f26!important;color:#f3fcff!important;border:1px solid #46c8c4!important;border-radius:22px!important;padding:20px!important;box-shadow:0 20px 60px #0009!important}
+#passwordDialog823::backdrop{background:#020914dc;backdrop-filter:blur(5px)}
+#passwordDialog823 h2{font-size:22px;margin:0 0 12px;color:#effdff}
+#passwordDialog823 p{line-height:1.5;color:#bed7df;font-size:14px}
+#passwordDialog823 label{display:block;color:#d2eff2;font-size:14px;margin:6px 0}
+#passwordDialog823 input:not([type=checkbox]){display:block;width:100%;background:#081b22;border:1px solid #367780;color:#fff;min-height:44px;font-size:16px}
+#passwordDialog823 button{display:block;width:100%;min-height:44px;margin:9px 0 0;font-size:15px;border-radius:12px}
+#passwordDialog823 [hidden]{display:none!important}
+#passwordDialog823 .passwordShow823{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-weight:500}
+#passwordDialog823 .passwordShow823 input{width:18px;height:18px;margin:0;accent-color:#47d9c8}
+#passwordDialog823 #passwordStatus823{margin:10px 0;color:#b9f6d5}
+#passwordDialog823 #passwordStatus823[data-error="true"]{color:#ffcea2}
+#passwordDialog823 #passwordStatus823:empty{display:none}
+#passwordDialog823 #passwordSave823,#passwordDialog823 #passwordSend823{background:#0b513e!important;border:1px solid #6bdf9c!important;color:#f0fff7!important;box-shadow:none!important}
+</style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">P5</div><div><b>PS5 <span class="brand-bank">BANK</span></b><small>EXPERIÊNCIA FAMILIAR · 8.1</small></div></div><div class="head-actions"><button id="notificationShortcut" class="header-icon" type="button" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button id="profileShortcut" class="header-icon" type="button" aria-label="Meu perfil" title="Meu perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button id="installApp" class="install-btn hidden" type="button">＋ Instalar app</button></div></header>
 <div id="message" role="status" aria-live="polite"></div>
@@ -686,15 +702,49 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section class="card" id="profilePersonalization"><div class="row"><h2>🧑‍🚀 MEU AVATAR</h2><span class="pill">PERSONALIZE SEU PERFIL</span></div><div class="row" style="justify-content:flex-start"><div id="myAvatarPreview" class="avatar">🎮</div><div style="flex:1;min-width:180px"><b id="avatarOwnerName">Meu perfil</b><p class="small">Escolha um personagem ou envie uma foto sua pelo celular.</p></div></div><button type="button" id="openProfileLegacy8122">Escolher foto ou avatar</button><div hidden><div class="avatar-options" id="avatarChoices"><button type="button" class="avatar-choice" data-avatar="preset:controller" aria-label="Controle">🎮</button><button type="button" class="avatar-choice" data-avatar="preset:robot" aria-label="Robô">🤖</button><button type="button" class="avatar-choice" data-avatar="preset:star" aria-label="Estrela">⭐</button><button type="button" class="avatar-choice" data-avatar="preset:rocket" aria-label="Foguete">🚀</button><button type="button" class="avatar-choice" data-avatar="preset:gamepad" aria-label="Gamepad">🕹️</button><button type="button" class="avatar-choice" data-avatar="preset:crown" aria-label="Coroa">👑</button></div><label for="avatarFile">Ou carregar foto da câmera/galeria</label><input id="avatarFile" type="file" accept="image/*"><p class="upload-note">Imagem JPG, PNG ou WEBP, até 5 MB. Visível apenas para a família conectada.</p><button id="saveAvatarBtn">Salvar meu avatar</button></div></section>
 <nav class="family-nav" id="familyNav"><a href="#inicio"><span><svg viewBox="0 0 48 48"><path d="M5 22 24 6l19 16v21H29V29H19v14H5z"/></svg></span>Início</a><a href="#tasksCard"><span><svg viewBox="0 0 48 48"><path d="M24 3 30 18 45 24 30 30 24 45 18 30 3 24 18 18z"/></svg></span>Tarefas</a><a href="#approvalCard" data-parent-only="true"><span><svg viewBox="0 0 48 48"><path d="m24 4 17 7v12c0 11-7 18-17 22C14 41 7 34 7 23V11z"/><path d="m15 24 6 6 13-14"/></svg></span>Aprovações</a><a href="#weeklyCalendarCard"><span><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M15 4v10m18-10v10M6 19h36M14 26h5m5 0h5m5 0h3M14 34h5m5 0h5"/></svg></span>Semana</a><a href="#ps5"><span><svg viewBox="0 0 48 48"><path d="M14 15h20c7 0 10 6 11 16 .5 5-4 8-8 5l-7-6H18l-7 6c-4 3-9 0-8-5 1-10 4-16 11-16z"/><path d="M14 21v10m-5-5h10m12-2h.1m6 6h.1"/></svg></span>PS5</a><a href="#familyCard"><span><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="7"/><circle cx="9" cy="20" r="5"/><circle cx="39" cy="20" r="5"/><path d="M10 42v-4c0-8 6-13 14-13s14 5 14 13v4M2 41v-4c0-5 3-8 8-8m36 12v-4c0-5-3-8-8-8"/></svg></span>Família</a></nav>
 </main><div class="footer">PS5 BANK 8.1 · EXPERIÊNCIA FAMILIAR · HOMOLOGAÇÃO</div></div>
-<dialog id="profile819" aria-labelledby="profileTitle8122"><div class="profile-title8122"><h2 id="profileTitle8122"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8.5" r="3"/><path d="M5.5 19a7 7 0 0 1 13 0"/></svg>Meu perfil</h2><button id="close819" type="button" aria-label="Fechar perfil">×</button></div><div id="preview819" class="avatar" aria-label="Prévia do avatar"></div><h2 id="name819"></h2><p id="role819"></p><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>Tirar foto<input id="camera819" type="file" accept="image/*" capture="user"></label><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 18 6-6 4 4 4-5 4 5"/></svg>Escolher foto da galeria<input id="gallery819" type="file" accept="image/*"></label><h3>Escolher avatar</h3><div id="avatars819" role="group" aria-label="Avatares disponíveis"></div><button id="remove819" type="button">Remover foto ou avatar</button><div class="profile-footer8122"><button id="save819" type="button">Salvar perfil</button><p id="err819" role="status" aria-live="polite"></p></div></dialog><script>
+<dialog id="profile819" aria-labelledby="profileTitle8122"><div class="profile-title8122"><h2 id="profileTitle8122"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8.5" r="3"/><path d="M5.5 19a7 7 0 0 1 13 0"/></svg>Meu perfil</h2><button id="close819" type="button" aria-label="Fechar perfil">×</button></div><div id="preview819" class="avatar" aria-label="Prévia do avatar"></div><h2 id="name819"></h2><p id="role819"></p><button type="button" id="changePassword823">Alterar senha</button><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>Tirar foto<input id="camera819" type="file" accept="image/*" capture="user"></label><label class="pick819"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 18 6-6 4 4 4-5 4 5"/></svg>Escolher foto da galeria<input id="gallery819" type="file" accept="image/*"></label><h3>Escolher avatar</h3><div id="avatars819" role="group" aria-label="Avatares disponíveis"></div><button id="remove819" type="button">Remover foto ou avatar</button><div class="profile-footer8122"><button id="save819" type="button">Salvar perfil</button><p id="err819" role="status" aria-live="polite"></p></div></dialog>
+<dialog id="passwordDialog823" aria-labelledby="passwordTitle823">
+  <h2 id="passwordTitle823">Segurança da conta</h2>
+  <p id="passwordIntro823" class="small"></p>
+  <form id="passwordRequest823" hidden>
+    <label for="passwordEmail823">E-mail cadastrado</label>
+    <input id="passwordEmail823" type="email" autocomplete="email" required placeholder="Seu e-mail">
+    <p class="small">Quem entra com nome de usuário precisa usar o e-mail associado à sua conta. Se não tiver acesso, peça ajuda a um responsável.</p>
+    <button type="submit" id="passwordSend823">Enviar link de recuperação</button>
+  </form>
+  <form id="passwordUpdate823" hidden>
+    <div id="passwordCurrentRow823" hidden>
+      <label for="passwordCurrent823">Senha atual</label>
+      <input id="passwordCurrent823" type="password" autocomplete="current-password">
+    </div>
+    <label for="passwordNew823">Nova senha</label>
+    <input id="passwordNew823" type="password" autocomplete="new-password" minlength="8" required placeholder="Pelo menos 8 caracteres">
+    <label for="passwordConfirm823">Confirmar nova senha</label>
+    <input id="passwordConfirm823" type="password" autocomplete="new-password" minlength="8" required>
+    <label class="passwordShow823"><input id="passwordShow823" type="checkbox"> Mostrar senhas</label>
+    <div id="passwordNonceRow823" hidden>
+      <p class="small">O Supabase exige uma confirmação adicional. Solicite o código para o e-mail ou telefone da conta.</p>
+      <button type="button" id="passwordNonceSend823" class="secondary">Enviar código de confirmação</button>
+      <label for="passwordNonce823">Código recebido</label>
+      <input id="passwordNonce823" type="text" autocomplete="one-time-code" inputmode="numeric">
+    </div>
+    <button type="submit" id="passwordSave823">Salvar nova senha</button>
+  </form>
+  <p id="passwordStatus823" role="status" aria-live="polite"></p>
+  <button id="passwordClose823" type="button" class="secondary">Voltar</button>
+</dialog>
+<script>
 // PWA install support (requires HTTPS hosting).
 let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installApp');if(b)b.classList.remove('hidden');});
 window.addEventListener('appinstalled',()=>{const b=document.getElementById('installApp');if(b)b.classList.add('hidden');deferredInstallPrompt=null;});
-document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=8122',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('installApp');if(b)b.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Para instalar: abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;b.classList.add('hidden');});if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=8123',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));});
 const SUPABASE_URL="https://zqjaddevylvvmpdxoqjl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_q2NhP6fgJi2GhFU8JfxkDw_qbZ7IgeV";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const passwordBootUrl823=new URL(location.href),passwordBootHash823=new URLSearchParams(passwordBootUrl823.hash.slice(1));
+let passwordGate823=passwordBootUrl823.searchParams.get('recuperar')==='1'||passwordBootUrl823.searchParams.get('type')==='recovery'||passwordBootHash823.get('type')==='recovery'||passwordBootHash823.get('error_code')==='otp_expired'||passwordBootUrl823.searchParams.get('error_code')==='otp_expired';
+try{passwordGate823=passwordGate823||sessionStorage.getItem('ps5bank.password-recovery.v823')==='1'}catch{}
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true}});
 let user=null,profile=null,profiles=[],tasks=[],isParent=false,loadVersion=0,selectedAvatar="preset:controller",activeSession=null,sessionPollHandle=null,countdownHandle=null,lastSessionAlertId=null;
 const $=id=>document.getElementById(id);
 const money=c=>(Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -814,6 +864,7 @@ async function loadV6Notifications(){
 }
 
 async function load(){
+ if(passwordGate823)return;
  const version=++loadVersion;
  try{
   const {data:au,error:ae}=await db.auth.getUser();if(ae)throw ae;if(version!==loadVersion)return;user=au.user;
@@ -910,6 +961,7 @@ window.submitTask=async id=>{
 window.approveTask=async id=>{try{let {error}=await db.rpc('approve_task',{p_task_id:id});if(error)throw error;msg('Tarefa aprovada e crédito lançado!');await load();}catch(e){msg(e.message,true);}};
 window.rejectTask=async id=>{try{let reason=prompt('Motivo da rejeição (opcional):')||null;let {error}=await db.rpc('reject_task',{p_task_id:id,p_reason:reason});if(error)throw error;msg('Tarefa rejeitada.');await loadTasks();}catch(e){msg(e.message,true);}};
 $('loginBtn').onclick=async()=>{
+ if(passwordGate823)return;
  let b=$('loginBtn');busy(b,true);
  try{
   const identifier=$('identifier').value.trim();
@@ -934,7 +986,7 @@ $('loginBtn').onclick=async()=>{
   await load();
   msg('Login realizado com sucesso!');
  }catch(e){msg(e.message||'Não foi possível entrar.',true);}
- finally{busy(b,false,'Entrar na minha conta');}
+ finally{$('password').value='';busy(b,false,'Entrar na minha conta');}
 };
 $('togglePassword').onclick=()=>{
  const field=$('password'),show=field.type==='password';
@@ -942,17 +994,6 @@ $('togglePassword').onclick=()=>{
  $('togglePassword').textContent=show?'◎':'◉';
  $('togglePassword').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
  $('togglePassword').title=show?'Ocultar senha':'Mostrar senha';
-};
-$('recoverBtn').onclick=async()=>{
- const email=$('identifier').value.trim();
- if(!email||!email.includes('@')){msg('Digite o e-mail cadastrado no campo acima para receber o link de recuperação.',true);$('identifier').focus();return;}
- const b=$('recoverBtn');busy(b,true);
- try{
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
-  if(error)throw error;
-  msg('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação. Verifique também o spam.');
- }catch(e){msg(e.message||'Não foi possível solicitar a recuperação.',true);}
- finally{busy(b,false,'Recuperar senha');}
 };
 $('saveChildEmailBtn').onclick=async()=>{
  const b=$('saveChildEmailBtn');busy(b,true);
@@ -1013,9 +1054,6 @@ $('repeatWeekly').onchange=()=>{$('weeklyDayArea').classList.toggle('hidden',!$(
 $('archiveWeekBtn').onclick=async()=>{const b=$('archiveWeekBtn');if(!confirm('Arquivar a semana atual? Isso só será permitido se todas as tarefas estiverem aprovadas.'))return;busy(b,true);try{const {error}=await db.rpc('archive_completed_task_week',{p_week_start:weekStartLocal()});if(error)throw error;msg('Semana arquivada com sucesso. O histórico foi preservado.');await loadWeeklyCalendar();}catch(e){msg(e.message,true);}finally{busy(b,false,'Arquivar semana concluída');}};
 $('startSession').onclick=async()=>{let b=$('startSession');busy(b,true);try{const {data,error}=await db.rpc('start_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão iniciada. O banco está controlando o tempo autorizado.';if(data&&typeof data==='object'&&data.message)$('sessionInfo').textContent=data.message;await refreshActiveSession();startSessionDisplay();msg('Sessão PS5 iniciada! O contador regressivo está ativo.');signal8121(true);}catch(e){msg(e.message,true);}finally{busy(b,false,'▶ Iniciar sessão');}};
 $('stopSession').onclick=async()=>{let b=$('stopSession');busy(b,true);try{const {data,error}=await db.rpc('stop_ps5_session');if(error)throw error;$('sessionInfo').textContent='Sessão encerrada. Tempo contabilizado pelo banco.';if(typeof data==='number')$('sessionInfo').textContent+=` Tempo cobrado: ${Math.floor(data/60)} min ${data%60} s.`;activeSession=null;paintSessionTimer();msg('Sessão encerrada e tempo contabilizado.');signal8121(false);await load();}catch(e){msg(e.message,true);}finally{busy(b,false,'■ Encerrar sessão');}};
-db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){loadVersion++;user=null;profile=null;profiles=[];tasks=[];resetAvatars8122();$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}else if(event==='SIGNED_IN'){setTimeout(()=>load().catch(e=>msg(e.message||'Não foi possível carregar a conta.',true)),0);}});
-(async()=>{try{await load();}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true);}})();
-
 let p2rows=[],p2expanded=false,p2settings=null,p2loading=false;
 function p2paint(){if(!document.body.classList.contains('ps5-view'))return;const a=activeSession;const rem=a?Math.max(0,(Date.parse(a.started_at)+a.max_seconds*1000-Date.now())/1000):0; $('p2time').textContent=a?formatCountdown(rem):$('gameBalance2').textContent;$('p2timeLabel').textContent=a?'Tempo restante da sessão':'Seu saldo disponível';$('p2state').textContent=a?'Sessão ativa':'Sem sessão ativa';$('p2ring').style.setProperty('--progress',(a?100*rem/a.max_seconds:0)+'%');$('p2start').disabled=!!a;$('p2start').hidden=!!a;$('p2stop').hidden=!a;$('p2pause').hidden=!a;$('p2stop').disabled=!a;$('p2balance').textContent=$('gameBalance2').textContent;$('p2personal').textContent=$('gameBalance2').textContent;const cap=parseInt($('dayLimit').textContent);$('p2cap').textContent=$('dayLimit').textContent; if(p2settings){$('p2weekday').textContent=p2settings.weekday_ps5_minutes+' min/dia';$('p2weekend').textContent=p2settings.weekend_ps5_minutes+' min/dia';}const now=new Date(),day=new Date(now.getFullYear(),now.getMonth(),now.getDate()),week=new Date(day);week.setDate(day.getDate()-day.getDay());const used=p2rows.filter(r=>r.status==='completed'&&Date.parse(r.started_at)>=+day).reduce((n,r)=>n+Number(r.seconds_used||0),0)+(a&&Date.parse(a.started_at)>=+day?Math.max(0,a.max_seconds-rem):0);$('p2used').textContent=Math.floor(used/60)+' min usadas';$('p2left').textContent=Number.isFinite(cap)?Math.max(0,Math.floor(cap-used/60))+' min restantes':'—';$('p2bar').style.width=(cap?Math.min(100,used/60/cap*100):0)+'%';const count=p2rows.filter(r=>r.status==='completed'&&Date.parse(r.started_at)>=+week).length;$('p2achievement').textContent=count>=3?'Jogador Responsável · '+count+' sessões concluídas':count+' de 3 sessões concluídas';}
 async function p2load(){if(!user||p2loading)return;p2loading=true;try{const [r,f]=await Promise.all([db.from('ps5_sessions').select('started_at,ended_at,seconds_used,status').order('started_at',{ascending:false}).limit(1000),db.from('family_settings').select('weekday_ps5_minutes,weekend_ps5_minutes').limit(1).maybeSingle()]);if(r.error)throw r.error;if(f.error)throw f.error;p2rows=r.data||[];p2settings=f.data;const body=$('p2history');body.replaceChildren();for(const x of p2rows.slice(0,p2expanded?1000:3)){const tr=document.createElement('tr');const start=new Date(x.started_at),end=x.ended_at?new Date(x.ended_at):null;for(const v of [start.toLocaleDateString('pt-BR'),start.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),end?end.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—',Math.floor(x.seconds_used/60)+' min',x.status==='completed'?'Concluída':x.status==='active'?'Ativa':x.status]){const td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr)}$('p2notice').textContent='Histórico conforme permissões da conta. Pausa indisponível nesta versão.';p2paint()}catch(e){$('p2notice').textContent='Não foi possível consultar o histórico: '+e.message}finally{p2loading=false}}
@@ -1204,4 +1242,222 @@ function decision8121(title,body,reason=false){return new Promise(resolve=>{cons
 let audio8121;document.addEventListener('pointerdown',()=>{try{audio8121 ||= new (window.AudioContext||window.webkitAudioContext)();audio8121.resume()}catch{}},{passive:true});
 function signal8121(start){try{navigator.vibrate?.(start?[100,70,100]:[300,100,300]);if(!audio8121||audio8121.state!=='running')return;[0,.22].forEach((t,i)=>{const o=audio8121.createOscillator(),g=audio8121.createGain();o.frequency.value=start?440+i*220:660-i*220;g.gain.value=.12;o.connect(g);g.connect(audio8121.destination);o.start(audio8121.currentTime+t);o.stop(audio8121.currentTime+t+.18)})}catch{}}
 function celebrate8121(text){const e=document.createElement('div');e.id='celebrate8121';e.textContent='🏆 '+text;document.body.append(e);setTimeout(()=>e.remove(),2100);signal8121(true)}
+
+// Password recovery and changes use Supabase Auth only; never a public admin reset.
+const passwordGateKey823='ps5bank.password-recovery.v823';
+let passwordMode823='closed',passwordOwner823=null,passwordBusy823=false,passwordRecoveryEpoch823=0,passwordProof823=null,passwordFinish823=false;
+function passwordReadGate823(){try{return sessionStorage.getItem(passwordGateKey823)==='1'}catch{return false}}
+function passwordWriteGate823(on){try{if(on)sessionStorage.setItem(passwordGateKey823,'1');else sessionStorage.removeItem(passwordGateKey823)}catch{}}
+function passwordStatus823(text,error=false){const el=$('passwordStatus823');el.textContent=text;el.dataset.error=String(error)}
+function passwordClearSecrets823(){for(const id of ['passwordCurrent823','passwordNew823','passwordConfirm823','passwordNonce823'])$(id).value='';$('passwordShow823').checked=false;for(const id of ['passwordCurrent823','passwordNew823','passwordConfirm823'])$(id).type='password'}
+function passwordSetBusy823(b){passwordBusy823=b;for(const id of ['passwordSend823','passwordSave823','passwordNonceSend823','passwordClose823'])$(id).disabled=b}
+function passwordShow823(mode,detail=''){
+  passwordMode823=mode;
+  const request=mode==='request',change=mode==='change',recovery=mode==='recovery',editing=change||recovery;
+  const labels={
+    request:['Recuperar senha','Informe o e-mail cadastrado para receber o link de recuperação.'],
+    sent:['Verifique seu e-mail','Se o endereço estiver cadastrado e apto a receber mensagens, enviaremos as instruções. Abra o link e defina uma nova senha. Confira também o spam.'],
+    verifying:['Recuperação de senha','Validando o link de recuperação…'],
+    invalid:['Link inválido ou expirado','Solicite um novo link pela tela de login.'],
+    change:['Alterar senha','Confirme a senha atual e escolha uma nova senha para a sua conta.'],
+    recovery:['Criar nova senha','Link validado. Escolha e confirme sua nova senha.'],
+    finish:['Senha atualizada','A nova senha foi gravada. Entre novamente com ela.'],
+    finishRetry:['Senha gravada','A senha foi atualizada, mas não foi possível confirmar a saída. Tente novamente.'],
+    cancelRetry:['Recuperação encerrada','Não foi possível confirmar a saída. Tente novamente.']
+  };
+  const cfg=labels[mode]||['Segurança da conta',''];
+  $('passwordTitle823').textContent=cfg[0];
+  $('passwordIntro823').textContent=detail||cfg[1];
+  $('passwordRequest823').hidden=!request;
+  $('passwordUpdate823').hidden=!editing;
+  $('passwordCurrentRow823').hidden=!change;
+  $('passwordCurrent823').required=change;
+  $('passwordNonceRow823').hidden=true;
+  $('passwordClose823').textContent=editing&&!recovery?'Cancelar':mode==='finish'?'Entrar novamente':mode==='finishRetry'||mode==='cancelRetry'?'Tentar encerrar sessão':mode==='sent'||mode==='invalid'||recovery?'Voltar ao login':'Voltar';
+  $('passwordClose823').hidden=mode==='verifying';
+  passwordClearSecrets823();passwordStatus823('');
+  const d=$('passwordDialog823');if(!d.open)d.showModal();
+}
+function passwordHideAccount823(){
+  loadVersion++;stopSessionDisplay();user=null;profile=null;profiles=[];tasks=[];isParent=false;resetAvatars8122();
+  $('app').classList.add('hidden');$('login').classList.add('hidden');$('logout').classList.add('hidden');$('password').value='';
+}
+function passwordLock823(){
+  passwordGate823=true;passwordWriteGate823(true);passwordHideAccount823();
+}
+function passwordLoginScreen823(){
+  passwordGate823=false;passwordWriteGate823(false);passwordProof823=null;passwordOwner823=null;passwordFinish823=false;
+  passwordHideAccount823();$('login').classList.remove('hidden');$('identifier').value='';$('password').value='';
+  passwordClearSecrets823();$('passwordDialog823').close();passwordMode823='closed';
+  const clean=new URL(location.href);clean.searchParams.delete('recuperar');for(const k of ['code','error','error_code','error_description'])clean.searchParams.delete(k);
+  clean.hash='';history.replaceState(null,'',clean.pathname+clean.search);
+  window.dispatchEvent(new Event('hashchange'));
+  $('identifier').focus();
+}
+function passwordKeepRecoveryMarker823(){
+  const u=new URL(location.href);u.searchParams.set('recuperar','1');u.hash='';
+  // Supabase has already processed the callback before this function is called.
+  history.replaceState(null,'',u.pathname+u.search);
+}
+function passwordIsCredentialError823(e){return ['invalid_credentials','invalid_current_password','wrong_password','current_password_required'].includes(e?.code)}
+function passwordErrorText823(e){
+  if(passwordIsCredentialError823(e))return 'A senha atual não confere. Verifique e tente novamente.';
+  if(e?.code==='same_password')return 'Escolha uma senha diferente da anterior.';
+  if(e?.code==='weak_password')return 'A nova senha não atende às regras de segurança do Supabase. Use uma senha mais forte.';
+  if(e?.status===429||String(e?.code||'').includes('rate_limit'))return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
+  if(['session_not_found','session_expired','refresh_token_not_found','bad_jwt'].includes(e?.code)||e?.status===401)return 'Sua sessão expirou. Volte ao login e tente novamente.';
+  return 'Não foi possível concluir a alteração. Confira a conexão e tente novamente.';
+}
+function passwordOpenRequest823(){
+  if(passwordGate823)return;
+  const candidate=$('identifier').value.trim();
+  passwordShow823('request');$('passwordEmail823').value=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate)?candidate:'';
+  $('passwordEmail823').focus();
+}
+function passwordOpenChange823(){
+  if(passwordGate823||!user?.id||passwordBusy823||profileEditSaveBusy823())return;
+  passwordOwner823=user.id;
+  $('profile819').close();passwordShow823('change');$('passwordCurrent823').focus();
+}
+function profileEditSaveBusy823(){return $('profile819').open&&$('save819').disabled}
+async function passwordRequestLink823(e){
+  e.preventDefault();if(passwordBusy823||passwordMode823!=='request'||passwordGate823)return;
+  const email=$('passwordEmail823').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){passwordStatus823('Informe um e-mail válido.',true);return}
+  passwordSetBusy823(true);passwordStatus823('Enviando solicitação…');
+  try{
+    const redirectTo=new URL('/?recuperar=1',location.origin).href;
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+    if(error)throw error;
+    passwordShow823('sent');
+  }catch(err){
+    // Do not disclose whether a given email belongs to an account.
+    passwordStatus823(err?.status===429||String(err?.code||'').includes('rate_limit')?'Muitas solicitações. Aguarde alguns minutos antes de tentar novamente.':'Não foi possível enviar agora. Confira a conexão ou peça ao responsável para verificar o envio de e-mails.',true);
+  }finally{passwordSetBusy823(false)}
+}
+async function passwordAcceptRecovery823(session,epoch){
+  if(epoch!==passwordRecoveryEpoch823||!passwordGate823)return;
+  try{
+    if(!session?.user?.id||!session?.access_token)throw new Error('invalid');
+    const expected=session.user.id;
+    const {data:{session:active},error:sessionError}=await db.auth.getSession();
+    if(sessionError||active?.user?.id!==expected||active?.access_token!==session.access_token)throw new Error('invalid');
+    const {data,error}=await db.auth.getUser();
+    if(error||data?.user?.id!==expected)throw new Error('invalid');
+    if(epoch!==passwordRecoveryEpoch823||!passwordGate823)return;
+    passwordOwner823=expected;passwordProof823={userId:expected,epoch};
+    passwordKeepRecoveryMarker823();passwordShow823('recovery');
+    $('passwordNew823').focus();
+  }catch{
+    if(epoch===passwordRecoveryEpoch823){passwordProof823=null;passwordShow823('invalid')}
+  }
+}
+async function passwordSendNonce823(){
+  if(passwordBusy823||!['change','recovery'].includes(passwordMode823))return;
+  passwordSetBusy823(true);
+  try{
+    const {data,error:whoError}=await db.auth.getUser();
+    if(whoError||data?.user?.id!==passwordOwner823)throw new Error('sessão inválida');
+    const {error}=await db.auth.reauthenticate();if(error)throw error;
+    passwordStatus823('Se a conta tiver um canal válido, o código será enviado.');
+  }catch(e){passwordStatus823('Não foi possível enviar o código. Verifique o canal de recuperação e tente novamente.',true)}
+  finally{passwordSetBusy823(false)}
+}
+async function passwordEndSession823(success){
+  passwordSetBusy823(true);passwordFinish823=success;passwordGate823=true;passwordWriteGate823(true);
+  passwordHideAccount823();
+  try{
+    // On password change request sign-out of all refresh sessions; on cancellation only this device.
+    const {error}=await db.auth.signOut({scope:success?'global':'local'});
+    if(error){
+      const {data,error:readError}=await db.auth.getSession();
+      if(success){
+        if(!readError&&!data?.session){passwordLoginScreen823();msg('Senha atualizada. Saída local confirmada; não foi possível confirmar as demais sessões.',true);return}
+        passwordShow823('finishRetry');passwordStatus823('Não foi possível confirmar o encerramento das sessões. Tente novamente.',true);return
+      }
+      if(readError||data?.session){passwordShow823('cancelRetry');return}
+    }
+    passwordLoginScreen823();if(success)msg('Senha atualizada. Entre com a nova senha.');
+  }catch{
+    passwordShow823(success?'finishRetry':'cancelRetry');
+  }finally{passwordSetBusy823(false)}
+}
+async function passwordSave823(e){
+  e.preventDefault();
+  const mode=passwordMode823,recovery=mode==='recovery',change=mode==='change';
+  if(passwordBusy823||(!recovery&&!change))return;
+  if(recovery&&(!passwordGate823||!passwordProof823||passwordProof823.userId!==passwordOwner823)||change&&(passwordGate823||user?.id!==passwordOwner823)){passwordStatus823('Sessão inválida. Volte ao login.',true);return}
+  const current=$('passwordCurrent823').value,newPassword=$('passwordNew823').value,confirm=$('passwordConfirm823').value,nonce=$('passwordNonce823').value.trim();
+  if(change&&!current){passwordStatus823('Informe a senha atual.',true);return}
+  if([...newPassword].length<8||new TextEncoder().encode(newPassword).length>72){passwordStatus823('Escolha uma senha com pelo menos 8 caracteres e até 72 bytes (acentos podem ocupar mais de um byte).',true);return}
+  if(newPassword!==confirm){passwordStatus823('As duas senhas novas precisam ser iguais.',true);return}
+  if(change&&newPassword===current){passwordStatus823('A nova senha precisa ser diferente da atual.',true);return}
+  if(!$('passwordNonceRow823').hidden&&!nonce){passwordStatus823('Informe o código de confirmação.',true);return}
+  passwordSetBusy823(true);passwordStatus823('Verificando e atualizando…');
+  try{
+    const owner=passwordOwner823;
+    const {data,error:whoError}=await db.auth.getUser();
+    if(whoError||data?.user?.id!==owner||passwordOwner823!==owner||passwordMode823!==mode||recovery&&passwordProof823?.userId!==owner){passwordStatus823('Sessão inválida. Volte ao login e tente novamente.',true);return}
+    const attrs={password:newPassword};
+    if(change)attrs.current_password=current;
+    if(nonce)attrs.nonce=nonce;
+    const {data:updated,error}=await db.auth.updateUser(attrs);
+    if(error)throw error;
+    // A successful response is required; never claim a password was changed before server confirmation.
+    if(updated?.user?.id!==owner){passwordStatus823('Não foi possível confirmar a atualização da senha.',true);return}
+    passwordClearSecrets823();passwordProof823=null;passwordShow823('finish');
+    await passwordEndSession823(true);
+  }catch(err){
+    if(err?.code==='reauthentication_needed'||err?.code==='reauthentication_not_valid'){
+      $('passwordNonceRow823').hidden=false;passwordStatus823('Confirme sua identidade com o código enviado pelo Supabase.',true);
+    }else{passwordStatus823(passwordErrorText823(err),true)}
+  }finally{passwordSetBusy823(false)}
+}
+async function passwordClose823(){
+  if(passwordBusy823)return;
+  if(passwordMode823==='finishRetry'||passwordMode823==='finish')return passwordEndSession823(true);
+  if(passwordMode823==='cancelRetry'||passwordGate823)return passwordEndSession823(false);
+  passwordOwner823=null;passwordClearSecrets823();$('passwordEmail823').value='';$('passwordDialog823').close();passwordMode823='closed';
+}
+function passwordAuthEvent823(event,session){
+  // No async Supabase calls inside this event callback (avoids Auth-lock deadlock).
+  if(event==='PASSWORD_RECOVERY'){
+    const epoch=++passwordRecoveryEpoch823;passwordProof823=null;passwordOwner823=null;passwordLock823();passwordShow823('verifying');
+    setTimeout(()=>passwordAcceptRecovery823(session,epoch),0);
+    return;
+  }
+  if(event==='SIGNED_OUT'){
+    passwordRecoveryEpoch823++;passwordProof823=null;passwordOwner823=null;
+    passwordHideAccount823();
+    if(passwordGate823){if(!passwordBusy823)passwordShow823('invalid')}
+    else{$('login').classList.remove('hidden');if(passwordMode823==='change'){$('passwordDialog823').close();passwordMode823='closed';passwordClearSecrets823()}}
+    return;
+  }
+  if(event==='SIGNED_IN'&&passwordGate823&&passwordOwner823&&session?.user?.id!==passwordOwner823){
+    passwordRecoveryEpoch823++;passwordProof823=null;passwordOwner823=null;
+    if(!passwordBusy823)passwordShow823('invalid');return;
+  }
+  if(event==='SIGNED_IN'&&!passwordGate823){
+    if(passwordMode823==='change'&&passwordOwner823&&session?.user?.id!==passwordOwner823){passwordOwner823=null;passwordClearSecrets823();$('passwordDialog823').close();passwordMode823='closed';}
+    setTimeout(()=>{if(!passwordGate823)load().catch(e=>msg(e.message||'Não foi possível carregar a conta.',true))},0);
+  }
+}
+$('recoverBtn').onclick=passwordOpenRequest823;$('changePassword823').onclick=passwordOpenChange823;
+$('passwordRequest823').onsubmit=passwordRequestLink823;$('passwordUpdate823').onsubmit=passwordSave823;
+$('passwordNonceSend823').onclick=passwordSendNonce823;$('passwordClose823').onclick=passwordClose823;
+$('passwordShow823').onchange=()=>{for(const id of ['passwordCurrent823','passwordNew823','passwordConfirm823'])$(id).type=$('passwordShow823').checked?'text':'password'};
+$('passwordDialog823').addEventListener('cancel',e=>{e.preventDefault();passwordClose823()});
+$('passwordDialog823').addEventListener('close',passwordClearSecrets823);
+db.auth.onAuthStateChange(passwordAuthEvent823);
+(async()=>{
+  if(passwordGate823){
+    passwordLock823();passwordShow823('verifying');
+    try{await db.auth.getSession()}catch{}
+    // A URL marker or previously cached session alone is not authorization to reset a password.
+    setTimeout(()=>{if(passwordGate823&&!passwordProof823&&passwordRecoveryEpoch823===0)passwordShow823('invalid')},0);
+  }else{
+    try{await load()}catch(e){msg(e.message||'Não foi possível carregar o aplicativo.',true)}
+  }
+})();
+
 </script></body></html>

@@ -1,28 +1,77 @@
-PS5 BANK 8.1.22 — AJUSTE DE PERFIL E AVATARES
-Base: 8.1.21. As seis telas e a navegação continuam com o layout existente.
+PS5 BANK 8.1.23 — SEGURANÇA DA CONTA
+Base: 8.1.22 aprovada por Elton. As seis telas, os avatares, a navegação,
+as imagens, o cadastro, os saldos, as tarefas e as funções SQL permanecem.
+A mudança visual se limita ao botão Alterar senha no perfil e aos diálogos
+de troca/recuperação. A interface usa o tema existente.
+
+ANTES DE MIGRAR (Supabase)
+1. Abra Authentication > URL Configuration.
+   Adicione em Redirect URLs, sem remover as URLs existentes:
+   https://81-ps5-bank.vercel.app/?recuperar=1
+   Confira também a URL raiz já usada:
+   https://81-ps5-bank.vercel.app/
+   Se a URL de produção for diferente, adicione também a URL exata de
+   recuperação de produção (https://SEU-DOMINIO/?recuperar=1).
+   NÃO substitua o Site URL do projeto por uma URL de homologação.
+2. Authentication > Sign In / Providers > Email: confirme que o login
+   por e-mail está habilitado. Configure Require current password when
+   changing password (se disponível) e comprimento mínimo de 8 caracteres.
+   O fluxo de recuperação ignora a exigência da senha anterior.
+   A segurança adicional por reautenticação pode pedir um código ao usuário.
+3. Confirme em Authentication > Email Templates > Reset Password que
+   o link de recuperação utiliza {{ .ConfirmationURL }}.
+   O exemplo do app usa o fluxo implicit oficial do Supabase.
+4. Confira a configuração SMTP. O serviço padrão do Supabase é limitado
+   a membros da equipe do projeto (e, atualmente, 2 e-mails/hora).
+   Para todos os 5 integrantes receberem e-mails, configure SMTP próprio
+   se necessário. Não desative a confirmação de e-mail para contornar isso.
+   Nunca coloque a senha SMTP, service role ou chaves privadas no HTML.
+5. Cada integrante precisa de um e-mail acessível vinculado à própria conta.
+   Crianças podem continuar fazendo login pelo nome de usuário; para
+   recuperar a senha, usam o e-mail vinculado. Se não tiverem acesso,
+   um responsável deverá verificar o cadastro e a função administrativa
+   anterior de atualização de e-mail. Não existe nesta entrega uma função
+   de redefinição direta de senhas de terceiros.
 
 INSTALAÇÃO
-1. Extraia este ZIP. No GitHub, atualize os arquivos web na mesma branch de homologação já utilizada.
-   Mantenha os nomes e caminhos existentes (incluindo icons/).
-2. Os 20 avatares estão incorporados ao index.html: NÃO existe uma pasta de avatares para subir.
-3. NÃO é necessário executar uma nova migração no Supabase para esta correção.
-   As migrações 8.1.19 e 8.1.21 estão incluídas apenas como registro da base.
-   Se já foram aplicadas, NÃO as execute novamente. Não publique SQL nem arquivos de instruções no site.
-   Se a função set_avatar_8119 ainda não estiver instalada, o salvamento do perfil não funcionará:
-   confirme antes de alterar o banco.
-4. Depois do deploy, feche e reabra o app conectado à internet para atualizar o cache PWA.
-   Não é necessário apagar dados, contas, saldos ou histórico. Não substitua a branch main sem autorização.
+1. Extraia este ZIP. Atualize os arquivos web na branch de homologação.
+   Mantenha os nomes e caminhos existentes (inclusive icons/).
+   Não publique os arquivos SQL, instruções ou relatórios no site.
+2. Não há migração SQL nova. As migrações 8.1.19 e 8.1.21 permanecem
+   apenas para registro, NÃO rode novamente se já foram aplicadas.
+3. Espere o deploy e feche/reabra o PWA conectado à internet.
+   O cache possui uma nova versão. Não limpe o banco nem recrie contas.
+4. Faça a homologação abaixo antes de migrar para a produção.
+   Não utilize a branch main ou o deploy de produção sem autorização.
 
-TESTE NO APP
-- Abra Meu perfil no canto superior direito.
-- Escolha um avatar 3D ou uma foto (câmera/galeria, até 5 MB).
-- Toque em Salvar perfil. O código confirma a alteração no banco antes de fechar.
-- Confira o mesmo avatar no cabeçalho, na lista Família e em tarefas atribuídas quando o perfil estiver acessível.
-- Saia e entre na conta novamente. Confira se o avatar permanece salvo.
-- Teste remover foto ou avatar.
+TESTES REAIS (preferencialmente uma conta por vez, sem sessão PS5 ativa)
+A — TROCA DE SENHA
+- Entre na conta. Toque na foto do perfil > Alterar senha.
+- Experimente uma senha atual incorreta; a troca deve ser recusada.
+- Digite a senha atual correta e uma nova senha com pelo menos 8 caracteres.
+  Confirme a nova senha. Se o Supabase exigir, solicite/digite o código.
+- Após sucesso, o app solicita que entre novamente; o código pede ao
+  Supabase que invalide as demais sessões de refresh.
+  Tokens de acesso já emitidos podem durar até o vencimento.
+- Teste a senha anterior (deve falhar) e a nova (deve entrar).
+- Confirme que saldo, tarefas, perfil e histórico continuam os mesmos.
 
-ESCOPO
-Cinco retratos extraídos diretamente da imagem de referência aprovada (incluindo Camila); 15 novas opções 3D.
-Os identificadores anteriores foram mantidos; usuários com preset 8119 verão o personagem correspondente novo.
-O sistema respeita as permissões existentes do Supabase. A visibilidade dos avatares de outras contas depende das políticas RLS/Storage existentes.
-As demais correções da 8.1.21 foram conservadas; não houve alteração das funções de saldo, limites ou sessões no banco.
+B — RECUPERAÇÃO
+- Na tela de login, toque Recuperar senha e informe o e-mail vinculado.
+- Com acesso à caixa de entrada, abra o link recebido.
+- O app precisa mostrar Criar nova senha, não o painel normal.
+- Escolha e confirme a nova senha; depois entre novamente.
+- Link vencido/inválido deve impedir a alteração e oferecer voltar ao login.
+- Use uma conta de integrante com nome de usuário para confirmar também
+  a recuperação por e-mail e o login por nome após a troca.
+
+NOTAS
+- Os avisos de envio não revelam se existe conta para o e-mail informado.
+- Nenhuma senha é gravada em tabelas próprias nem enviada para funções
+  administrativas; a alteração passa pelo Supabase Auth.
+- O código envia current_password usando supabase-js 2.120.1.
+- Não há alteração dos IDs, saldos, tarefas ou sessões PS5 no banco.
+- A alteração de senha exige novo login; não encerra uma sessão PS5 no banco.
+- O envio de e-mails, a configuração do projeto e a execução real no Android
+  ainda precisam ser confirmados pelo responsável. Não se presume que
+  as configurações atuais do Supabase já estejam habilitadas.

@@ -1,8 +1,20 @@
-PS5 BANK 8.1.22 — RELATÓRIO DE VERIFICAÇÃO
-- 20 imagens WebP únicas, embutidas, todas decodificadas: OK.
-- Cinco imagens recortadas da referência aprovada; 15 opções novas 3D: conferência visual da galeria OK.
-- Sintaxe dos scripts inline e sw.js (Node --check): OK.
-- Seis telas presentes, navegação byte a byte igual à 8.1.21: OK.
-- Simulação automatizada da lógica de perfil (DOM e Supabase simulados): avatar antigo (coroa), seleção, salvamento, leitura de confirmação, falha de RPC, alteração não confirmada, remoção, foto da galeria, sincronização de superfícies, saída e novo login: OK.
-- Cache PWA: versão atualizada.
-- Teste visual em navegador real/PWA Android e conexão ao Supabase de produção: NÃO executados neste ambiente. Necessária homologação no aparelho e permissões reais.
+PS5 BANK 8.1.23 — RELATÓRIO DE VERIFICAÇÃO
+- Base 8.1.22: usuário aprovou as telas no próprio aparelho.
+- 20 avatares WebP e IDs de preset: preservados.
+- Navegação e HTML das seis telas: byte a byte iguais à base.
+- Scripts inline e service worker: sintaxe JS verificada.
+- Testes simulados do perfil/avatares: passaram.
+- Troca de senha: confirmação obrigatória, tamanho mínimo, divergência,
+  senha atual incorreta, nonce adicional, retorno do Supabase e logout: OK.
+- Recuperação: e-mail, URL de retorno, evento PASSWORD_RECOVERY,
+  usuário autenticado conferido, link inválido/expirado, marcador sem
+  sessão de recuperação, conta incorreta, cancelamento: OK.
+- Falha no servidor e falha de logout: o app não relata gravação sem
+  confirmação da atualização e mantém a etapa de saída em caso de falha.
+- Atualização do cache: OK.
+- Simulação automatizada em Node com DOM e Auth simulados. Não houve
+  login na conta real, envio de e-mails ou teste em navegador real/Android.
+- A função de recuperação de conta sem e-mail acessível não foi adicionada:
+  é necessário um fluxo administrativo autorizado no servidor.
+  A entrega não inventa funções ou privilégios administrativos.
+- Sem código SQL novo; nenhuma alteração de dados de produção.
