@@ -1,18 +1,37 @@
 {
-  "id":"/",
-  "name":"PS5 BANK — Experiência Familiar 8.1",
-  "short_name":"PS5 BANK",
-  "description":"PS5 BANK — tarefas, recompensas e tempo de PS5.",
-  "lang":"pt-BR",
-  "start_url":"./?app=1",
-  "scope":"./",
-  "display":"standalone",
-  "display_override":["standalone","minimal-ui"],
-  "orientation":"portrait-primary",
-  "background_color":"#020914",
-  "theme_color":"#020914",
-  "icons":[
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  "id": "/",
+  "name": "PS5 BANK — Experiência Familiar 8.1",
+  "short_name": "PS5 BANK",
+  "description": "PS5 BANK — tarefas, recompensas e tempo de PS5.",
+  "lang": "pt-BR",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#020914",
+  "theme_color": "#020914",
+  "icons": [
+    {
+      "src": "icons/icon-natal-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-natal-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-natal-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

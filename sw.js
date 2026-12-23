@@ -1,5 +1,5 @@
-const CACHE="ps5-bank-8129-local-task-dates";
-const CORE=["./","./index.html","./manifest.webmanifest","./controller-approved.webp","./ps5-console.webp","./ps5-logo.webp","./task-general.svg","./task-living.svg","./week-task-0.webp","./week-task-1.webp","./week-task-2.webp","./week-task-3.webp","./icons/icon-192.png","./icons/icon-512.png"];
+const CACHE="ps5-bank-8129-natal-2026";
+const CORE=["./","./index.html","./manifest.webmanifest","./controller-approved.webp","./ps5-console.webp","./ps5-logo.webp","./task-general.svg","./task-living.svg","./week-task-0.webp","./week-task-1.webp","./week-task-2.webp","./week-task-3.webp","./icons/icon-192.png","./icons/icon-512.png","./controller-natal.webp","./icons/icon-natal-192.png","./icons/icon-natal-512.png","./icons/icon-natal-maskable-512.png"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting();});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("ps5-bank-")&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener("message",event=>{if(event.data==="SKIP_WAITING")self.skipWaiting();});

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><meta name="description" content="PS5 BANK — sistema familiar de tarefas, recompensas e tempo de jogo."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>PS5 BANK 8.1 — Página inicial reconstruída</title>
+<meta name="theme-color" content="#07111f"><meta name="description" content="PS5 BANK — sistema familiar de tarefas, recompensas e tempo de jogo."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-natal-192.png"><link rel="apple-touch-icon" href="icons/icon-natal-192.png"><title>PS5 BANK 8.1 — Página inicial reconstruída</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('familyNav');if(nav){const links=[...nav.querySelectorAll('a')];const setActive=()=>{const hash=location.hash||'#inicio';links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===hash));};links.forEach(a=>a.addEventListener('click',()=>{setTimeout(setActive,0);}));window.addEventListener('hashchange',setActive);setActive();}});
@@ -724,7 +724,7 @@ body.tasks-view.tasks-create #app>#taskAction825{grid-row:2!important;position:r
   <div><span class="summary-icon"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="32" rx="3"/><path d="M14 4v10M24 4v10M34 4v10M7 19h34M14 26h4m6 0h4m6 0h4M14 33h4m6 0h4m6 0h4"/></svg></span><small>Membros</small><strong id="homeMemberCount">—</strong></div>
   <div><span class="summary-icon trophy"><svg viewBox="0 0 48 48"><path d="M14 7h20v8c0 10-4 16-10 16s-10-6-10-16zM14 11H6v5c0 7 5 10 11 10M34 11h8v5c0 7-5 10-11 10M24 31v8m-9 4h18M18 39h12"/></svg></span><small>Conquistas</small><strong id="homeAchievements">—</strong></div>
  </div>
- <div class="hero home-hero"><div class="home-hero-content"><div class="home-label"></div><h1 id="hello">Olá!</h1><p id="roleText">Acesso familiar</p></div><div class="home-tagline">♛ &nbsp; UM TIME. MUITAS CONQUISTAS. <span>● AMBIENTE FAMILIAR</span></div><div class="home-controller" aria-hidden="true"><img src="controller-approved.webp" alt="" width="430" height="195"></div></div>
+ <div class="hero home-hero"><div class="home-hero-content"><div class="home-label"></div><h1 id="hello">Olá!</h1><p id="roleText">Acesso familiar</p></div><div class="home-tagline">♛ &nbsp; UM TIME. MUITAS CONQUISTAS. <span>● AMBIENTE FAMILIAR</span></div><div class="home-controller" aria-hidden="true"><img src="controller-natal.webp" alt="" width="430" height="195"></div></div>
 </section>
 <section class="card" id="dashboardV6">
  <div class="v6-head"><div><div class="v6-kicker">VISÃO GERAL</div><h2 class="v6-title">Seu painel de conquistas</h2><p class="small">Acompanhe a evolução da família em um só lugar.</p></div></div>
@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  for(const button of installButtons824())button.addEventListener('click',install824);
  document.getElementById('installClose824').addEventListener('click',()=>document.getElementById('installDialog824').close());
  syncInstall824();
- if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=8129',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=8129-natal',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA indisponível:',err)));
 });
 let lastScroll827=-Infinity,lastTouch827=-Infinity,touching827=false;
 const scrollRegion827=document.getElementById('pageScroll827');
